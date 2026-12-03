@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ThemeProvider } from "next-themes";
-import { spaceGrotesk, inter } from "@/lib/fonts";
+import { bricolage, inter } from "@/lib/fonts";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Nav } from "@/components/Nav";
 import { WhatsAppButton } from "@/components/home/WhatsAppButton";
@@ -33,9 +33,14 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+// Structured data: tells search engines and AI systems who you are and what the studio offers.
+// The person and the studio are linked to each other by their "@id".
+const STUDIO_ID = `${site.url}/#studio`;
+const PERSON_ID = `${site.url}/#person`;
+
 const personLd = {
-  "@context": "https://schema.org",
   "@type": "Person",
+  "@id": PERSON_ID,
   name: site.name,
   alternateName: ["ASO", "ASO Innovality"],
   jobTitle: "Creative Designer & Founder",
@@ -43,7 +48,7 @@ const personLd = {
   email: `mailto:${site.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Lagos State University" },
-  worksFor: { "@type": "Organization", name: "ASO Innovality", url: site.url },
+  worksFor: { "@id": STUDIO_ID },
   knowsAbout: [
     "Brand identity design", "Logo design", "Graphic design", "Carousel design", "Photo manipulation",
     "Packaging design", "Website design", "Web development", "Search engine optimisation", "Workflow automation",
@@ -51,9 +56,48 @@ const personLd = {
   sameAs: [site.instagram, site.pinterest],
 };
 
+// The studio as a business. No prices, so nothing here needs updating when prices change.
+const studioServices = [
+  "Brand identity and strategy",
+  "Graphic design and advertising",
+  "Campaign and event art direction",
+  "Photo manipulation and editorial compositing",
+  "Packaging and print design",
+  "Carousel and social content design",
+  "Website design and development",
+  "Search engine optimisation",
+  "AI and workflow automation",
+];
+
+const studioLd = {
+  "@type": "ProfessionalService",
+  "@id": STUDIO_ID,
+  name: "ASO Innovality",
+  alternateName: "ASO INNOVALITY",
+  slogan: "Ideas. Identity. Innovation.",
+  description: "The creative-tech studio of Adenaike Sodiq Olusegun in Lagos: brand identity and graphic design, websites and SEO, and AI automation for organisations in Nigeria and worldwide.",
+  url: site.url,
+  email: site.email,
+  founder: { "@id": PERSON_ID },
+  address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
+  areaServed: [
+    { "@type": "Country", name: "Nigeria" },
+    { "@type": "Country", name: "Belgium" },
+    "Worldwide",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Design, web and AI services",
+    itemListElement: studioServices.map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
+  },
+  sameAs: [site.instagram, site.pinterest],
+};
+
+const siteLd = { "@context": "https://schema.org", "@graph": [studioLd, personLd] };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${spaceGrotesk.variable} ${inter.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${bricolage.variable} ${inter.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
       </head>
@@ -68,8 +112,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SiteFooter />
           <WhatsAppButton />
           <LazyExtras />
-                                    </ThemeProvider>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
+        </ThemeProvider>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }} />
         {CF_TOKEN && process.env.NODE_ENV === "production" && (
           <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
             data-cf-beacon={JSON.stringify({ token: CF_TOKEN })} />

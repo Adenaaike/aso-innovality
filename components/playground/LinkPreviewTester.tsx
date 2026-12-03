@@ -53,7 +53,7 @@ export function LinkPreviewTester() {
     try { await navigator.clipboard.writeText(tags); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {}
   }
 
-  const field = "w-full rounded-sm border border-line bg-bg p-3 text-sm focus:border-[var(--accent)] focus:outline-none";
+  const field = "w-full rounded-xl border border-line bg-bg p-3 text-sm focus:border-[var(--accent)] focus:outline-none";
   const count = (n: number, min: number, max: number) => (n >= min && n <= max ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400");
   const Img = ({ className = "" }: { className?: string }) => (img
     ? <img src={img} alt="" className={`w-full object-cover ${className}`} /> // eslint-disable-line @next/next/no-img-element
@@ -61,8 +61,8 @@ export function LinkPreviewTester() {
 
   return (
     <section aria-labelledby="lp-title">
-      <p className="accent-text text-xs font-semibold tracking-[0.3em]">LINK PREVIEW TESTER</p>
-      <h2 id="lp-title" className="mt-3 font-display text-2xl font-bold md:text-3xl">See your page the way Google and your customers do.</h2>
+      <p className="eyebrow-rule accent-text text-xs font-semibold tracking-[0.3em]">LINK PREVIEW TESTER</p>
+      <h2 id="lp-title" className="mt-3 font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">See your page the way Google and your customers do.</h2>
       <p className="mt-2 max-w-xl text-muted">Type your page details and watch the previews update. Aim for a green score before you publish.</p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-12">
@@ -76,19 +76,19 @@ export function LinkPreviewTester() {
             <textarea id="lp-d" rows={3} value={desc} onChange={(e) => setDesc(e.target.value)} className={field} />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <div><label htmlFor="lp-u" className="mb-1 block text-sm font-medium">Page address</label>
+            <div><label htmlFor="lp-u" className="mb-1.5 block text-sm font-semibold">Page address</label>
               <input id="lp-u" value={url} onChange={(e) => setUrl(e.target.value)} className={field} /></div>
-            <div><label htmlFor="lp-s" className="mb-1 block text-sm font-medium">Brand name</label>
+            <div><label htmlFor="lp-s" className="mb-1.5 block text-sm font-semibold">Brand name</label>
               <input id="lp-s" value={site} onChange={(e) => setSite(e.target.value)} className={field} /></div>
           </div>
-          <div><label htmlFor="lp-k" className="mb-1 block text-sm font-medium">Main keyword</label>
+          <div><label htmlFor="lp-k" className="mb-1.5 block text-sm font-semibold">Main keyword</label>
             <input id="lp-k" value={keyword} onChange={(e) => setKeyword(e.target.value)} placeholder="e.g. website designer Lagos" className={field} /></div>
           <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-medium hover:border-[var(--accent)]">
             <ImagePlus size={16} /> {img ? "Change share image" : "Add a share image"}
             <input type="file" accept="image/*" className="sr-only" onChange={pick} />
           </label>
 
-          <div className="rounded-lg border border-line p-5">
+          <div className="rounded-2xl border border-line p-5">
             <div className="flex items-center justify-between">
               <p className="font-display font-semibold">SEO score</p>
               <p className={`font-display text-2xl font-bold ${score >= 80 ? "text-emerald-600 dark:text-emerald-400" : score >= 50 ? "text-amber-600 dark:text-amber-400" : "text-red-600 dark:text-red-400"}`}>{score}%</p>
@@ -101,7 +101,7 @@ export function LinkPreviewTester() {
                 </li>
               ))}
             </ul>
-            <button type="button" onClick={copy} className="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-on)] hover:brightness-110">
+            <button type="button" onClick={copy} className="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-on)] hover:brightness-110">
               {copied ? <Check size={15} /> : <Copy size={15} />} {copied ? "Copied" : "Copy meta tags"}
             </button>
           </div>

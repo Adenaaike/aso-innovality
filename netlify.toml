@@ -1,3 +1,8 @@
 [build]
   command = "npm run build"
   publish = ".next"
+
+# Build with Node 22 so a change to Netlify's default can't break a deploy
+# (the Supabase library needs Node 22 or newer).
+[build.environment]
+  NODE_VERSION = "22"

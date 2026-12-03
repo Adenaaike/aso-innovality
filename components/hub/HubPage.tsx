@@ -13,9 +13,8 @@ import type { CalcStep } from "@/lib/calculators";
 import type { ProjectCard } from "@/lib/projects";
 import type { Faq } from "@/lib/content";
 
-const card = "glow-card group relative h-full overflow-hidden rounded-lg border border-line bg-bg p-6";
-const sweep = "accent-gradient absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100";
-const eyebrow = "text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure";
+const h2 = "font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight";
+const eyebrow = "eyebrow-rule text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure";
 
 export function HubPage({ hub, projects, calcSteps, faqs, ngnRate, whatsapp }: {
   hub: Hub; projects: ProjectCard[]; calcSteps: CalcStep[]; faqs: Faq[]; ngnRate: number; whatsapp: string;
@@ -27,18 +26,18 @@ export function HubPage({ hub, projects, calcSteps, faqs, ngnRate, whatsapp }: {
   return (
     <div className={`accent-${hub.key}`}>
       {/* HERO */}
-      <section className="mx-auto grid max-w-6xl gap-10 px-6 pt-32 pb-16 lg:grid-cols-12 lg:items-center">
+      <section className="mx-auto grid max-w-7xl gap-12 px-6 pt-32 pb-20 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-6">
           <p className={eyebrow}>{hub.eyebrow}</p>
-          <h1 className="mt-4 font-display text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.03]">
-            {hub.title} <span className="aso-text-gradient">{hub.titleAccent}</span>
+          <h1 className="mt-5 font-display text-[clamp(2.4rem,5.4vw,4.25rem)] font-extrabold leading-[1] tracking-[-0.025em]">
+            {hub.title} <span className="accent-text-gradient">{hub.titleAccent}</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">{hub.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={`/contact?service=${hub.contactService}`} className="inline-flex items-center gap-2 rounded-full bg-royal px-6 py-3 text-sm font-medium text-white hover:bg-bright">
+            <Link href={`/contact?service=${hub.contactService}`} className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-7 py-3.5 text-sm font-semibold text-[var(--accent-on)] transition hover:brightness-110">
               Start a project <ArrowUpRight size={16} />
             </Link>
-            <a href="#estimate" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-medium hover:border-royal hover:text-royal">
+            <a href="#estimate" className="inline-flex items-center gap-2 rounded-full border border-fg/25 px-7 py-3.5 text-sm font-semibold hover:border-royal hover:text-royal">
               Estimate the cost
             </a>
           </div>
@@ -50,28 +49,28 @@ export function HubPage({ hub, projects, calcSteps, faqs, ngnRate, whatsapp }: {
       </section>
 
       {/* QUICK FACTS */}
-      <section className="border-y border-line">
-        <dl className="mx-auto grid max-w-6xl gap-6 px-6 py-8 sm:grid-cols-3">
+      <section className="relative bg-navy text-white">
+        <span aria-hidden className="accent-gradient absolute inset-x-0 top-0 h-[3px]" />
+        <dl className="mx-auto grid max-w-7xl gap-8 px-6 py-12 sm:grid-cols-3">
           {hub.facts.map((f) => (
             <div key={f.label}>
-              <dt className="text-xs uppercase tracking-wider text-muted">{f.label}</dt>
-              <dd className="mt-1 font-display text-xl font-bold">{f.value}</dd>
+              <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-ice/80">{f.label}</dt>
+              <dd className="mt-2 font-display text-3xl font-extrabold tracking-tight md:text-4xl">{f.value}</dd>
             </div>
           ))}
         </dl>
       </section>
 
       {/* WHAT YOU GET */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <Reveal><h2 className="font-display text-2xl font-bold md:text-3xl">What you get</h2></Reveal>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="mx-auto max-w-7xl px-6 py-24 lg:py-28">
+        <Reveal><h2 className={h2}>What you get</h2></Reveal>
+        <div className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {hub.benefits.map((b, i) => (
             <Reveal key={b.title} delay={i * 0.05}>
-              <div className={card}>
-                <span aria-hidden className={sweep} />
-                <span className="inline-block font-display text-sm accent-text transition duration-300 group-hover:translate-x-1">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-3 font-display text-lg font-semibold">{b.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{b.text}</p>
+              <div className="line-row group h-full py-8">
+                <span aria-hidden className="big-no text-5xl">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-5 font-display text-xl font-bold tracking-tight md:text-2xl">{b.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{b.text}</p>
               </div>
             </Reveal>
           ))}
@@ -79,26 +78,26 @@ export function HubPage({ hub, projects, calcSteps, faqs, ngnRate, whatsapp }: {
       </section>
 
       {/* DELIVERABLES + PROCESS */}
-      <section className="bg-surface py-20">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-12">
+      <section className="bg-surface py-24 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <h2 className="font-display text-2xl font-bold md:text-3xl">Everything included</h2>
-            <ul className="mt-8 space-y-3">
+            <h2 className={h2}>Everything included</h2>
+            <ul className="mt-8 divide-y divide-line border-y border-line">
               {hub.deliverables.map((d) => (
-                <li key={d} className="flex gap-3"><Check size={18} className="accent-text mt-0.5 shrink-0" />{d}</li>
+                <li key={d} className="flex gap-3 py-3.5"><Check size={18} className="accent-text mt-0.5 shrink-0" />{d}</li>
               ))}
             </ul>
           </Reveal>
-          <div className="lg:col-span-7">
-            <Reveal><h2 className="font-display text-2xl font-bold md:text-3xl">How a project runs</h2></Reveal>
-            <ol className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="lg:col-span-6 lg:col-start-7">
+            <Reveal><h2 className={h2}>How a project runs</h2></Reveal>
+            <ol className="mt-8 space-y-9 border-l-2 border-line pl-8">
               {(hub.process ?? processSteps).map((s, i) => (
-                <li key={s.no} className={card}>
-                  <span aria-hidden className={sweep} />
+                <li key={s.no} className="relative">
                   <Reveal delay={i * 0.06}>
-                    <span className="inline-block font-display text-sm accent-text transition duration-300 group-hover:translate-x-1">{s.no}</span>
-                    <h3 className="mt-3 font-display text-lg font-semibold">{s.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+                    <span aria-hidden className="absolute -left-[41px] top-1 size-4 rounded-full border-[3px] border-[var(--accent)] bg-surface" />
+                    <span className="font-display text-sm font-bold accent-text">{s.no}</span>
+                    <h3 className="mt-1 font-display text-xl font-bold tracking-tight md:text-2xl">{s.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.text}</p>
                   </Reveal>
                 </li>
               ))}
@@ -109,9 +108,9 @@ export function HubPage({ hub, projects, calcSteps, faqs, ngnRate, whatsapp }: {
 
       {/* PROOF */}
       {projects.length > 0 && (
-        <section className="mx-auto max-w-6xl px-6 py-20">
+        <section className="mx-auto max-w-7xl px-6 py-24">
           <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6">
-            <h2 className="font-display text-2xl font-bold md:text-3xl">Selected work</h2>
+            <h2 className="font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">Selected work</h2>
             <Link href="/work" className="text-sm font-medium text-royal hover:underline dark:text-light-azure">View all projects →</Link>
           </Reveal>
           <div className="columns-2 gap-4 md:columns-3 lg:columns-4 [&>*]:mb-4">
@@ -122,9 +121,9 @@ export function HubPage({ hub, projects, calcSteps, faqs, ngnRate, whatsapp }: {
 
       {/* CALCULATOR */}
       <section id="estimate" className="scroll-mt-20 border-t border-line bg-surface py-20">
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="mx-auto max-w-7xl px-6">
           <p className={eyebrow}>INSTANT ESTIMATE</p>
-          <h2 className="mt-4 font-display text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-tight">
+          <h2 className="mt-4 font-display text-[clamp(2rem,4.6vw,3.5rem)] font-extrabold leading-[1.04] tracking-tight">
             Know your cost <span className="accent-text-gradient">in 60 seconds.</span>
           </h2>
           <p className="mt-3 max-w-2xl text-muted">Pick what you need and watch the estimate update. Then send it on WhatsApp or request a formal quote.</p>

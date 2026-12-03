@@ -33,7 +33,7 @@ export function Stats() {
               </span>
             )}
           </dt>
-          <dd className="font-display text-4xl font-bold md:text-5xl">
+          <dd className="font-display text-5xl font-extrabold tracking-tight md:text-6xl">
             <span className="sr-only">{s.value}{s.suffix}</span>
             <span aria-hidden><Count to={s.value} suffix={s.suffix} /></span>
           </dd>

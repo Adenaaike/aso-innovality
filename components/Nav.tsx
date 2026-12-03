@@ -7,6 +7,7 @@ import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { nav } from "@/lib/site";
 import { PRACTICES } from "@/lib/practices";
 import { PLAYGROUND_SECTIONS, PLAYGROUND_TOOLS } from "@/lib/playground";
+import { StartProjectButton } from "@/components/StartProjectButton";
 
 // Pages that count as part of each menu item, for the active underline
 const SERVICE_PATHS = ["/services", "/design", "/web", "/ai", "/estimate"];
@@ -23,6 +24,15 @@ export function Nav() {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => setMounted(true), []);
+  // On the homepage the hero already has a "Start your project" button, so the menu one waits until you scroll past it
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 520);
+    const raf = requestAnimationFrame(onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); };
+  }, []);
+  const showCta = pathname !== "/" || scrolled;
   useEffect(() => { setOpen(false); setMenu(null); }, [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -168,6 +178,9 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <StartProjectButton className={`group hidden items-center gap-1.5 rounded-full bg-royal px-5 py-2.5 text-sm font-semibold text-white transition duration-300 hover:bg-bright sm:inline-flex ${showCta ? "opacity-100" : "invisible translate-y-1 opacity-0"}`}>
+            Start your project <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </StartProjectButton>
           <button onClick={toggleTheme} className="grid size-10 place-items-center rounded-full border border-line hover:border-royal"
             aria-label={mounted ? `Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode` : "Toggle theme"}>
             {mounted && resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
@@ -233,6 +246,12 @@ export function Nav() {
               </li>
             ))}
           </ul>
+          {/* Closes the menu, then opens the Start your project panel */}
+          <div onClick={() => setOpen(false)} className="mt-8">
+            <StartProjectButton className="flex w-full items-center justify-center gap-2 rounded-full bg-royal px-6 py-4 text-base font-semibold text-white">
+              Start your project <ArrowUpRight size={18} />
+            </StartProjectButton>
+          </div>
         </nav>
       )}
     </header>

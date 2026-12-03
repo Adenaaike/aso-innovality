@@ -69,7 +69,7 @@ export function TypographyLab() {
   return (
     <section aria-labelledby={`${id}-t`} className="grid gap-8 lg:grid-cols-12">
       <div className="lg:col-span-8">
-        <div ref={previewRef} className="relative flex aspect-[16/10] w-full items-center overflow-hidden rounded-sm [container-type:inline-size]"
+        <div ref={previewRef} className="relative flex aspect-[16/10] w-full items-center overflow-hidden rounded-xl [container-type:inline-size]"
           style={{ background: bg, padding: `${(PAD / W) * 100}cqw` }}>
           <p className="w-full whitespace-pre-wrap break-words"
             style={{ fontFamily: font.family, fontWeight: weight, fontSize: `${(size / W) * 100}cqw`, letterSpacing: `${tracking}em`, lineHeight, color, textAlign: align }}>
@@ -83,22 +83,22 @@ export function TypographyLab() {
       </div>
 
       <div className="space-y-6 lg:col-span-4">
-        <h2 id={`${id}-t`} className="font-display text-2xl font-bold">Typography Lab</h2>
+        <h2 id={`${id}-t`} className="font-display text-3xl font-bold tracking-tight">Typography Lab</h2>
 
         <div><label htmlFor={`${id}-text`} className={label}>Text</label>
           <textarea id={`${id}-text`} value={text} onChange={(e) => setText(e.target.value)} rows={3} maxLength={200}
-            className="w-full rounded-sm border border-line bg-bg p-3 focus:border-royal focus:outline-none" /></div>
+            className="w-full rounded-xl border border-line bg-bg p-3 focus:border-royal focus:outline-none" /></div>
 
         <div><label htmlFor={`${id}-font`} className={label}>Font</label>
           <select id={`${id}-font`} value={fontIdx} onChange={(e) => setFontIdx(+e.target.value)}
-            className="w-full rounded-sm border border-line bg-bg p-3">
+            className="w-full rounded-xl border border-line bg-bg p-3">
             {FONTS.map((f, i) => <option key={f.label} value={i}>{f.label}</option>)}
           </select></div>
 
         <Range id={`${id}-size`} label={`Size · ${size}px`} min={24} max={320} step={2} value={size} onChange={setSize} cls={label} />
         <div><label htmlFor={`${id}-w`} className={label}>Weight</label>
           <select id={`${id}-w`} value={weight} onChange={(e) => setWeight(+e.target.value)} disabled={font.weights.length === 1}
-            className="w-full rounded-sm border border-line bg-bg p-3 disabled:opacity-60">
+            className="w-full rounded-xl border border-line bg-bg p-3 disabled:opacity-60">
             {font.weights.map((w) => <option key={w} value={w}>{w}</option>)}
           </select></div>
         <Range id={`${id}-ls`} label={`Letter spacing · ${tracking.toFixed(2)}em`} min={-0.1} max={0.5} step={0.01} value={tracking} onChange={setTracking} cls={label} />
@@ -108,7 +108,7 @@ export function TypographyLab() {
           <div className="flex gap-2">
             {([["left", AlignLeft], ["center", AlignCenter], ["right", AlignRight]] as const).map(([a, Icon]) => (
               <button key={a} type="button" onClick={() => setAlign(a)} aria-pressed={align === a} aria-label={`Align ${a}`}
-                className="grid size-11 place-items-center rounded-sm border border-line aria-pressed:border-royal aria-pressed:bg-royal aria-pressed:text-white">
+                className="grid size-11 place-items-center rounded-xl border border-line aria-pressed:border-royal aria-pressed:bg-royal aria-pressed:text-white">
                 <Icon size={18} />
               </button>
             ))}

@@ -19,7 +19,7 @@ export function WorkGallery({ projects }: { projects: ProjectCard[] }) {
     (cat === "all" || p.category?.slug === cat) &&
     (!term || [p.title, p.summary, p.overview, p.category?.name].join(" ").toLowerCase().includes(term)));
 
-  const chip = "rounded-full border border-line px-4 py-1.5 text-xs font-medium transition hover:border-royal aria-pressed:border-royal aria-pressed:bg-royal aria-pressed:text-white";
+  const chip = "rounded-full border border-line px-4 py-1.5 text-xs font-medium transition hover:border-royal aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg";
 
   return (
     <div className="space-y-8">

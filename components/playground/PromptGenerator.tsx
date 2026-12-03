@@ -50,16 +50,16 @@ export function PromptGenerator() {
     } catch {}
   }
 
-  const btn = "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition";
+  const btn = "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition";
 
   return (
     <section aria-labelledby="prompt-title" className="space-y-6">
       <div>
-        <h2 id="prompt-title" className="font-display text-2xl font-bold">Creative Prompt Generator</h2>
+        <h2 id="prompt-title" className="font-display text-3xl font-bold tracking-tight">Creative Prompt Generator</h2>
         <p className="mt-1 text-sm text-muted">Stuck for ideas? Generate a design challenge and make it your own.</p>
       </div>
 
-      <div className="rounded-sm aso-gradient p-8 text-navy md:p-12">
+      <div className="rounded-xl aso-gradient p-8 text-navy md:p-12">
         <p className="text-xs font-semibold tracking-[0.3em]">YOUR CHALLENGE</p>
         <p aria-live="polite" className="mt-4 max-w-3xl font-display text-2xl font-bold leading-snug md:text-3xl">{prompt}</p>
       </div>

@@ -63,14 +63,14 @@ export default async function Article({ params }: Props) {
           className="mt-8 block text-xs font-semibold uppercase tracking-[0.3em] text-royal hover:underline dark:text-light-azure">
           {categoryLabel(p.category)}
         </Link>
-        <h1 className="mt-3 font-display text-[clamp(2rem,5vw,3.25rem)] font-bold leading-[1.08]">{p.title}</h1>
+        <h1 className="mt-3 font-display text-[clamp(2.25rem,5.4vw,3.75rem)] font-extrabold leading-[1.04] tracking-[-0.025em]">{p.title}</h1>
         {p.excerpt && <p className="mt-5 text-lg leading-relaxed text-muted">{p.excerpt}</p>}
         <p className="mt-6 text-sm text-muted">By {site.name} · {fmtDate(p.published_at)} · {readingTime(p.body)} min read</p>
       </header>
 
       {p.cover_url && (
         <div className="mx-auto mt-10 max-w-5xl px-6">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
             <Image src={p.cover_url} alt="" fill priority sizes="(min-width:1024px) 1024px, 100vw" className="object-cover" />
           </div>
         </div>
@@ -81,7 +81,8 @@ export default async function Article({ params }: Props) {
       </div>
 
       <aside className="mx-auto mt-16 max-w-3xl px-6">
-        <div className="rounded-lg bg-navy p-8 text-white md:p-10">
+        <div className="relative overflow-hidden rounded-2xl bg-navy p-8 text-white md:p-10">
+          <span aria-hidden className="thread-gradient absolute inset-x-0 top-0 h-[3px]" />
           <p className="text-xs font-semibold tracking-[0.25em] text-sky">WORK WITH ME</p>
           <h2 className="mt-3 font-display text-2xl font-bold">Ready to start your project?</h2>
           <p className="mt-2 text-ice/80">See what I offer in {hub.label}, or get an instant estimate in about 60 seconds.</p>
@@ -95,8 +96,8 @@ export default async function Article({ params }: Props) {
       </aside>
 
       {more.length > 0 && (
-        <section className="mx-auto mt-20 max-w-6xl px-6" aria-labelledby="more-title">
-          <h2 id="more-title" className="font-display text-2xl font-bold">More from the Journal</h2>
+        <section className="mx-auto mt-20 max-w-7xl px-6" aria-labelledby="more-title">
+          <h2 id="more-title" className="font-display text-3xl font-bold tracking-tight">More from the Journal</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {more.map((x) => <PostCard key={x.id} p={x} />)}
           </div>

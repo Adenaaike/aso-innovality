@@ -146,8 +146,8 @@ export function BrandQuiz() {
 
   return (
     <section aria-labelledby="quiz-title">
-      <p className="accent-text text-xs font-semibold tracking-[0.3em]">BRAND PERSONALITY QUIZ</p>
-      <h2 id="quiz-title" className="mt-3 font-display text-2xl font-bold md:text-3xl">What’s your brand’s personality?</h2>
+      <p className="eyebrow-rule accent-text text-xs font-semibold tracking-[0.3em]">BRAND PERSONALITY QUIZ</p>
+      <h2 id="quiz-title" className="mt-3 font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">What’s your brand’s personality?</h2>
       <p className="mt-2 max-w-xl text-muted">Six quick questions reveal your brand archetype, with a colour palette, font pairing and a result card to share.</p>
 
       <div className="mt-8 overflow-hidden rounded-lg border border-line bg-bg p-6 md:p-10">
@@ -209,7 +209,7 @@ export function BrandQuiz() {
                 </div>
                 <div>
                   <p className="mb-3 text-sm font-medium">Font pairing</p>
-                  <div className="rounded-lg border border-line p-5">
+                  <div className="rounded-2xl border border-line p-5">
                     <p className="text-3xl font-bold" style={{ fontFamily: A.fonts.style === "serif" ? "Georgia, 'Times New Roman', serif" : "var(--font-space-grotesk)" }}>Aa · {A.fonts.display}</p>
                     <p className="mt-2 text-sm text-muted">Paired with <strong className="text-fg">{A.fonts.body}</strong> for body text. Both are free on Google Fonts.</p>
                   </div>
@@ -217,18 +217,18 @@ export function BrandQuiz() {
               </div>
 
               <div className="mt-8 flex flex-wrap gap-2">
-                <button type="button" onClick={downloadCard} className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-on)] hover:brightness-110">
+                <button type="button" onClick={downloadCard} className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-on)] hover:brightness-110">
                   <Download size={15} /> Download my result card
                 </button>
                 <a href={`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:border-[var(--accent)]">
+                  className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold hover:border-[var(--accent)]">
                   <MessageCircle size={15} /> Share on WhatsApp
                 </a>
-                <button type="button" onClick={restart} className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:border-[var(--accent)]">
+                <button type="button" onClick={restart} className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold hover:border-[var(--accent)]">
                   <RotateCcw size={15} /> Retake
                 </button>
                 <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("aso:remix-apply", { detail: { kind: "preset", key: result } }))}
-                  className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:border-[var(--accent)]">
+                  className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold hover:border-[var(--accent)]">
                   <Wand2 size={15} /> Remix the site with my brand
                 </button>
               </div>
@@ -238,10 +238,10 @@ export function BrandQuiz() {
                 <p className="mt-2 font-display text-xl font-bold md:text-2xl">Want this brand designed for real?</p>
                 <p className="mt-1 text-ice/80">I turn brand personalities into logos, colour systems and identities that people remember.</p>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <Link href="/design#estimate" className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-on)] hover:brightness-110">
+                  <Link href="/design#estimate" className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-on)] hover:brightness-110">
                     Get an estimate <ArrowUpRight size={15} />
                   </Link>
-                  <Link href={`/contact?service=brand-identity&brief=${encodeURIComponent(brief)}`} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-medium hover:border-[var(--accent)]">
+                  <Link href={`/contact?service=brand-identity&brief=${encodeURIComponent(brief)}`} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold hover:border-[var(--accent)]">
                     <Check size={15} /> Start a project
                   </Link>
                 </div>

@@ -80,16 +80,16 @@ export function IdeaWall({ initial, total, variant = "full" }: { initial: WallEn
 
   if (variant === "strip") {
     return (
-      <section className="mx-auto max-w-6xl px-6 py-16" aria-labelledby="wall-strip-title">
+      <section className="mx-auto max-w-7xl px-6 py-16" aria-labelledby="wall-strip-title">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure">THE IDEA WALL</p>
-            <h2 id="wall-strip-title" className="mt-2 font-display text-2xl font-bold md:text-3xl">
+            <p className="eyebrow-rule text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure">THE IDEA WALL</p>
+            <h2 id="wall-strip-title" className="mt-2 font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">
               A living palette, <span className="aso-text-gradient">made by visitors.</span>
             </h2>
             <p className="mt-1 text-sm text-muted">{count.toLocaleString()} {count === 1 ? "colour" : "colours"} added so far.</p>
           </div>
-          <Link href="/wall" className="inline-flex items-center gap-2 rounded-full bg-royal px-5 py-2.5 text-sm font-medium text-white hover:bg-bright">
+          <Link href="/wall" className="inline-flex items-center gap-2 rounded-full bg-royal px-5 py-2.5 text-sm font-semibold text-white hover:bg-bright">
             Add your colour <ArrowUpRight size={15} />
           </Link>
         </div>
@@ -128,12 +128,12 @@ export function IdeaWall({ initial, total, variant = "full" }: { initial: WallEn
           ))}
         </div>
         <div>
-          <label htmlFor="wall-label" className="mb-1 block text-sm font-medium">Your first name or one word <span className="text-muted">(optional)</span></label>
+          <label htmlFor="wall-label" className="mb-1.5 block text-sm font-semibold">Your first name or one word <span className="text-muted">(optional)</span></label>
           <input id="wall-label" value={label} maxLength={20} onChange={(e) => setLabel(e.target.value)} placeholder="e.g. Tolu or “calm”"
-            className="w-full rounded-sm border border-line bg-bg p-3 text-sm focus:border-royal focus:outline-none" />
+            className="w-full rounded-xl border border-line bg-bg p-3 text-sm focus:border-royal focus:outline-none" />
         </div>
         <button type="submit" disabled={busy || addedToday}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-royal px-6 py-3 text-sm font-medium text-white hover:bg-bright disabled:opacity-60">
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-royal px-7 py-3.5 text-sm font-semibold text-white hover:bg-bright disabled:opacity-60">
           {busy ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
           {addedToday ? "Added today, come back tomorrow" : "Add to the wall"}
         </button>

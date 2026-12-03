@@ -114,8 +114,8 @@ export function RemixController() {
               <button type="button" onClick={() => setOpen(false)} aria-label="Close"
                 className="absolute top-4 right-4 grid size-10 place-items-center rounded-full border border-line hover:border-royal"><X size={18} /></button>
 
-              <p className="text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure">REMIX THIS SITE</p>
-              <h2 id="remix-title" className="mt-2 pr-12 font-display text-2xl font-bold md:text-3xl">See this website in your brand.</h2>
+              <p className="eyebrow-rule text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure">REMIX THIS SITE</p>
+              <h2 id="remix-title" className="mt-2 pr-12 font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">See this website in your brand.</h2>
               <p className="mt-2 text-muted">Pick a brand personality or your own colours. The whole site transforms while you browse.</p>
 
               {quizKey && (
@@ -163,16 +163,16 @@ export function RemixController() {
                     </label>
                   </div>
                   <div>
-                    <label htmlFor="remix-font" className="mb-1 block text-sm font-medium">Fonts</label>
+                    <label htmlFor="remix-font" className="mb-1.5 block text-sm font-semibold">Fonts</label>
                     <select id="remix-font" value={custom.font} onChange={(e) => setCustom({ ...custom, font: e.target.value as FontKey })}
-                      className="w-full rounded-sm border border-line bg-bg p-3 text-sm focus:border-royal focus:outline-none">
+                      className="w-full rounded-xl border border-line bg-bg p-3 text-sm focus:border-royal focus:outline-none">
                       <option value="aso">Keep ASO fonts</option>
                       {ARCH_KEYS.map((k) => <option key={k} value={k}>{FONT_PAIRS[k].display} + {FONT_PAIRS[k].body}</option>)}
                     </select>
                   </div>
                   <p className="text-xs text-muted">Very light main colours are deepened automatically, so buttons stay readable.</p>
                   <button type="button" onClick={() => apply({ kind: "custom", p: custom.p, a: custom.a, font: custom.font })}
-                    className="inline-flex items-center gap-2 rounded-full bg-royal px-6 py-3 text-sm font-medium text-white hover:bg-bright">
+                    className="inline-flex items-center gap-2 rounded-full bg-royal px-7 py-3.5 text-sm font-semibold text-white hover:bg-bright">
                     <Palette size={16} /> Remix with my colours
                   </button>
                 </div>

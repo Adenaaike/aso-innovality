@@ -10,7 +10,7 @@ const EXTRA_PAGES = ["/design", "/web", "/ai", "/estimate", "/wall", "/privacy"]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, posts] = await Promise.all([getPublishedProjects(), getPosts()]);
-  const paths = [...new Set([...nav.map((n) => n.href), ...EXTRA_PAGES])];
+  const paths = [...new Set(["/", ...nav.map((n) => n.href), ...EXTRA_PAGES])]; // "/" keeps the homepage in the sitemap
   const pages = paths.map((href) => ({ url: `${site.url}${href === "/" ? "" : href}`, lastModified: new Date() }));
   const work = projects.map((p) => ({ url: `${site.url}/work/${p.slug}`, lastModified: new Date() }));
   const journal = posts.map((p) => ({ url: `${site.url}/journal/${p.slug}`, lastModified: new Date(p.updated_at) }));

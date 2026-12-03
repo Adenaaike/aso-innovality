@@ -86,13 +86,13 @@ export function ColourMatch() {
     setRound(makeRound(level));
   }
 
-  const primary = "inline-flex items-center gap-2 rounded-full bg-royal px-6 py-3 text-sm font-medium text-white hover:bg-bright";
+  const primary = "inline-flex items-center gap-2 rounded-full bg-royal px-7 py-3.5 text-sm font-semibold text-white hover:bg-bright";
 
   return (
     <section aria-labelledby="cm-title" className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 id="cm-title" className="font-display text-2xl font-bold">Colour Match</h2>
+          <h2 id="cm-title" className="font-display text-3xl font-bold tracking-tight">Colour Match</h2>
           <p className="mt-1 text-sm text-muted">Find the swatch that exactly matches the target. You have {DURATION} seconds.</p>
         </div>
         <div role="group" aria-label="Difficulty" className="flex gap-2">
@@ -105,7 +105,7 @@ export function ColourMatch() {
         </div>
       </div>
 
-      <div className="rounded-sm border border-line bg-surface p-6 md:p-8">
+      <div className="rounded-2xl border border-line bg-surface p-6 md:p-8">
         {status === "idle" && (
           <div className="grid place-items-center gap-4 py-12 text-center">
             <p className="text-sm text-muted">Best score ({LEVELS[level].label}): <strong className="text-fg">{best[level]}</strong></p>
@@ -120,7 +120,7 @@ export function ColourMatch() {
                 <span className="inline-flex items-center gap-1"><Timer size={16} /> {time}s</span>
                 <span>Score {score}</span>
               </div>
-              <div role="img" aria-label="Target colour" className="mt-3 aspect-square rounded-sm" style={{ background: round.target }} />
+              <div role="img" aria-label="Target colour" className="mt-3 aspect-square rounded-xl" style={{ background: round.target }} />
               <p aria-live="polite" className="mt-3 h-5 text-sm font-medium">
                 {feedback === "right" ? "Correct! +10" : feedback === "wrong" ? "Not quite, −3" : ""}
               </p>
@@ -128,7 +128,7 @@ export function ColourMatch() {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:col-span-8">
               {round.choices.map((c, i) => (
                 <button key={c} onClick={() => choose(c)} aria-label={`Option ${i + 1}`}
-                  className="aspect-square rounded-sm ring-royal ring-offset-2 ring-offset-surface transition hover:scale-[1.03] focus-visible:ring-2"
+                  className="aspect-square rounded-xl ring-royal ring-offset-2 ring-offset-surface transition hover:scale-[1.03] focus-visible:ring-2"
                   style={{ background: c }} />
               ))}
             </div>
@@ -138,7 +138,7 @@ export function ColourMatch() {
         {status === "done" && (
           <div className="grid place-items-center gap-3 py-10 text-center">
             <Trophy size={28} className="text-royal" />
-            <p className="font-display text-4xl font-bold">{score}</p>
+            <p className="font-display text-5xl font-extrabold tracking-tight">{score}</p>
             <p className="text-sm text-muted">
               {correct} correct out of {answered} · {answered ? Math.round((correct / answered) * 100) : 0}% accuracy
             </p>

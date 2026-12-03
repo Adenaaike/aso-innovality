@@ -22,7 +22,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
   return (
     <section aria-label="Client testimonials" className="border-t border-line py-20" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <div className="mx-auto max-w-3xl px-6 text-center">
-        <p className="text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure">CLIENT PERSPECTIVES</p>
+        <p className="eyebrow-rule text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure">CLIENT PERSPECTIVES</p>
         <Quote aria-hidden size={28} className="mx-auto mt-6 text-sky" />
         <div className="mt-4 min-h-[9rem]" aria-live="polite">
           <AnimatePresence mode="wait">

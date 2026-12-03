@@ -97,7 +97,7 @@ export function DesignMemory() {
     <section aria-labelledby="memory-title" className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 id="memory-title" className="font-display text-2xl font-bold">Design Memory</h2>
+          <h2 id="memory-title" className="font-display text-3xl font-bold tracking-tight">Design Memory</h2>
           <p className="mt-1 text-sm text-muted">Flip two cards at a time and match every pair of design tools.</p>
         </div>
         <div role="group" aria-label="Grid size" className="flex gap-2">
@@ -127,12 +127,12 @@ export function DesignMemory() {
           const { Icon, name } = ICONS[card.icon];
           return (
             <button key={card.id} onClick={() => flip(i)} aria-label={shown ? name : `Card ${i + 1}, face down`}
-              className="relative aspect-square rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal"
+              className="relative aspect-square rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal"
               style={{ perspective: 600 }}>
               <span className="absolute inset-0 transition-transform duration-500"
                 style={{ transformStyle: "preserve-3d", transform: shown ? "rotateY(180deg)" : "none" }}>
-                <span className="absolute inset-0 rounded-sm aso-gradient" style={{ backfaceVisibility: "hidden" }} />
-                <span className={`absolute inset-0 grid place-items-center rounded-sm border bg-bg ${isMatched ? "border-royal" : "border-line"}`}
+                <span className="absolute inset-0 rounded-xl aso-gradient" style={{ backfaceVisibility: "hidden" }} />
+                <span className={`absolute inset-0 grid place-items-center rounded-xl border bg-bg ${isMatched ? "border-royal" : "border-line"}`}
                   style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}>
                   <Icon size={28} className={isMatched ? "text-royal" : "text-fg"} />
                 </span>
@@ -145,12 +145,12 @@ export function DesignMemory() {
       <p aria-live="polite" className="sr-only">{done ? `Completed in ${moves} moves and ${seconds} seconds` : ""}</p>
 
       {done && (
-        <div className="grid place-items-center gap-2 rounded-sm border border-line bg-surface py-8 text-center">
+        <div className="grid place-items-center gap-2 rounded-xl border border-line bg-surface py-8 text-center">
           <Trophy size={28} className="text-royal" />
           <p className="font-display text-3xl font-bold">{score}</p>
           <p className="text-sm text-muted">Completed in {moves} moves and {seconds}s</p>
           <p className="text-sm font-medium">{newBest ? "New best score!" : `Best (${SIZES[size].label}): ${best[size]}`}</p>
-          <button onClick={() => deal()} className="mt-2 inline-flex items-center gap-2 rounded-full bg-royal px-6 py-3 text-sm font-medium text-white hover:bg-bright">
+          <button onClick={() => deal()} className="mt-2 inline-flex items-center gap-2 rounded-full bg-royal px-7 py-3.5 text-sm font-semibold text-white hover:bg-bright">
             <RotateCcw size={16} /> Play again
           </button>
         </div>

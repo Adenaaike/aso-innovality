@@ -105,14 +105,14 @@ export function LogoDetective() {
   }
 
   const q = quiz[index];
-  const primary = "inline-flex items-center gap-2 rounded-full bg-royal px-6 py-3 text-sm font-medium text-white hover:bg-bright";
+  const primary = "inline-flex items-center gap-2 rounded-full bg-royal px-7 py-3.5 text-sm font-semibold text-white hover:bg-bright";
   const pct = quiz.length ? Math.round((score / quiz.length) * 100) : 0;
 
   return (
     <section aria-labelledby="ld-title" className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 id="ld-title" className="font-display text-2xl font-bold">Logo Detective</h2>
+          <h2 id="ld-title" className="font-display text-3xl font-bold tracking-tight">Logo Detective</h2>
           <p className="mt-1 text-sm text-muted">Study each original practice logo and name its type.</p>
         </div>
         <div role="group" aria-label="Difficulty" className="flex gap-2">
@@ -125,7 +125,7 @@ export function LogoDetective() {
         </div>
       </div>
 
-      <div className="rounded-sm border border-line bg-surface p-6 md:p-8">
+      <div className="rounded-2xl border border-line bg-surface p-6 md:p-8">
         {status === "idle" && (
           <div className="grid place-items-center gap-4 py-10 text-center">
             <p className="max-w-md text-sm text-muted">
@@ -142,7 +142,7 @@ export function LogoDetective() {
               <div className="mb-3 flex justify-between text-sm font-medium">
                 <span>Question {index + 1} of {quiz.length}</span><span>Score {score}</span>
               </div>
-              <div className="grid aspect-[5/3] place-items-center rounded-sm bg-white p-6 ring-1 ring-line">
+              <div className="grid aspect-[5/3] place-items-center rounded-xl bg-white p-6 ring-1 ring-line">
                 <svg viewBox="0 0 200 120" className="h-full w-full" role="img" aria-label="Logo to identify">{q.mark.svg}</svg>
               </div>
               {LEVELS[level].hints && !picked && (
@@ -158,7 +158,7 @@ export function LogoDetective() {
                 const state = !picked ? "" : isAnswer ? "border-royal bg-royal text-white" : t === picked ? "border-line opacity-60 line-through" : "opacity-50";
                 return (
                   <button key={t} onClick={() => answer(t)} disabled={!!picked}
-                    className={`flex items-center justify-between rounded-sm border border-line bg-bg px-4 py-3 text-left text-sm font-medium transition enabled:hover:border-royal ${state}`}>
+                    className={`flex items-center justify-between rounded-xl border border-line bg-bg px-4 py-3 text-left text-sm font-medium transition enabled:hover:border-royal ${state}`}>
                     {t}
                     {picked && isAnswer && <Check size={16} />}
                     {picked && t === picked && !isAnswer && <X size={16} />}
@@ -167,7 +167,7 @@ export function LogoDetective() {
               })}
 
               {picked && (
-                <div aria-live="polite" className="mt-2 rounded-sm border border-line bg-bg p-4 text-sm">
+                <div aria-live="polite" className="mt-2 rounded-xl border border-line bg-bg p-4 text-sm">
                   <p className="font-semibold">{picked === q.mark.answer ? "Correct!" : `It’s a ${q.mark.answer}.`}</p>
                   <p className="mt-1 text-muted">{TYPES[q.mark.answer]}</p>
                   <button onClick={next} className={`${primary} mt-4`}>
@@ -182,7 +182,7 @@ export function LogoDetective() {
         {status === "done" && (
           <div className="grid place-items-center gap-3 py-10 text-center">
             <Trophy size={28} className="text-royal" />
-            <p className="font-display text-4xl font-bold">{score}/{quiz.length}</p>
+            <p className="font-display text-5xl font-extrabold tracking-tight">{score}/{quiz.length}</p>
             <p className="text-sm text-muted">{pct}% correct</p>
             <p className="text-sm font-medium text-royal dark:text-light-azure">
               {newBest ? "New best score!" : `Best (${LEVELS[level].label}): ${best[level]}/${quiz.length}`}

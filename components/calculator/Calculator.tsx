@@ -329,7 +329,7 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
             </div>
 
             <div>
-              <p className="font-display text-4xl font-bold" aria-live="polite">
+              <p className="font-display text-5xl font-extrabold tracking-tight" aria-live="polite">
                 <Rolling value={total} format={fmt} />
                 {monthly && <span className="text-base font-medium text-ice/80"> / month</span>}
               </p>
@@ -396,7 +396,7 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
               <span className="block text-[10px] uppercase tracking-wider text-ice/80">Estimate{monthly ? " / month" : ""}</span>
               <span className="font-display text-lg font-bold"><Rolling value={total} format={fmt} /></span>
             </span>
-            <a href="#estimate-summary" className={`rounded-full px-5 py-2.5 text-sm font-medium ${A.solid}`}>Review & send</a>
+            <a href="#estimate-summary" className={`rounded-full px-5 py-2.5 text-sm font-semibold ${A.solid}`}>Review & send</a>
           </motion.div>
         )}
       </AnimatePresence>

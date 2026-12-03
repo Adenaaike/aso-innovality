@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { CtaBand } from "@/components/CtaBand";
+import { DrawLine } from "@/components/home/ScrollThread";
 import { ServicesAccordion } from "@/components/services/ServicesAccordion";
 import { CoverflowCarousel } from "@/components/carousel/CoverflowCarousel";
 import { StartProjectButton } from "@/components/StartProjectButton";
@@ -30,12 +31,12 @@ export default async function Services() {
 
   return (
     <div className="pt-32">
-      <section className="mx-auto max-w-6xl px-6">
-        <p className="text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure">SERVICES</p>
-        <h1 className="mt-4 max-w-3xl font-display text-[clamp(1.75rem,4vw,3rem)] font-bold leading-[1.05]">
+      <section className="mx-auto max-w-7xl px-6">
+        <p className="eyebrow-rule text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure">SERVICES</p>
+        <h1 className="mt-4 max-w-5xl font-display text-[clamp(2.25rem,5.2vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.025em]">
           End-to-end visual solutions built for <span className="aso-text-gradient">growth and authority.</span>
         </h1>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
           Whether you’re launching a new venture, running a campaign or refreshing an established identity, I bring structured creative execution from first idea to final file.
         </p>
         <p className="mt-3 max-w-2xl text-sm text-muted">
@@ -47,10 +48,10 @@ export default async function Services() {
 
       {carousels.length > 0 && (
         <section id="carousels" className="mt-10 scroll-mt-20 overflow-hidden bg-navy py-14 text-white sm:mt-20 sm:py-20">
-          <div className="mx-auto max-w-6xl px-6">
+          <div className="mx-auto max-w-7xl px-6">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-semibold tracking-[0.3em] text-sky">CAROUSEL DESIGN</p>
-              <h2 className="mt-4 font-display text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-tight">
+              <h2 className="mt-4 font-display text-[clamp(2rem,4.6vw,3.5rem)] font-extrabold leading-[1.04] tracking-tight">
                 Swipe-worthy <span className="text-sky">carousels.</span>
               </h2>
               <p className="mt-4 text-ice">
@@ -62,15 +63,15 @@ export default async function Services() {
         </section>
       )}
 
-      <section className="mx-auto mt-16 max-w-6xl px-6">
+      <section className="mx-auto mt-16 max-w-7xl px-6">
         {services.map((s) => (
-          <section key={s.slug} id={s.slug} className="grid scroll-mt-24 gap-10 border-t border-line py-14 lg:grid-cols-12">
+          <section key={s.slug} id={s.slug} className="line-row group grid scroll-mt-24 gap-10 py-16 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
-              <span className="font-display text-sm text-royal dark:text-light-azure">{s.no}</span>
-              <h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">{s.title}</h2>
+              <span className="big-no text-6xl">{s.no}</span>
+              <h2 className="mt-5 font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">{s.title}</h2>
               <p className="mt-4 text-base leading-relaxed text-muted">{s.summary}</p>
               <Link href={`/contact?service=${s.slug}`}
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-royal px-6 py-3 text-sm font-medium text-white hover:bg-bright">
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-royal px-7 py-3.5 text-sm font-semibold text-white hover:bg-bright">
                 Start a project <ArrowUpRight size={16} />
               </Link>
             </Reveal>
@@ -83,7 +84,7 @@ export default async function Services() {
               </div>
               <Link href={s.slug === "carousel-design" && carousels.length ? "#carousels" : "/work"} className="group grid grid-cols-3 gap-2 self-start" aria-label={`See ${s.title} work`}>
                 {(previews[s.slug]?.length ? previews[s.slug] : [null, null, null]).slice(0, 3).map((src, i) => (
-                  <div key={i} className="relative aspect-[4/5] overflow-hidden rounded-md bg-surface">
+                  <div key={i} className="relative aspect-[4/5] overflow-hidden rounded-lg bg-surface">
                     {src
                       ? <Image src={src} alt="" fill sizes="160px" className="object-cover transition duration-500 group-hover:scale-105" />
                       : <div className="absolute inset-0 aso-gradient opacity-40" />}
@@ -96,21 +97,25 @@ export default async function Services() {
         ))}
       </section>
 
-      <section className="mt-10 bg-surface py-20">
-        <div className="mx-auto max-w-6xl px-6">
-          <Reveal><h2 className="font-display text-2xl font-bold md:text-3xl">How a project runs</h2></Reveal>
-          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s, i) => (
-              <li key={s.no} className="group relative h-full overflow-hidden rounded-lg border border-line bg-bg p-6 transition duration-300 hover:-translate-y-1 hover:border-royal hover:shadow-[0_20px_40px_-24px_var(--color-royal)]">
-                <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 aso-gradient transition-transform duration-500 group-hover:scale-x-100" />
-                <Reveal delay={i * 0.08}>
-                  <span className="inline-block font-display text-sm text-royal transition duration-300 group-hover:translate-x-1 dark:text-light-azure">{s.no}</span>
-                  <h3 className="mt-3 font-display text-lg font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
+      <section className="mt-10 bg-surface py-24 lg:py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal><h2 className="font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">How a project runs</h2></Reveal>
+          <div className="relative mt-14">
+            <div aria-hidden className="absolute inset-x-0 top-[7px] hidden h-0.5 bg-line lg:block" />
+            <DrawLine className="absolute inset-x-0 top-[7px] hidden h-0.5 lg:block" />
+            <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {steps.map((s, i) => (
+                <li key={s.no} className="relative border-l-2 border-line pl-6 lg:border-l-0 lg:pl-0">
+                  <Reveal delay={i * 0.1}>
+                    <span aria-hidden className="absolute -left-[9px] top-0 size-4 rounded-full border-[3px] border-royal bg-surface lg:static lg:block" />
+                    <span className="block font-display text-5xl font-extrabold leading-none text-royal/25 lg:mt-7 dark:text-light-azure/30">{s.no}</span>
+                    <h3 className="mt-4 font-display text-2xl font-bold tracking-tight">{s.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.text}</p>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 

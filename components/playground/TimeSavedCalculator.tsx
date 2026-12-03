@@ -29,12 +29,12 @@ export function TimeSavedCalculator() {
   const workDays = yearlySaved / 8;
 
   const num = (n: number, d = 0) => n.toLocaleString("en-NG", { maximumFractionDigits: d, minimumFractionDigits: d });
-  const field = "w-full rounded-sm border border-line bg-bg p-2.5 text-sm focus:border-[var(--accent)] focus:outline-none";
+  const field = "w-full rounded-xl border border-line bg-bg p-2.5 text-sm focus:border-[var(--accent)] focus:outline-none";
 
   return (
     <section aria-labelledby="time-title">
-      <p className="accent-text text-xs font-semibold tracking-[0.3em]">TIME-SAVED CALCULATOR</p>
-      <h2 id="time-title" className="mt-3 font-display text-2xl font-bold md:text-3xl">How much time could automation give you back?</h2>
+      <p className="eyebrow-rule accent-text text-xs font-semibold tracking-[0.3em]">TIME-SAVED CALCULATOR</p>
+      <h2 id="time-title" className="mt-3 font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">How much time could automation give you back?</h2>
       <p className="mt-2 max-w-xl text-muted">List the repetitive tasks your team does every week. The examples below are a starting point, so edit them to match your business.</p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-12">
@@ -58,7 +58,7 @@ export function TimeSavedCalculator() {
 
           <div className="grid gap-4 pt-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="rate" className="mb-1 block text-sm font-medium">What is one hour of your team’s time worth?</label>
+              <label htmlFor="rate" className="mb-1.5 block text-sm font-semibold">What is one hour of your team’s time worth?</label>
               <div className="flex gap-2">
                 <select aria-label="Currency" value={cur} onChange={(e) => setCur(e.target.value as "$" | "₦")} className={`${field} w-20`}>
                   <option>$</option><option>₦</option>
@@ -67,7 +67,7 @@ export function TimeSavedCalculator() {
               </div>
             </div>
             <div>
-              <label htmlFor="eff" className="mb-1 block text-sm font-medium">Share of the work automation handles: {eff}%</label>
+              <label htmlFor="eff" className="mb-1.5 block text-sm font-semibold">Share of the work automation handles: {eff}%</label>
               <input id="eff" type="range" min={30} max={95} step={5} value={eff} onChange={(e) => setEff(Number(e.target.value))} className="mt-3 w-full accent-[var(--accent)]" />
             </div>
           </div>
@@ -81,8 +81,8 @@ export function TimeSavedCalculator() {
               <p className="mt-1 text-sm text-ice/70">saved per year · about {num(weeklySaved, 1)} hours a week</p>
             </div>
             <div className="grid grid-cols-2 gap-4 border-t border-white/15 pt-5">
-              <div><p className="font-display text-2xl font-bold">{cur}{num(money)}</p><p className="text-xs text-ice/70">worth of time per year</p></div>
-              <div><p className="font-display text-2xl font-bold">{num(workDays)}</p><p className="text-xs text-ice/70">working days freed up</p></div>
+              <div><p className="font-display text-3xl font-bold tracking-tight">{cur}{num(money)}</p><p className="text-xs text-ice/70">worth of time per year</p></div>
+              <div><p className="font-display text-3xl font-bold tracking-tight">{num(workDays)}</p><p className="text-xs text-ice/70">working days freed up</p></div>
             </div>
             <p className="text-xs leading-relaxed text-ice/60">An estimate based on your inputs. Real savings depend on your tools and processes.</p>
             <Link href="/ai#estimate" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-medium text-[var(--accent-on)] transition hover:brightness-110">

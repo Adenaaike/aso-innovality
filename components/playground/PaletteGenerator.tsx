@@ -97,13 +97,13 @@ export function PaletteGenerator() {
     persist([hexes, ...saved].slice(0, 12));
   }
 
-  const btn = "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition";
+  const btn = "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition";
 
   return (
     <section aria-labelledby="palette-title" className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 id="palette-title" className="font-display text-2xl font-bold">Colour Palette Generator</h2>
+          <h2 id="palette-title" className="font-display text-3xl font-bold tracking-tight">Colour Palette Generator</h2>
           <p className="mt-1 text-sm text-muted">Lock the colours you love, then generate the rest. Locked colours guide the harmony.</p>
         </div>
         <div className="flex gap-2">
@@ -125,7 +125,7 @@ export function PaletteGenerator() {
         ))}
       </div>
 
-      <ul className="grid overflow-hidden rounded-sm sm:grid-cols-5">
+      <ul className="grid overflow-hidden rounded-xl sm:grid-cols-5">
         {swatches.map((s, i) => {
           const fg = textOn(s.hex);
           return (
@@ -155,7 +155,7 @@ export function PaletteGenerator() {
             {saved.map((p, i) => (
               <li key={p.join()} className="flex items-center gap-2">
                 <button onClick={() => setSwatches(p.map((hex) => ({ hex, locked: false })))}
-                  aria-label={`Load palette ${p.join(", ")}`} className="flex h-10 flex-1 overflow-hidden rounded-sm border border-line">
+                  aria-label={`Load palette ${p.join(", ")}`} className="flex h-10 flex-1 overflow-hidden rounded-xl border border-line">
                   {p.map((hex) => <span key={hex} className="flex-1" style={{ background: hex }} />)}
                 </button>
                 <button onClick={() => persist(saved.filter((_, j) => j !== i))} aria-label="Delete palette"

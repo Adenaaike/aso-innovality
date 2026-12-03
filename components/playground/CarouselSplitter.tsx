@@ -90,8 +90,8 @@ export function CarouselSplitter() {
 
   return (
     <section aria-labelledby="cs-title">
-      <p className="accent-text text-xs font-semibold tracking-[0.3em]">CAROUSEL SPLITTER</p>
-      <h2 id="cs-title" className="mt-3 font-display text-2xl font-bold md:text-3xl">One wide image, a seamless swipe.</h2>
+      <p className="eyebrow-rule accent-text text-xs font-semibold tracking-[0.3em]">CAROUSEL SPLITTER</p>
+      <h2 id="cs-title" className="mt-3 font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">One wide image, a seamless swipe.</h2>
       <p className="mt-2 max-w-xl text-muted">Upload a panorama or wide design, choose how many slides, and download them ready for Instagram. Nothing is uploaded: it all happens in your browser.</p>
 
       <div className="mt-8 space-y-6">

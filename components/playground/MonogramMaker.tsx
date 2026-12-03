@@ -95,16 +95,16 @@ export function MonogramMaker() {
   return (
     <section aria-labelledby="monogram-title">
       <span aria-hidden className={`${scriptFont.className} absolute opacity-0`}>Aa</span>
-      <p className="accent-text text-xs font-semibold tracking-[0.3em]">MONOGRAM MAKER</p>
-      <h2 id="monogram-title" className="mt-3 font-display text-2xl font-bold md:text-3xl">Turn your initials into a mark.</h2>
+      <p className="eyebrow-rule accent-text text-xs font-semibold tracking-[0.3em]">MONOGRAM MAKER</p>
+      <h2 id="monogram-title" className="mt-3 font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">Turn your initials into a mark.</h2>
       <p className="mt-2 max-w-xl text-muted">Pick a frame, a font style and a colour, then download your monogram as a high-resolution PNG.</p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-5">
           <div>
-            <label htmlFor="mono-text" className="mb-1 block text-sm font-medium">Initials (1–3 letters)</label>
+            <label htmlFor="mono-text" className="mb-1.5 block text-sm font-semibold">Initials (1–3 letters)</label>
             <input id="mono-text" value={o.text} maxLength={3} onChange={(e) => set("text", e.target.value.replace(/[^A-Za-z0-9&]/g, ""))}
-              className="w-full rounded-sm border border-line bg-bg p-3 font-display text-lg focus:border-[var(--accent)] focus:outline-none" />
+              className="w-full rounded-xl border border-line bg-bg p-3 font-display text-lg focus:border-[var(--accent)] focus:outline-none" />
           </div>
           <fieldset>
             <legend className="mb-2 text-sm font-medium">Frame</legend>

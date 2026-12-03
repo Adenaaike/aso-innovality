@@ -7,8 +7,8 @@ export function RemixTool() {
 
   return (
     <section aria-labelledby="remix-tool-title">
-      <p className="accent-text text-xs font-semibold tracking-[0.3em]">REMIX THIS SITE</p>
-      <h2 id="remix-tool-title" className="mt-3 font-display text-2xl font-bold md:text-3xl">See this whole website in your brand.</h2>
+      <p className="eyebrow-rule accent-text text-xs font-semibold tracking-[0.3em]">REMIX THIS SITE</p>
+      <h2 id="remix-tool-title" className="mt-3 font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">See this whole website in your brand.</h2>
       <p className="mt-2 max-w-xl text-muted">
         Pick a brand personality and watch every page transform: colours, gradients, glows and fonts. Browse around, share your remix, and reset anytime from the bar at the bottom.
       </p>
@@ -30,7 +30,7 @@ export function RemixTool() {
           className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-medium text-[var(--accent-on)] hover:brightness-110">
           <Palette size={16} /> Use my own colours
         </button>
-        <a href="#brand-quiz" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-medium hover:border-[var(--accent)]">
+        <a href="#brand-quiz" className="inline-flex items-center gap-2 rounded-full border border-fg/25 px-7 py-3.5 text-sm font-semibold hover:border-[var(--accent)]">
           <Wand2 size={16} /> Find my brand personality first
         </a>
       </div>

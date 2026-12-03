@@ -16,7 +16,7 @@
   --color-soft-grey: #F4F7FA;
   --color-neutral-grey: #888888;
 
-  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
@@ -184,3 +184,62 @@ html[data-remix-anim] * { transition: background-color 0.5s, border-color 0.5s, 
   background: linear-gradient(100deg, var(--color-azure), var(--color-light-azure) 50%, var(--color-pale-blue));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
+
+/* ===== Homepage redesign (v2) ===== */
+/* Hero reel: two columns of real project covers gliding in opposite directions */
+@keyframes reel-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes reel-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+@keyframes reel-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.reel-up { animation: reel-up 46s linear infinite; }
+.reel-down { animation: reel-down 54s linear infinite; }
+.reel-left { animation: reel-left 40s linear infinite; }
+/* The reel stops while a mouse is over it, or after the visitor presses its pause button */
+.reel:hover .reel-up, .reel:hover .reel-down, .reel:hover .reel-left,
+.reel[data-paused] .reel-up, .reel[data-paused] .reel-down, .reel[data-paused] .reel-left { animation-play-state: paused; }
+
+/* Hero headline: each line rises into place once */
+@keyframes line-rise { from { transform: translateY(105%); } to { transform: none; } }
+.line-rise { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.line-rise > span { display: block; animation: line-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--rise-delay, 0s); }
+
+/* The Ideas, Identity, Innovation thread: blue, red, gold */
+.thread-gradient { background-image: linear-gradient(90deg, var(--color-royal), var(--color-sky) 30%, #E5484D 62%, #E0A526 100%); }
+
+/* Practice rows: the practice colour floods in from the left */
+.practice-row::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent-soft);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.practice-row:hover::before, .practice-row:focus-within::before { transform: scaleX(1); }
+.practice-row::after {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent);
+  transform: scaleY(0); transform-origin: top; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.practice-row:hover::after, .practice-row:focus-within::after { transform: scaleY(1); }
+.outline-number { color: transparent; -webkit-text-stroke: 1.5px var(--accent); transition: color 0.4s; }
+.practice-row:hover .outline-number, .practice-row:focus-within .outline-number { color: var(--accent); }
+
+/* ===== Site-wide system (v2) ===== */
+/* Section labels get a short leading rule */
+.eyebrow-rule { display: flex; align-items: center; gap: 0.75rem; }
+.eyebrow-rule::before { content: ""; height: 1px; width: 2.5rem; flex-shrink: 0; background: currentColor; }
+.text-center .eyebrow-rule { justify-content: center; }
+
+/* Page transition: each page fades and rises in */
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Numbered rows (benefits, principles, services): a line that fills with the accent colour */
+.line-row { position: relative; border-top: 1px solid var(--line); }
+.line-row::before {
+  content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: var(--accent-grad);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.line-row:hover::before, .line-row:focus-within::before { transform: scaleX(1); }
+.big-no { font-family: var(--font-display); font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--accent); transition: color 0.4s; }
+.line-row:hover .big-no, .group:hover .big-no { color: var(--accent); }
+
+/* Playground: every tool sits in its own framed panel */
+.tool-frame { position: relative; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--bg); padding: 1.5rem; overflow: hidden; }
+.tool-frame::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--accent-grad); }
+@media (min-width: 768px) { .tool-frame { padding: 2.75rem; } }

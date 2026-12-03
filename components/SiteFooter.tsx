@@ -13,16 +13,17 @@ const PAGE_LINKS = [
 ];
 
 const row = "flex flex-wrap items-center gap-x-8 gap-y-3";
-const main = "inline-flex items-center gap-2 font-medium leading-normal transition hover:text-royal dark:hover:text-light-azure";
+const main = "inline-flex items-center gap-2 font-display text-lg font-semibold leading-normal transition hover:text-royal dark:hover:text-light-azure";
 const pill = "inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-medium transition hover:border-royal hover:text-royal";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-surface">
-      <div className="mx-auto max-w-6xl px-6 py-16">
+    <footer className="relative border-t border-line bg-surface">
+      <span aria-hidden className="thread-gradient absolute inset-x-0 top-0 h-[3px]" />
+      <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Link href="/" className="font-display text-lg font-bold tracking-[0.25em]" aria-label="ASO Innovality home">
+            <Link href="/" className="font-display text-2xl font-extrabold tracking-[0.2em] md:text-3xl" aria-label="ASO Innovality home">
               ASO<span className="aso-text-gradient"> INNOVALITY</span>
             </Link>
             <p className="mt-5 max-w-sm text-base leading-relaxed text-muted">The creative-tech studio of Adenaike Sodiq Olusegun.</p>

@@ -60,13 +60,13 @@ export default async function CaseStudy({ params }: Props) {
   const label = "font-display text-xs font-semibold uppercase tracking-[0.2em] text-muted";
 
   return (
-    <article className="mx-auto max-w-6xl px-6 pt-28 pb-24">
+    <article className="mx-auto max-w-7xl px-6 pt-28 pb-24">
       <Link href="/work" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-royal"><ArrowLeft size={14} /> All work</Link>
 
       <header className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
           {p.category && <p className="text-xs font-semibold uppercase tracking-[0.3em] text-royal dark:text-light-azure">{p.category.name}</p>}
-          <h1 className="mt-4 font-display text-[clamp(1.75rem,4vw,3rem)] font-bold leading-[1.05]">{p.title}</h1>
+          <h1 className="mt-4 font-display text-[clamp(2.25rem,5.2vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.025em]">{p.title}</h1>
           {p.summary && <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">{p.summary}</p>}
         </div>
         {meta.length > 0 && (
@@ -86,7 +86,7 @@ export default async function CaseStudy({ params }: Props) {
 
       {p.cover_url && (
         <figure className="mt-10">
-          <div className="overflow-hidden rounded-lg bg-surface">
+          <div className="overflow-hidden rounded-2xl bg-surface">
             <Image src={p.cover_url} alt={coverImg?.alt || p.title} width={2000} height={2000} loading="eager"
               sizes="(min-width:1152px) 1104px, 100vw" className="mx-auto h-auto max-h-[65vh] w-auto max-w-full" />
           </div>
@@ -104,14 +104,14 @@ export default async function CaseStudy({ params }: Props) {
               {b.points ? (
                 <div className="grid gap-4 sm:grid-cols-2 md:col-span-9">
                   {b.points.map((x, k) => (
-                    <div key={k} className="rounded-lg border border-line p-5">
-                      <h3 className="font-display text-sm font-semibold">{x.label}</h3>
+                    <div key={k} className="line-row accent-design py-5">
+                      <h3 className="font-display text-lg font-bold tracking-tight">{x.label}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-muted">{x.text}</p>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-base leading-relaxed md:col-span-8 md:text-lg">{b.text}</p>
+                <p className="text-lg leading-relaxed md:col-span-8 md:text-xl">{b.text}</p>
               )}
             </section>
           </Reveal>
@@ -179,7 +179,7 @@ export default async function CaseStudy({ params }: Props) {
       )}
 
       <div className="mt-16 rounded-lg aso-gradient px-8 py-12 text-center text-navy">
-        <h2 className="font-display text-2xl font-bold md:text-3xl">Have a project like this in mind?</h2>
+        <h2 className="font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">Have a project like this in mind?</h2>
         <Link href="/contact" className="mt-6 inline-flex rounded-full bg-navy px-6 py-3 text-sm font-medium text-white hover:bg-royal">Start a project</Link>
       </div>
 

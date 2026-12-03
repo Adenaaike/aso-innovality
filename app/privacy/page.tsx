@@ -13,8 +13,8 @@ const UPDATED = "6 November 2026";
 export default function Privacy() {
   return (
     <div className="mx-auto max-w-3xl px-6 pt-32 pb-24">
-      <p className="text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure">PRIVACY POLICY</p>
-      <h1 className="mt-4 font-display text-[clamp(1.75rem,4vw,3rem)] font-bold leading-[1.05]">
+      <p className="eyebrow-rule text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure">PRIVACY POLICY</p>
+      <h1 className="mt-4 font-display text-[clamp(2.25rem,5.2vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.025em]">
         How I handle <span className="aso-text-gradient">your information.</span>
       </h1>
       <p className="mt-4 text-sm text-muted">Last updated: {UPDATED}</p>
