@@ -113,7 +113,7 @@ export default function AdminSettings() {
             <label htmlFor="rate" className={label}>Naira exchange rate (₦ per $1)</label>
             <input id="rate" type="number" min={0} step="any" value={s.ngnRate || ""} onChange={(e) => set("ngnRate", Number(e.target.value) || 0)}
               className={input} placeholder="Enter today’s rate" />
-            <p className="mt-1 text-xs text-muted">Used to show ₦ prices on the calculators. Leave empty to show USD only. Update it when the rate changes.</p>
+            <p className="mt-1 text-xs text-muted">Only used for calculator options that have no Naira price of their own. Update it when the rate changes.</p>
           </div>
         </section>
         <section className={card}>

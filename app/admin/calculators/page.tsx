@@ -26,6 +26,8 @@ const optionFields: Field[] = [
   { key: "description", label: "Short description", type: "text", placeholder: "e.g. Up to 10 pages with basic SEO" },
   { key: "price_usd", label: "Price in USD", type: "number", placeholder: "Leave empty for “On request”",
     hint: "Leave empty to show “On request” (excluded from the total)." },
+  { key: "price_ngn", label: "Price in Naira (₦), for clients in Nigeria", type: "number", placeholder: "e.g. 300000",
+    hint: "Shown when visitors switch the calculator to ₦. Leave empty to convert the USD price with the rate in Settings." },
   { key: "billing", label: "Billing", type: "select", options: BILLING, required: true,
     hint: "Monthly options only show when visitors switch the calculator to Monthly." },
   { key: "unit", label: "Unit (quantity steps only)", type: "text", placeholder: "e.g. per poster" },
@@ -44,7 +46,7 @@ export default function AdminCalculators() {
       <div>
         <h1 className="font-display text-3xl font-bold">Calculators</h1>
         <p className="mt-2 text-sm text-muted">
-          Build each calculator: add <strong>steps</strong> first, then the <strong>options</strong> inside each step. Prices are in USD; the ₦ rate is in Settings.
+          Build each calculator: add <strong>steps</strong> first, then the <strong>options</strong> inside each step. Prices are in USD for international clients, with a separate Naira price for clients in Nigeria.
         </p>
       </div>
 
@@ -65,7 +67,7 @@ export default function AdminCalculators() {
       {steps.map((s) => (
         <CollectionEditor key={s.id} table="calc_options" title={`Options: ${String(s.title)}`}
           fields={optionFields} filter={{ column: "step_id", value: s.id }}
-          summary={(r) => `${r.name} · ${r.price_usd === null || r.price_usd === undefined ? "On request" : `$${r.price_usd}`}${r.billing === "monthly" ? " / month" : ""}`} />
+          summary={(r) => `${r.name} · ${r.price_usd === null || r.price_usd === undefined ? "On request" : `$${r.price_usd}${r.price_ngn ? ` · ₦${Number(r.price_ngn).toLocaleString("en-NG")}` : ""}`}${r.billing === "monthly" ? " / month" : ""}`} />
       ))}
     </div>
   );

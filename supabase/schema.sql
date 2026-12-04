@@ -155,6 +155,7 @@ create table public.calc_options (
   name text not null,
   description text,
   price_usd numeric,
+  price_ngn numeric, -- Naira price for clients in Nigeria (added Dec 2026)
   unit text,
   features text[] not null default '{}',
   billing text not null default 'one_off' check (billing in ('one_off', 'monthly')),

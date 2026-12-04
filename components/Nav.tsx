@@ -21,6 +21,7 @@ export function Nav() {
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<Menu>(null); // desktop dropdowns
+  const [section, setSection] = useState<Menu>(null); // mobile dropdowns
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => setMounted(true), []);
@@ -33,7 +34,7 @@ export function Nav() {
     return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); };
   }, []);
   const showCta = pathname !== "/" || scrolled;
-  useEffect(() => { setOpen(false); setMenu(null); }, [pathname]);
+  useEffect(() => { setOpen(false); setMenu(null); setSection(null); }, [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); setMenu(null); } };
@@ -50,7 +51,8 @@ export function Nav() {
 
   const openMenu = (m: Menu) => { if (closeTimer.current) clearTimeout(closeTimer.current); setMenu(m); };
   const closeMenu = () => { closeTimer.current = setTimeout(() => setMenu(null), 150); };
-  const leave = () => { setMenu(null); setOpen(false); }; // for links to the same page (#anchors)
+  const leave = () => { setMenu(null); setOpen(false); setSection(null); }; // for links to the same page (#anchors)
+  const toggleSection = (m: Exclude<Menu, null>) => setSection((cur) => (cur === m ? null : m));
 
   const linkClass = "relative rounded-full px-3 py-2 text-sm text-muted transition-colors hover:text-fg aria-[current=page]:text-fg";
   const underline = <span aria-hidden className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded aso-gradient" />;
@@ -185,7 +187,7 @@ export function Nav() {
             aria-label={mounted ? `Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode` : "Toggle theme"}>
             {mounted && resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <button onClick={() => setOpen((v) => !v)} className="grid size-10 place-items-center rounded-full border border-line lg:hidden"
+          <button onClick={() => { setOpen((v) => !v); setSection(null); }} className="grid size-10 place-items-center rounded-full border border-line lg:hidden"
             aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"}>
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -195,56 +197,86 @@ export function Nav() {
       {open && (
         <nav id="mobile-menu" aria-label="Mobile" className="h-[calc(100svh-4rem)] overflow-y-auto bg-bg px-6 py-8 lg:hidden">
           <ul className="space-y-2">
-            {nav.map((item, i) => (
-              <li key={item.href}>
-                <Link href={item.href} aria-current={isActive(item.href) ? "page" : undefined}
-                  className="flex items-baseline gap-4 py-2 font-display text-xl font-medium aria-[current=page]:text-royal">
-                  <span className="text-xs text-muted">0{i + 1}</span>{item.label}
-                </Link>
+            {nav.map((item, i) => {
+              const m: Menu = item.href === "/services" ? "services" : item.href === "/playground" ? "playground" : null;
+              const number = <span className="text-xs text-muted">0{i + 1}</span>;
 
-                {item.href === "/services" && (
-                  <ul className="mt-1 mb-3 grid gap-2 pl-8">
-                    {PRACTICES.map((p) => {
-                      const Icon = p.Icon;
-                      return (
-                        <li key={p.key}>
-                          <Link href={p.href} aria-current={pathname.startsWith(p.href) ? "page" : undefined}
-                            className={`accent-${p.key} flex items-center gap-3 rounded-lg border border-line p-3 transition hover:border-[var(--accent)] aria-[current=page]:border-[var(--accent)]`}>
-                            <span className="accent-icon grid size-9 shrink-0 place-items-center rounded-full"><Icon size={16} /></span>
-                            <span className="min-w-0">
-                              <span className="block text-sm font-semibold">{p.title}</span>
-                              <span className="block truncate text-xs text-muted">{p.text}</span>
-                            </span>
-                            <ArrowUpRight size={16} className="ml-auto shrink-0 text-muted" />
-                          </Link>
-                        </li>
-                      );
-                    })}
-                    <li>
-                      <Link href="/estimate" className="inline-flex items-center gap-1 py-1 text-sm font-medium text-royal dark:text-light-azure">
-                        Get an instant estimate <ArrowUpRight size={14} />
-                      </Link>
-                    </li>
-                  </ul>
-                )}
-
-                {item.href === "/playground" && (
-                  <div className="mt-1 mb-3 space-y-4 pl-8">
-                    {PLAYGROUND_SECTIONS.filter((s) => toolsFor(s.key).length).map((s) => (
-                      <div key={s.key} className={`accent-${s.key}`}>
-                        <p className="accent-text text-[10px] font-semibold uppercase tracking-[0.25em]">{s.title}</p>
-                        <div className="mt-1.5 grid grid-cols-2 gap-x-2">
-                          {toolsFor(s.key).map((t) => <ToolLink key={t.id} {...t} />)}
-                        </div>
-                      </div>
-                    ))}
-                    <Link href="/wall" onClick={leave} className="inline-flex items-center gap-1 py-1 text-sm font-medium text-royal dark:text-light-azure">
-                      Add your colour to the Idea Wall <ArrowUpRight size={14} />
+              // Plain links: Work, About, Journal, Contact
+              if (!m) {
+                return (
+                  <li key={item.href}>
+                    <Link href={item.href} aria-current={isActive(item.href) ? "page" : undefined}
+                      className="flex items-baseline gap-4 py-2 font-display text-xl font-medium aria-[current=page]:text-royal">
+                      {number}{item.label}
                     </Link>
+                  </li>
+                );
+              }
+
+              // Services and Playground: tap to open or close the dropdown
+              const isOpen = section === m;
+              const panelId = `mobile-${m}`;
+              return (
+                <li key={item.href}>
+                  <button type="button" onClick={() => toggleSection(m)} aria-expanded={isOpen} aria-controls={panelId}
+                    className={`flex w-full items-baseline gap-4 py-2 text-left font-display text-xl font-medium ${isActive(item.href) ? "text-royal" : ""}`}>
+                    {number}{item.label}
+                    <ChevronDown aria-hidden size={20} className={`ml-auto self-center text-muted transition duration-300 ${isOpen ? "rotate-180" : ""}`} />
+                  </button>
+
+                  {/* Slides open and closed; hidden links cannot be tabbed to while closed */}
+                  <div id={panelId} inert={!isOpen}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                    <div className="min-w-0 overflow-hidden">
+                      {m === "services" ? (
+                        <ul className="mt-1 mb-3 flex flex-col gap-2 pl-8">
+                          {PRACTICES.map((p) => {
+                            const Icon = p.Icon;
+                            return (
+                              <li key={p.key} className="min-w-0">
+                                <Link href={p.href} aria-current={pathname.startsWith(p.href) ? "page" : undefined}
+                                  className={`accent-${p.key} flex min-w-0 items-center gap-3 rounded-lg border border-line p-3 transition hover:border-[var(--accent)] aria-[current=page]:border-[var(--accent)]`}>
+                                  <span className="accent-icon grid size-9 shrink-0 place-items-center rounded-full"><Icon size={16} /></span>
+                                  <span className="min-w-0 flex-1">
+                                    <span className="block text-sm font-semibold">{p.title}</span>
+                                    <span className="line-clamp-2 block text-xs leading-relaxed text-muted">{p.text}</span>
+                                  </span>
+                                  <ArrowUpRight size={16} className="shrink-0 text-muted" />
+                                </Link>
+                              </li>
+                            );
+                          })}
+                          <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-1">
+                            <Link href="/services" className="py-1 text-sm font-medium text-fg">All services</Link>
+                            <Link href="/estimate" className="inline-flex items-center gap-1 py-1 text-sm font-medium text-royal dark:text-light-azure">
+                              Get an instant estimate <ArrowUpRight size={14} />
+                            </Link>
+                          </li>
+                        </ul>
+                      ) : (
+                        <div className="mt-1 mb-3 space-y-4 pl-8">
+                          {PLAYGROUND_SECTIONS.filter((s) => toolsFor(s.key).length).map((s) => (
+                            <div key={s.key} className={`accent-${s.key}`}>
+                              <p className="accent-text text-[10px] font-semibold uppercase tracking-[0.25em]">{s.title}</p>
+                              {/* One column on phones so the full tool names fit */}
+                              <div className="mt-1.5 grid grid-cols-1 gap-x-2 sm:grid-cols-2">
+                                {toolsFor(s.key).map((t) => <ToolLink key={t.id} {...t} />)}
+                              </div>
+                            </div>
+                          ))}
+                          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                            <Link href="/playground" onClick={leave} className="py-1 text-sm font-medium text-fg">All playground tools</Link>
+                            <Link href="/wall" onClick={leave} className="inline-flex items-center gap-1 py-1 text-sm font-medium text-royal dark:text-light-azure">
+                              Add your colour to the Idea Wall <ArrowUpRight size={14} />
+                            </Link>
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                )}
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
           {/* Closes the menu, then opens the Start your project panel */}
           <div onClick={() => setOpen(false)} className="mt-8">

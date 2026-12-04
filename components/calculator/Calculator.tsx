@@ -7,7 +7,7 @@ import { Check, Copy, Download, FileText, MessageCircle, Minus, Plus } from "luc
 import type { CalcOption, CalcStep } from "@/lib/calculators";
 
 type Billing = "one_off" | "monthly";
-type Line = { label: string; usd: number | null };
+type Line = { label: string; amount: number | null }; // in the chosen currency; null = "On request"
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 // Accent-aware class helpers (colour comes from the hub: blue / red / gold)
@@ -78,16 +78,24 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
   const [qty, setQty] = useState<Record<string, number>>({});
   const [cur, setCur] = useState<"USD" | "NGN">("USD");
   const [copied, setCopied] = useState(false);
-  const canNgn = ngnRate > 0;
+  // The ₦ button shows when any option has its own Naira price, or a rate is set in Settings
+  const canNgn = ngnRate > 0 || steps.some((s) => s.options.some((o) => o.price_ngn !== null));
+  const inNgn = cur === "NGN" && canNgn;
   const monthly = billing === "monthly";
   const per = monthly ? " / month" : "";
 
   const usd = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
-  const ngn = (n: number) => new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(n * ngnRate);
-  const fmt = (n: number) => (cur === "NGN" && canNgn ? ngn(n) : usd(n));
-  const alt = (n: number) => (!canNgn ? null : cur === "NGN" ? usd(n) : ngn(n));
-  const both = (n: number) => (canNgn ? `${usd(n)} (${ngn(n)})` : usd(n));
-  const priceLabel = (o: CalcOption) => (o.price_usd === null ? "On request" : `${fmt(o.price_usd)}${per}`);
+  const ngn = (n: number) => new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(n);
+  const fmt = (n: number) => (inNgn ? ngn(n) : usd(n));
+  // USD prices are for international clients. Naira prices are set separately for clients in Nigeria;
+  // an option without one falls back to its USD price converted at the Settings rate.
+  const priceOf = (o: CalcOption): number | null => {
+    if (o.price_usd === null) return null;
+    if (!inNgn) return o.price_usd;
+    if (o.price_ngn !== null) return o.price_ngn;
+    return ngnRate > 0 ? Math.round(o.price_usd * ngnRate) : null;
+  };
+  const priceLabel = (o: CalcOption) => { const p = priceOf(o); return p === null ? "On request" : `${fmt(p)}${per}`; };
 
   const visible = useMemo(
     () => steps.map((s) => ({ ...s, options: s.options.filter((o) => o.billing === billing) })).filter((s) => s.options.length > 0),
@@ -107,18 +115,18 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
     for (const s of visible) {
       if (s.kind === "single") {
         const o = s.options.find((x) => x.id === chosenOf(s, single));
-        if (o) out.push({ label: o.name, usd: o.price_usd });
+        if (o) out.push({ label: o.name, amount: priceOf(o) });
       } else if (s.kind === "multi") {
-        for (const o of s.options) if ((multi[s.id] ?? []).includes(o.id)) out.push({ label: o.name, usd: o.price_usd });
+        for (const o of s.options) if ((multi[s.id] ?? []).includes(o.id)) out.push({ label: o.name, amount: priceOf(o) });
       } else {
         for (const o of s.options) {
           const q = qty[o.id] ?? 0;
-          if (q > 0) out.push({ label: `${o.name} × ${q}`, usd: o.price_usd === null ? null : o.price_usd * q });
+          if (q > 0) { const p = priceOf(o); out.push({ label: `${o.name} × ${q}`, amount: p === null ? null : p * q }); }
         }
       }
     }
     return out;
-  }, [visible, single, multi, qty]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [visible, single, multi, qty, cur]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Sticky mobile bar: only while the calculator is on screen and the estimate panel isn't
   const rootRef = useRef<HTMLDivElement>(null);
@@ -147,21 +155,21 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
     );
   }
 
-  const total = lines.reduce((a, l) => a + (l.usd ?? 0), 0);
-  const onRequest = lines.some((l) => l.usd === null);
+  const total = lines.reduce((a, l) => a + (l.amount ?? 0), 0);
+  const onRequest = lines.some((l) => l.amount === null);
   const ready = lines.length > 0;
 
-  const lineText = (l: Line) => (l.usd === null ? "On request" : `${both(l.usd)}${per}`);
+  const lineText = (l: Line) => (l.amount === null ? "On request" : `${fmt(l.amount)}${per}`);
   const summary = [
     ...lines.map((l) => `• ${l.label}: ${lineText(l)}`),
     "",
-    `Estimated total: ${both(total)}${per}`,
+    `Estimated total: ${fmt(total)}${per}`,
     ...(onRequest ? ["(Items marked “On request” will be quoted separately.)"] : []),
-    ...(canNgn ? [`(Converted at ₦${ngnRate.toLocaleString("en-NG")} to $1)`] : []),
+    ...(inNgn ? ["(Naira prices, for clients in Nigeria.)"] : []),
   ];
   const waHref = `https://wa.me/${whatsapp}?text=${encodeURIComponent([`Hello ASO, I used your ${calcName}.`, "", ...summary, "", "Please send me a formal quote."].join("\n"))}`;
   const brief = [`From the ${calcName}:`, ...summary, "", "About my project: "].join("\n");
-  const quoteHref = `/contact?service=${contactService}&brief=${encodeURIComponent(brief)}${!monthly && total > 0 ? `&budget=${Math.round(total)}` : ""}`;
+  const quoteHref = `/contact?service=${contactService}&brief=${encodeURIComponent(brief)}${!monthly && !inNgn && total > 0 ? `&budget=${Math.round(total)}` : ""}`;
 
   async function copy() {
     try { await navigator.clipboard.writeText(summary.join("\n")); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {}
@@ -209,15 +217,13 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
     x.font = `400 28px ${body}`;
     for (const l of lines) {
       x.textAlign = "left"; x.fillStyle = "#C4E8FC"; x.fillText(fit(l.label, W - pad * 2 - 300), pad, y);
-      x.textAlign = "right"; x.fillStyle = "#FFFFFF"; x.fillText(l.usd === null ? "On request" : `${fmt(l.usd)}${monthly ? "/mo" : ""}`, W - pad, y);
+      x.textAlign = "right"; x.fillStyle = "#FFFFFF"; x.fillText(l.amount === null ? "On request" : `${fmt(l.amount)}${monthly ? "/mo" : ""}`, W - pad, y);
       y += lh;
     }
     x.textAlign = "left";
     y += 20; x.fillStyle = "rgba(255,255,255,0.15)"; x.fillRect(pad, y, W - pad * 2, 2);
     y += 70; x.fillStyle = "#A9BCD2"; x.font = `400 24px ${body}`; x.fillText(`Estimated total${monthly ? " per month" : ""}`, pad, y);
     y += 86; x.fillStyle = g; x.font = `700 84px ${display}`; x.fillText(fmt(total), pad, y);
-    const second = alt(total);
-    if (second) { y += 52; x.fillStyle = "#A9BCD2"; x.font = `400 26px ${body}`; x.fillText(`≈ ${second}`, pad, y); }
 
     x.fillStyle = "#A9BCD2"; x.font = `400 22px ${body}`;
     x.fillText("A starting guide. Your formal quote confirms the scope before any work begins.", pad, H - 150);
@@ -279,7 +285,7 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
                             const list = p[s.id] ?? [];
                             return { ...p, [s.id]: on ? list.filter((x) => x !== o.id) : [...list, o.id] };
                           })}
-                          title={o.name} desc={o.description} price={o.price_usd === null ? "On request" : `+${fmt(o.price_usd)}${per}`} features={o.features} />
+                          title={o.name} desc={o.description} price={priceOf(o) === null ? "On request" : `+${fmt(priceOf(o) as number)}${per}`} features={o.features} />
                       );
                     })}
                   </div>
@@ -333,21 +339,20 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
                 <Rolling value={total} format={fmt} />
                 {monthly && <span className="text-base font-medium text-ice/80"> / month</span>}
               </p>
-              {alt(total) && <p className="mt-1 text-sm text-ice/80">≈ {alt(total)}{per}</p>}
             </div>
 
             <ul className="space-y-2 border-t border-white/15 pt-4 text-sm">
               {lines.map((l) => (
                 <li key={l.label} className="flex justify-between gap-4">
                   <span className="text-ice">{l.label}</span>
-                  <span className="shrink-0 font-medium">{l.usd === null ? "On request" : fmt(l.usd)}</span>
+                  <span className="shrink-0 font-medium">{l.amount === null ? "On request" : fmt(l.amount)}</span>
                 </li>
               ))}
             </ul>
 
             <div className="space-y-2 text-xs leading-relaxed text-ice/80">
               {onRequest && <p>Items marked “On request” are quoted separately and aren’t included in the total.</p>}
-              {canNgn && <p>Converted at ₦{ngnRate.toLocaleString("en-NG")} to $1. The invoice currency is agreed with you.</p>}
+              {canNgn && <p>{inNgn ? "Naira prices are for clients in Nigeria." : "Dollar prices are for international clients."} The invoice currency is agreed with you.</p>}
               <p>These are my published starting rates. Your formal quote confirms the scope and deliverables before any work begins.</p>
             </div>
 

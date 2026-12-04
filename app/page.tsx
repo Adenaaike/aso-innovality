@@ -76,19 +76,19 @@ const DETAILS: Record<string, { eyebrow: string; text: string; services: string[
     eyebrow: "IDENTITY",
     text: `Brand identities and visuals that make organisations impossible to ignore. ${YEARS} years of craft.`,
     services: ["Logo & brand identity systems", "Social media posts & carousels", "Campaign key visuals & posters", "Packaging, print & photo manipulation"],
-    from: "From $300", explore: "Explore Design",
+    from: "From $750", explore: "Explore Design",
   },
   web: {
     eyebrow: "INNOVATION",
     text: "Fast, mobile-first websites I design and build myself, set up to be found on Google.",
     services: ["Landing pages & business websites", "On-page SEO & speed optimisation", "Google Business Profile & analytics setup", "Care & SEO plans to keep growing"],
-    from: "From $150", explore: "Explore Web & SEO",
+    from: "From $800", explore: "Explore Web & SEO",
   },
   ai: {
     eyebrow: "INNOVATION",
     text: "Practical automations that reply, follow up and organise, so repetitive work runs itself.",
     services: ["WhatsApp & chatbot automations", "Lead capture & instant follow-ups", "Content & admin workflows", "Custom workflows connecting your tools"],
-    from: "From $300", explore: "Explore AI & Automation",
+    from: "From $1,000", explore: "Explore AI & Automation",
   },
 };
 
@@ -118,13 +118,13 @@ export default async function Home() {
       <ScrollThread />
 
       {/* HERO */}
-      <section className="relative overflow-hidden pt-24 pb-14 lg:pt-16 lg:pb-0">
+      <section className="relative overflow-hidden pt-24 pb-14 md:pt-16 md:pb-0">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(50%_55%_at_12%_30%,color-mix(in_srgb,var(--color-sky)_16%,transparent),transparent_70%)]" />
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <div className="min-w-0 lg:col-span-7 lg:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-12 md:items-center md:gap-8 lg:gap-12">
+          <div className="min-w-0 md:col-span-7 md:py-16 lg:py-20">
             <StatusCard available={settings.available} note={settings.availabilityNote}
               workDays={settings.workDays} workStart={settings.workStart} workEnd={settings.workEnd} />
-            <h1 className="mt-8 font-display text-[clamp(2.6rem,7vw,5.6rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.03em]">
+            <h1 className="mt-8 font-display text-[clamp(2.6rem,7vw,5.6rem)] font-extrabold uppercase leading-[0.95] md:max-lg:text-[5.6vw] tracking-[-0.03em]">
               <span className="line-rise"><span>I turn</span></span>
               <span className="line-rise [--rise-delay:0.08s]"><span>ideas into</span></span>
               <span className="sr-only">brands, websites and automations.</span>
@@ -146,7 +146,7 @@ export default async function Home() {
               <ArrowUpRight size={14} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
-          <div className="min-w-0 lg:col-span-5"><HeroReel items={reel} /></div>
+          <div className="min-w-0 md:col-span-5"><HeroReel items={reel} /></div>
         </div>
       </section>
 
@@ -169,8 +169,8 @@ export default async function Home() {
             return (
               <li key={p.key} className={`accent-${p.key} practice-row relative isolate border-t border-line`}>
                 <Reveal delay={i * 0.06}>
-                  <article className="grid gap-8 px-5 py-10 md:px-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-14">
-                    <div className="flex flex-col gap-4 sm:flex-row sm:gap-5 lg:col-span-5 lg:gap-7">
+                  <article className="grid gap-8 px-5 py-10 md:grid-cols-2 md:items-end md:gap-x-10 md:px-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-14">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:gap-5 md:col-span-2 lg:col-span-5 lg:gap-7">
                       <span aria-hidden className="outline-number font-display text-6xl font-extrabold leading-none md:text-7xl">0{i + 1}</span>
                       <div>
                         <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.3em] text-muted">
@@ -185,9 +185,9 @@ export default async function Home() {
                         <li key={s} className="flex gap-3"><Check size={17} className="accent-text mt-0.5 shrink-0" />{s}</li>
                       ))}
                     </ul>
-                    <div className="lg:col-span-3 lg:text-right">
+                    <div className="md:text-right lg:col-span-3">
                       <p className="font-display text-3xl font-extrabold accent-text">{d.from}</p>
-                      <div className="mt-5 flex flex-wrap gap-2 lg:justify-end">
+                      <div className="mt-5 flex flex-wrap gap-2 md:justify-end">
                         <Link href={`${p.href}#estimate`}
                           className="inline-flex items-center rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-on)] transition hover:brightness-110">
                           Get an estimate

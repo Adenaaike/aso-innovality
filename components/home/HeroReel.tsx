@@ -26,7 +26,7 @@ function Tile({ p, hidden }: { p: Ranked; hidden?: boolean }) {
 // Hero visual: real project covers in motion. Falls back to the illustration until enough projects are published.
 export function HeroReel({ items }: { items: ReelItem[] }) {
   const covers: Ranked[] = items.filter((p) => p.cover_url).slice(0, 10).map((p, rank) => ({ ...p, rank }));
-  if (covers.length < 4) return <div className="h-[36vh] lg:h-[60vh]"><HeroVisual /></div>;
+  if (covers.length < 4) return <div className="h-[36vh] md:h-[50vh] lg:h-[60vh]"><HeroVisual /></div>;
 
   const a = covers.filter((_, i) => i % 2 === 0);
   const b = covers.filter((_, i) => i % 2 === 1);
@@ -34,8 +34,8 @@ export function HeroReel({ items }: { items: ReelItem[] }) {
 
   return (
     <ReelFrame>
-      {/* Desktop: two tall columns moving in opposite directions */}
-      <div className={`hidden h-[calc(100svh-4rem)] max-h-[860px] grid-cols-2 gap-4 overflow-hidden lg:grid ${fade}`}>
+      {/* Tablets and desktop: two tall columns moving in opposite directions */}
+      <div className={`hidden h-[calc(100svh-4rem)] max-h-[860px] grid-cols-2 gap-3 overflow-hidden md:grid md:max-lg:max-h-[640px] lg:gap-4 ${fade}`}>
         {[a, b].map((col, c) => (
           <div key={c} className={`flex flex-col gap-4 will-change-transform ${c === 0 ? "reel-up" : "reel-down"}`}>
             {[...col, ...col].map((p, i) => <Tile key={`${p.slug}-${i}`} p={p} hidden={i >= col.length} />)}
@@ -43,8 +43,8 @@ export function HeroReel({ items }: { items: ReelItem[] }) {
         ))}
       </div>
 
-      {/* Phones and tablets: one strip gliding sideways */}
-      <div className="-mx-6 overflow-hidden lg:hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+      {/* Phones: one strip gliding sideways */}
+      <div className="-mx-6 overflow-hidden md:hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
         <div className="reel-left flex w-max gap-3 will-change-transform">
           {[...covers, ...covers].map((p, i) => (
             <div key={`${p.slug}-${i}`} className="w-40 sm:w-52"><Tile p={{ ...p, practice: "design" }} hidden={i >= covers.length} /></div>

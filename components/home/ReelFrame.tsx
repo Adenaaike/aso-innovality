@@ -11,7 +11,7 @@ export function ReelFrame({ children }: { children: ReactNode }) {
     <div className="reel relative" data-paused={paused ? "" : undefined}>
       {children}
       <button type="button" onClick={() => setPaused((p) => !p)} aria-pressed={paused} aria-label="Pause moving project images"
-        className="absolute bottom-3 left-3 z-10 grid size-10 place-items-center rounded-full border border-white/25 bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/75 motion-reduce:hidden lg:bottom-6 lg:left-4">
+        className="absolute bottom-3 left-3 z-10 grid size-10 place-items-center rounded-full border border-white/25 bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/75 motion-reduce:hidden md:bottom-6 md:left-4">
         {paused ? <Play size={16} aria-hidden /> : <Pause size={16} aria-hidden />}
       </button>
     </div>
