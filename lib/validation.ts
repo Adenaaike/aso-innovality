@@ -23,7 +23,7 @@ export const projectTypes = [
     { label: "Other", types: ["Other Collaboration"] },
   ];
 
-export const budgets = ["Starter — $300+", "Growth — $750+", "Enterprise — $1,800+", "Custom scope"];
+export const budgets = ["Starter — $750+", "Growth — $2,500+", "Premium — $5,000+", "Nigeria — ₦300,000+", "Nigeria — ₦1,000,000+", "Custom scope"];
 
 export const enquirySchema = z.object({
   fullName: z.string().trim().min(2, "Please enter your name").max(120),

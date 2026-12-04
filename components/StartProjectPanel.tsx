@@ -3,7 +3,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, MessageCircle, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { PRACTICES } from "@/lib/practices";
 import { site } from "@/lib/site";
 
@@ -118,7 +119,7 @@ export function StartProjectPanel() {
                 </Link>
                 <a href={site.whatsapp} target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-royal px-5 py-2.5 font-medium text-white transition hover:bg-bright">
-                  <MessageCircle size={15} /> WhatsApp
+                  <FaWhatsapp size={17} aria-hidden /> WhatsApp
                 </a>
               </div>
             </div>

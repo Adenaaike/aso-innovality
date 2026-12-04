@@ -27,8 +27,8 @@ export const designHub: Hub = {
   contactService: "brand-identity",
   calcName: "design cost calculator",
   facts: [
-    { label: "Starts from", value: "$300" },
     { label: "Pricing", value: "Per project or monthly" },
+    { label: "Every project", value: "Print, web & source files" },
     { label: "Based in", value: "Lagos, working worldwide" },
   ],
   benefits: [

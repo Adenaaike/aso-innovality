@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowUpRight, Check, Download, MessageCircle, RotateCcw, Sparkles, Wand2 } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import { ArrowLeft, ArrowUpRight, Check, Download, RotateCcw, Sparkles, Wand2 } from "lucide-react";
 
 type Key = "creator" | "sage" | "hero" | "caregiver" | "explorer" | "ruler" | "rebel" | "magician";
 type Archetype = {
@@ -222,7 +223,7 @@ export function BrandQuiz() {
                 </button>
                 <a href={`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`} target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold hover:border-[var(--accent)]">
-                  <MessageCircle size={15} /> Share on WhatsApp
+                  <FaWhatsapp size={16} aria-hidden /> Share on WhatsApp
                 </a>
                 <button type="button" onClick={restart} className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold hover:border-[var(--accent)]">
                   <RotateCcw size={15} /> Retake

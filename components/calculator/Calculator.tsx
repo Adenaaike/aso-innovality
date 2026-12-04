@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { animate, AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Check, Copy, Download, FileText, MessageCircle, Minus, Plus } from "lucide-react";
+import { Check, Copy, Download, FileText, Minus, Plus } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import type { CalcOption, CalcStep } from "@/lib/calculators";
 
 type Billing = "one_off" | "monthly";
@@ -359,11 +360,11 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
             <div className="space-y-2">
               {ready ? (
                 <a href={waHref} target="_blank" rel="noopener noreferrer" className={`${action} ${A.solid} hover:brightness-110`}>
-                  <MessageCircle size={16} /> Send estimate on WhatsApp
+                  <FaWhatsapp size={17} aria-hidden /> Send estimate on WhatsApp
                 </a>
               ) : (
                 <span aria-disabled="true" className={`${action} cursor-not-allowed bg-white/10 text-white/70`}>
-                  <MessageCircle size={16} /> Send estimate on WhatsApp
+                  <FaWhatsapp size={17} aria-hidden /> Send estimate on WhatsApp
                 </span>
               )}
               <Link href={ready ? quoteHref : `/contact?service=${contactService}`} className={`${action} border border-white/20 ${A.hoverBorder}`}>
