@@ -51,7 +51,7 @@ export const designHub: Hub = {
   ],
   categories: [
     "Brand Identity", "Logo Design", "Graphic Design", "Campaigns & Posters", "Social Media Design",
-    "Photography", "Packaging", "Experimental Design", "Photo Manipulation", "Carousel Design",
+    "Photography", "Packaging", "Experimental Design", "Photo Manipulation", "Carousel Design", "Thumbnail Design",
   ],
   seo: {
     title: "Graphic Design & Branding in Lagos — Design Studio",

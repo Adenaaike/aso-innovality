@@ -30,8 +30,18 @@ const AI_CATS = ["AI & Automation"];
 const practiceOf = (c: string | null): WorkItem["practice"] =>
   c && WEB_CATS.includes(c) ? "web" : c && AI_CATS.includes(c) ? "ai" : "design";
 
+// Puts a list in random order (used by the moving pictures at the top of the homepage)
+function shuffle<T>(list: T[]): T[] {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 type Row = {
-  slug: string; title: string; year: number | null; cover_url: string | null;
+  slug: string; title: string; year: number | null; cover_url: string | null; tags: string[] | null;
   category: { name: string } | null; images: { url: string; kind: string; sort_order: number }[] | null;
 };
 
@@ -40,7 +50,7 @@ async function getWork(): Promise<{ work: WorkItem[]; reel: ReelItem[] }> {
   const sb = publicClient();
   if (!sb) return { work: [], reel: [] };
   const { data } = await sb.from("projects")
-    .select("slug, title, year, cover_url, featured, category:categories(name), images:project_images(url, kind, sort_order)")
+    .select("slug, title, year, cover_url, featured, tags, category:categories(name), images:project_images(url, kind, sort_order)")
     .eq("published", true)
     .order("featured", { ascending: false }).order("sort_order").limit(40);
   const raw = (data ?? []) as unknown as Row[];
@@ -49,7 +59,20 @@ async function getWork(): Promise<{ work: WorkItem[]; reel: ReelItem[] }> {
   let design = 0;
   const work = rows.filter((r) => (r.practice === "design" ? design++ < 8 : true));
 
-  // Hero reel: images from inside each project (not its cover), so the hero never repeats Selected Work
+  // Hero reel: photo-manipulation posts from the brand designs, picked at random.
+  // A new mix is picked each time the page refreshes itself (every 5 minutes at most).
+  // It takes one post from each brand in turn, so the same brand never sits side by side.
+  const brandPosts = shuffle(raw
+    .filter((r) => r.category?.name === "Campaigns & Posters" && r.tags?.includes("Concept Project"))
+    .map((r) => shuffle((r.images ?? []).filter((im) => im.url))
+      .map((im): ReelItem => ({ slug: r.slug, title: r.title, cover_url: im.url, practice: "design" }))));
+  const posts: ReelItem[] = [];
+  for (let round = 0; round < 10 && posts.length < 10; round++) {
+    for (const imgs of brandPosts) if (imgs[round] && posts.length < 10) posts.push(imgs[round]);
+  }
+  if (posts.length >= 6) return { work, reel: posts };
+
+  // Backup, if those posts are ever unpublished: images from inside each project (not its cover)
   const shown = new Set(work.map((w) => w.cover_url));
   const perProject = raw.map((r) =>
     [...(r.images ?? [])]
