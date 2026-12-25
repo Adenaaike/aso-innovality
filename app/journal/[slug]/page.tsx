@@ -47,7 +47,7 @@ export default async function Article({ params }: Props) {
     "@type": "BlogPosting",
     headline: p.title,
     description: p.excerpt ?? undefined,
-    image: p.cover_url ?? undefined,
+    image: p.cover_url ? new URL(p.cover_url, site.url).href : undefined,
     datePublished: p.published_at ?? undefined,
     dateModified: p.updated_at,
     author: { "@type": "Person", name: site.name, url: site.url },

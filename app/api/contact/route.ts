@@ -56,7 +56,7 @@ export async function POST(req: Request) {
     full_name: e.fullName, email: e.email, company: e.company || null,
     project_type: e.projectType, budget: e.budget || null, description: e.description,
   });
-  if (error) return NextResponse.json({ error: "Your message couldn't be saved. Please try again or email directly." }, { status: 500 });
+  if (error) return NextResponse.json({ error: `Your message couldn't be saved right now. Please send it on WhatsApp (${site.phoneDisplay}) or email ${site.email}.` }, { status: 500 });
 
   if (process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL) {
     await fetch("https://api.resend.com/emails", {

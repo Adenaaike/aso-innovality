@@ -1,4 +1,5 @@
 import { publicClient } from "@/lib/supabase/public";
+import { read } from "@/lib/backup";
 import { site, studio } from "@/lib/site";
 import { cvPath } from "@/lib/about";
 
@@ -36,6 +37,6 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 export async function getSettings(): Promise<SiteSettings> {
   const sb = publicClient();
   if (!sb) return DEFAULT_SETTINGS;
-  const { data } = await sb.from("site_settings").select("value").eq("key", "site").maybeSingle();
+  const data = await read<{ value: unknown } | null>(sb.from("site_settings").select("value").eq("key", "site").maybeSingle(), (copy) => copy.settings);
   return { ...DEFAULT_SETTINGS, ...((data?.value as Partial<SiteSettings>) ?? {}) };
 }

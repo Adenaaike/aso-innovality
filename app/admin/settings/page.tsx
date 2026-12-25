@@ -2,6 +2,7 @@
 import { useEffect, useState, type ChangeEvent } from "react";
 import { FileText, ImageOff, Loader2, Upload } from "lucide-react";
 import { browserClient } from "@/lib/supabase/browser";
+import { shrinkImage } from "@/lib/shrink-image";
 import { DEFAULT_SETTINGS, type SiteSettings } from "@/lib/settings";
 
 type FileField = "cvUrl" | "portraitHome" | "portraitAbout";
@@ -36,14 +37,15 @@ export default function AdminSettings() {
   }
 
   async function upload(e: ChangeEvent<HTMLInputElement>, field: FileField, kind: "pdf" | "image") {
-    const file = e.target.files?.[0];
+    const original = e.target.files?.[0];
     e.target.value = "";
-    if (!file) return;
-    if (kind === "pdf" && file.type !== "application/pdf") return setMsg({ ok: false, text: "Please choose a PDF file." });
-    if (kind === "image" && !file.type.startsWith("image/")) return setMsg({ ok: false, text: "Please choose an image file." });
-    if (file.size > 8 * 1024 * 1024) return setMsg({ ok: false, text: "That file is over 8 MB. Please compress it first." });
+    if (!original) return;
+    if (kind === "pdf" && original.type !== "application/pdf") return setMsg({ ok: false, text: "Please choose a PDF file." });
+    if (kind === "image" && !original.type.startsWith("image/")) return setMsg({ ok: false, text: "Please choose an image file." });
 
     setUploading(field); setMsg(null);
+    const file = kind === "image" ? await shrinkImage(original) : original;
+    if (file.size > 8 * 1024 * 1024) { setUploading(null); return setMsg({ ok: false, text: "That file is over 8 MB. Please compress it first." }); }
     const ext = file.name.split(".").pop()?.toLowerCase() || (kind === "pdf" ? "pdf" : "jpg");
     const path = `site/${field}-${Date.now()}.${ext}`;
     const { error } = await sb.storage.from("portfolio").upload(path, file, { contentType: file.type, cacheControl: "3600" });

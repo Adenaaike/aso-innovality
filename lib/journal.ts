@@ -1,4 +1,5 @@
 import { publicClient } from "@/lib/supabase/public";
+import { read } from "@/lib/backup";
 
 export const JOURNAL_CATEGORIES = [
   { value: "design", label: "Design" },
@@ -27,13 +28,12 @@ export const slugify = (s: string) =>
 export async function getPosts(): Promise<Post[]> {
   const sb = publicClient();
   if (!sb) return [];
-  const { data } = await sb.from("journal_posts").select("*").eq("published", true).order("published_at", { ascending: false });
-  return (data ?? []) as Post[];
+  return (await read<Post[] | null>(sb.from("journal_posts").select("*").eq("published", true).order("published_at", { ascending: false }), (copy) => copy.posts)) ?? [];
 }
 
 export async function getPost(slug: string): Promise<Post | null> {
   const sb = publicClient();
   if (!sb) return null;
-  const { data } = await sb.from("journal_posts").select("*").eq("slug", slug).eq("published", true).maybeSingle();
-  return (data as Post) ?? null;
+  return read<Post | null>(sb.from("journal_posts").select("*").eq("slug", slug).eq("published", true).maybeSingle(),
+    (copy) => copy.posts.find((x) => x.slug === slug) ?? null);
 }

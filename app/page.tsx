@@ -14,6 +14,7 @@ import { StartProjectButton } from "@/components/StartProjectButton";
 import { RemixButton } from "@/components/remix/RemixButton";
 import { Testimonials } from "@/components/content/Testimonials";
 import { publicClient } from "@/lib/supabase/public";
+import { read } from "@/lib/backup";
 import { getSettings } from "@/lib/settings";
 import { getTestimonials } from "@/lib/content";
 import { PRACTICES } from "@/lib/practices";
@@ -49,11 +50,11 @@ type Row = {
 async function getWork(): Promise<{ work: WorkItem[]; reel: ReelItem[] }> {
   const sb = publicClient();
   if (!sb) return { work: [], reel: [] };
-  const { data } = await sb.from("projects")
+  const raw = (await read<Row[] | null>(sb.from("projects")
     .select("slug, title, year, cover_url, featured, tags, category:categories(name), images:project_images(url, kind, sort_order)")
     .eq("published", true)
-    .order("featured", { ascending: false }).order("sort_order").limit(40);
-  const raw = (data ?? []) as unknown as Row[];
+    .order("featured", { ascending: false }).order("sort_order").limit(40),
+    (copy) => [...copy.projects].sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 40))) ?? [];
   const rows = raw.map((r) => ({ slug: r.slug, title: r.title, year: r.year, cover_url: r.cover_url, category: r.category?.name ?? null, practice: practiceOf(r.category?.name ?? null) }));
   // Up to 8 design projects, plus every web and AI project
   let design = 0;

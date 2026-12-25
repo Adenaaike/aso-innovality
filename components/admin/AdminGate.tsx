@@ -11,6 +11,8 @@ type State = "loading" | "signed-out" | "not-admin" | "admin";
 export const adminLinks = [
     { href: "/admin", label: "Overview" },
     { href: "/admin/projects", label: "Projects" },
+    { href: "/admin/shop", label: "Shop" },
+    { href: "/admin/orders", label: "Orders" },
     { href: "/admin/enquiries", label: "Enquiries" },
     { href: "/admin/settings", label: "Settings" },
     { href: "/admin/content", label: "Content" },

@@ -17,6 +17,7 @@ export const site = {
     { href: "/about", label: "About" },
     { href: "/services", label: "Services" },
     { href: "/playground", label: "Playground" },
+    { href: "/shop", label: "Shop" },
     { href: "/journal", label: "Journal" },
     { href: "/contact", label: "Contact" },
   ];

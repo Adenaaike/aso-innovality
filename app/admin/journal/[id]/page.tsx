@@ -4,6 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { ArrowLeft, Bold, Heading2, Heading3, ImagePlus, Italic, Link2, List, Loader2, Quote, Upload } from "lucide-react";
 import { browserClient } from "@/lib/supabase/browser";
+import { shrinkImage } from "@/lib/shrink-image";
 import { JOURNAL_CATEGORIES, readingTime, slugify, type Post } from "@/lib/journal";
 import { Markdown } from "@/components/journal/Markdown";
 
@@ -45,12 +46,13 @@ export default function EditArticle() {
   }
 
   async function upload(e: ChangeEvent<HTMLInputElement>, kind: "cover" | "inline") {
-    const file = e.target.files?.[0];
+    const original = e.target.files?.[0];
     e.target.value = "";
-    if (!file || !f) return;
-    if (!file.type.startsWith("image/")) return setMsg({ ok: false, text: "Please choose an image file." });
-    if (file.size > 8 * 1024 * 1024) return setMsg({ ok: false, text: "That image is over 8 MB. Please compress it first." });
+    if (!original || !f) return;
+    if (!original.type.startsWith("image/")) return setMsg({ ok: false, text: "Please choose an image file." });
     setUploading(kind);
+    const file = await shrinkImage(original);
+    if (file.size > 8 * 1024 * 1024) { setUploading(null); return setMsg({ ok: false, text: "That image is over 8 MB. Please compress it first." }); }
     const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
     const path = `journal/${id}/${Date.now()}.${ext}`;
     const { error } = await sb.storage.from("portfolio").upload(path, file, { contentType: file.type, cacheControl: "3600" });

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const UPDATED = "6 November 2026";
+const UPDATED = "25 December 2026";
 
 export default function Privacy() {
   return (
@@ -48,6 +48,12 @@ export default function Privacy() {
           private. To allow one colour per visitor per day, the website stores a scrambled code (a one-way “hash”) created from your
           connection details. It cannot be turned back into your address, and it is deleted after two days.
         </p>
+        <h3>When you buy from the shop</h3>
+        <p>
+          I collect your <strong>email address</strong> and keep a record of <strong>what you bought, the price, the date and how many
+          times you downloaded it</strong>, so I can give you your file and help you later. Payments are handled by Paystack. Your card
+          and bank details go straight to Paystack, and I never see or store them.
+        </p>
         <h3>When you contact me on WhatsApp or by email</h3>
         <p>
           If you message me on WhatsApp or by email, those services handle your messages under their own privacy policies, and
@@ -73,7 +79,8 @@ export default function Privacy() {
         <p>I use trusted service providers to run this website. They process information only to provide their service:</p>
         <ul>
           <li><strong>Netlify</strong>: hosts the website and may keep basic technical logs, such as IP addresses, for security.</li>
-          <li><strong>Supabase</strong>: securely stores contact enquiries, website content and Idea Wall entries.</li>
+          <li><strong>Supabase</strong>: securely stores contact enquiries, shop orders, website content and Idea Wall entries.</li>
+          <li><strong>Paystack</strong>: takes payments in the shop, under its own privacy policy.</li>
           <li><strong>Google Fonts</strong>: provides extra fonts, loaded only while you use Remix This Site.</li>
           <li><strong>Cloudflare Web Analytics</strong>: provides the cookie-free visit statistics described above.</li>
           <li><strong>WhatsApp (Meta)</strong>: only if you choose to message me there.</li>
@@ -86,6 +93,7 @@ export default function Privacy() {
         <h2>5. How long I keep information</h2>
         <ul>
           <li><strong>Enquiries:</strong> kept for as long as needed to respond and manage any project that follows, and normally deleted within two years of our last contact, unless we are working together.</li>
+          <li><strong>Shop orders:</strong> kept as a record of the sale, and so you can download your file again.</li>
           <li><strong>Idea Wall entries:</strong> kept while they are on the wall. You can ask me to remove yours at any time.</li>
           <li><strong>Idea Wall daily-limit codes:</strong> deleted after two days.</li>
           <li><strong>Contact form spam-protection codes:</strong> deleted after two days.</li>

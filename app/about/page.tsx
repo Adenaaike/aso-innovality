@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { Stats } from "@/components/home/Stats";
 import { StartProjectButton } from "@/components/StartProjectButton";
@@ -43,10 +43,7 @@ export default async function About() {
             {bio.map((p, i) => <p key={i}>{p}</p>)}
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={settings.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-royal px-7 py-3.5 text-sm font-semibold text-white hover:bg-bright">
-              <Download size={16} /> Download CV
-            </a>
-            <StartProjectButton className="inline-flex items-center gap-2 rounded-full border border-fg/25 px-7 py-3.5 text-sm font-semibold hover:border-royal hover:text-royal">
+            <StartProjectButton className="inline-flex items-center gap-2 rounded-full bg-royal px-7 py-3.5 text-sm font-semibold text-white hover:bg-bright">
               Start your project <ArrowUpRight size={16} />
             </StartProjectButton>
           </div>
@@ -119,11 +116,6 @@ export default async function About() {
                 </li>
               ))}
             </ul>
-          </Reveal>
-          <Reveal>
-            <a href={settings.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-royal hover:underline dark:text-light-azure">
-              <Download size={15} /> Download full CV (PDF)
-            </a>
           </Reveal>
         </aside>
       </section>

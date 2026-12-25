@@ -5,7 +5,8 @@ import { site } from "@/lib/site";
 
 export function WhatsAppButton() {
   const pathname = usePathname();
-  if (pathname.startsWith("/admin")) return null;
+  // Hidden in the admin, and on product pages, which have their own WhatsApp link beside the Buy button
+  if (pathname.startsWith("/admin") || pathname.startsWith("/shop/")) return null;
 
   return (
     <a href={`${site.whatsapp}?text=${encodeURIComponent("Hi ASO, I’d like to discuss a project.")}`}

@@ -165,6 +165,28 @@ html.dark[data-remix] .accent-web, html.dark[data-remix] .accent-ai { --accent-t
 /* Hide the intro instantly for returning visitors, admin pages and reduced motion */
 html[data-intro-seen="1"] .aso-intro { display: none !important; }
 
+/* The logo building itself in the intro */
+.logo-top, .logo-bottom { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; }
+.logo-top { animation: logo-top 0.62s cubic-bezier(0.3, 0.7, 0.4, 1) forwards; }
+.logo-bottom { animation: logo-bottom 0.42s cubic-bezier(0.3, 0.7, 0.4, 1) forwards; }
+.logo-whole { transform-origin: 50% 100%; animation: logo-whole 0.5s ease-in-out 1.4s; }
+@keyframes logo-top {
+  0% { opacity: 0; transform: translateY(-130%) scale(0.85, 1.15); }
+  25% { opacity: 1; }
+  50% { transform: translateY(0) scale(1.14, 0.8); }
+  72% { transform: translateY(-9%) scale(0.96, 1.06); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes logo-bottom {
+  0% { opacity: 0; transform: translateY(90%) scale(0.3); }
+  60% { opacity: 1; transform: translateY(-14%) scale(1.12); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes logo-whole {
+  30% { transform: scale(1.05, 0.93); }
+  62% { transform: scale(0.98, 1.04); }
+}
+
 /* Smooth colour change when a Remix is applied or reset */
 html[data-remix-anim] * { transition: background-color 0.5s, border-color 0.5s, color 0.5s !important; }
 /* Lightweight hero illustration: gentle floating */

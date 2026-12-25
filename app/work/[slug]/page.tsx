@@ -52,7 +52,7 @@ export default async function CaseStudy({ params }: Props) {
 
   const ld = {
     "@context": "https://schema.org", "@type": "CreativeWork", name: p.title,
-    description: p.summary ?? undefined, image: p.cover_url ?? undefined,
+    description: p.summary ?? undefined, image: p.cover_url ? new URL(p.cover_url, site.url).href : undefined,
     dateCreated: p.year ? String(p.year) : undefined, keywords: p.tags.join(", ") || undefined,
     url: `${site.url}/work/${p.slug}`, creator: { "@type": "Person", name: site.name, url: site.url },
   };

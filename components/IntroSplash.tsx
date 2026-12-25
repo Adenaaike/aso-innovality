@@ -1,29 +1,26 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Logo } from "@/components/Logo";
+import { AnimatedLogo } from "@/components/AnimatedLogo";
 
-const WORDS = ["IDEAS.", "IDENTITY.", "INNOVATION."];
 const EASE = [0.22, 1, 0.36, 1] as const;
+const LENGTH = 1950; // how long the logo plays, in milliseconds
 
-// First-page intro: Ideas → Identity → Innovation → logo, about 1.5s, once per visit
+// First-page intro: the logo builds itself, then the page opens. Once per visit; a click or any key skips it.
 export function IntroSplash() {
   const [show, setShow] = useState(true);
-  const [phase, setPhase] = useState(0); // 0–2 = words, 3 = logo
+  const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (document.documentElement.dataset.introSeen === "1") { setShow(false); return; }
     try { sessionStorage.setItem("aso-intro-seen", "1"); } catch {}
     document.body.style.overflow = "hidden";
-    const timers = [
-      setTimeout(() => setPhase(1), 280),
-      setTimeout(() => setPhase(2), 560),
-      setTimeout(() => setPhase(3), 840),
-      setTimeout(() => setShow(false), 1500),
-    ];
+    // The logo starts moving before the rest of the page is ready, so only wait for the part that is left
+    const played = Number(box.current?.getAnimations?.({ subtree: true })[0]?.currentTime ?? 0);
+    const timer = setTimeout(() => setShow(false), Math.max(250, LENGTH - played));
     const skip = () => setShow(false);
     window.addEventListener("keydown", skip);
-    return () => { timers.forEach(clearTimeout); window.removeEventListener("keydown", skip); };
+    return () => { clearTimeout(timer); window.removeEventListener("keydown", skip); };
   }, []);
 
   useEffect(() => { if (!show) document.body.style.overflow = ""; }, [show]);
@@ -31,33 +28,12 @@ export function IntroSplash() {
   return (
     <AnimatePresence>
       {show && (
-        <motion.div aria-hidden onClick={() => setShow(false)}
+        <motion.div ref={box} aria-hidden onClick={() => setShow(false)}
           className="aso-intro fixed inset-0 z-[80] grid cursor-pointer place-items-center bg-navy text-white"
           exit={{ opacity: 0, transition: { duration: 0.4, ease: EASE } }}>
-          <div className="relative h-28 w-full">
-            <AnimatePresence mode="wait">
-              {phase < 3 ? (
-                <motion.p key={phase}
-                  initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -14, filter: "blur(8px)" }}
-                  transition={{ duration: 0.16, ease: EASE }}
-                  className="absolute inset-0 grid place-items-center font-display text-[clamp(2.5rem,9vw,6rem)] font-bold tracking-tight">
-                  <span className="aso-text-gradient">{WORDS[phase]}</span>
-                </motion.p>
-              ) : (
-                <motion.div key="mark"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5, ease: EASE }}
-                  className="absolute inset-0 grid place-items-center">
-                  <Logo className="h-20 md:h-24" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-          <motion.span aria-hidden className="absolute bottom-[18%] left-1/2 h-0.5 w-40 -translate-x-1/2 origin-left rounded-full aso-gradient"
-            initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.4, ease: "linear" }} />
+          <motion.div exit={{ scale: 1.12, transition: { duration: 0.4, ease: EASE } }}>
+            <AnimatedLogo className="h-24 md:h-32" />
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

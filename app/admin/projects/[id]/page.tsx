@@ -4,6 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, ArrowUp, ArrowDown, Upload, Trash2, Loader2, ImageOff, Plus, X } from "lucide-react";
 import { browserClient } from "@/lib/supabase/browser";
+import { shrinkImage } from "@/lib/shrink-image";
 
 type Category = { id: string; name: string };
 type Img = { id: string; url: string; alt: string; caption: string | null; kind: string; sort_order: number };
@@ -125,8 +126,9 @@ export default function EditProject() {
     setMsg({ ok: true, text: "Saved." });
   }
 
-  async function upload(file: File) {
-    if (!file.type.startsWith("image/")) throw new Error(`“${file.name}” isn’t an image.`);
+  async function upload(original: File) {
+    if (!original.type.startsWith("image/")) throw new Error(`“${original.name}” isn’t an image.`);
+    const file = await shrinkImage(original);
     if (file.size > MAX_MB * 1024 * 1024) throw new Error(`“${file.name}” is over ${MAX_MB} MB. Please compress it first.`);
     const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
     const path = `projects/${id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;

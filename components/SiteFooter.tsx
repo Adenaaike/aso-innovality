@@ -11,6 +11,7 @@ const PRACTICE_LINKS = [
 ];
 const PAGE_LINKS = [
   { href: "/work", label: "Work" }, { href: "/about", label: "About" }, { href: "/journal", label: "Journal" },
+  { href: "/shop", label: "Shop" },
   { href: "/playground", label: "Playground" }, { href: "/contact", label: "Contact" }, { href: "/privacy", label: "Privacy" },
 ];
 

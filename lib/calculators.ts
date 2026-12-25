@@ -1,4 +1,5 @@
 import { publicClient } from "@/lib/supabase/public";
+import { read } from "@/lib/backup";
 
 export type CalcKey = "design" | "web" | "ai";
 
@@ -25,11 +26,11 @@ type RawStep = Omit<CalcStep, "options"> & { options: RawOption[] | null };
 export async function getCalculator(key: CalcKey): Promise<CalcStep[]> {
   const sb = publicClient();
   if (!sb) return [];
-  const { data } = await sb.from("calc_steps")
+  const data = await read<RawStep[] | null>(sb.from("calc_steps")
     .select("id, title, kind, none_label, none_note, sort_order, options:calc_options(id, name, description, price_usd, price_ngn, unit, features, billing, published, sort_order)")
-    .eq("calculator", key).eq("published", true).order("sort_order");
+    .eq("calculator", key).eq("published", true).order("sort_order"), (copy) => copy.calcSteps.filter((x) => x.calculator === key));
 
-  return ((data ?? []) as unknown as RawStep[])
+  return (data ?? [])
     .map((s) => ({
       ...s,
       options: (s.options ?? [])
