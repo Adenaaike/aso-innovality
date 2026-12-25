@@ -23,12 +23,14 @@ const LABEL = { design: "Design", web: "Web & SEO", ai: "AI & Automation" } as c
 export function WorkTabs({ items }: { items: WorkItem[] }) {
   const [tab, setTab] = useState<TabKey>("all");
   const count = (k: TabKey) => (k === "all" ? items.length : items.filter((p) => p.practice === k).length);
+  // Only show a practice once it has at least one published project (plus "All")
+  const tabs = TABS.filter((t) => t.key === "all" || count(t.key) > 0);
   const shown = tab === "all" ? items : items.filter((p) => p.practice === tab);
 
   return (
     <div>
       <div role="tablist" aria-label="Filter projects by practice" className="flex flex-wrap gap-2">
-        {TABS.map((t) => {
+        {tabs.map((t) => {
           const on = tab === t.key;
           return (
             <button key={t.key} type="button" role="tab" aria-selected={on} onClick={() => setTab(t.key)}

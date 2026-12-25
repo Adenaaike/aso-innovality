@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { HomeLink } from "@/components/HomeLink";
+import { Logo } from "@/components/Logo";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
@@ -80,9 +82,9 @@ export function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-        <Link href="/" className="font-display text-sm font-bold tracking-[0.25em]" aria-label="ASO Innovality home">
-          ASO<span className="aso-text-gradient"> INNOVALITY</span>
-        </Link>
+        <HomeLink onClick={leave} className="block shrink-0 rounded-sm text-royal transition-opacity hover:opacity-80 dark:text-white" aria-label="ASO Innovality home">
+          <Logo className="h-9" />
+        </HomeLink>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {nav.map((item) => {

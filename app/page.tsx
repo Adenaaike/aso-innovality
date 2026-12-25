@@ -220,7 +220,7 @@ export default async function Home() {
           <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-3xl">
               <p className={eyebrow}>{rule}SELECTED WORK</p>
-              <h2 id="work-title" className={h2}>Recent projects across all three practices.</h2>
+              <h2 id="work-title" className={h2}>Recent projects.</h2>
             </div>
             <Link href="/work" className="group inline-flex items-center gap-2 border-b-2 border-royal pb-1 text-sm font-semibold text-royal dark:border-light-azure dark:text-light-azure">
               View all work <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

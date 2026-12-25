@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { HomeLink } from "@/components/HomeLink";
+import { Logo } from "@/components/Logo";
 import { RemixButton } from "@/components/remix/RemixButton";
 import { site } from "@/lib/site";
 
@@ -23,9 +25,9 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Link href="/" className="font-display text-2xl font-extrabold tracking-[0.2em] md:text-3xl" aria-label="ASO Innovality home">
-              ASO<span className="aso-text-gradient"> INNOVALITY</span>
-            </Link>
+            <HomeLink className="inline-block rounded-sm text-royal transition-opacity hover:opacity-80 dark:text-white" aria-label="ASO Innovality home">
+              <Logo className="h-11 md:h-12" />
+            </HomeLink>
             <p className="mt-5 max-w-sm text-base leading-relaxed text-muted">The creative-tech studio of Adenaike Sodiq Olusegun.</p>
           </div>
 

@@ -56,6 +56,7 @@ export default function EditProject() {
   const [loading, setLoading] = useState(!isNew);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [replacing, setReplacing] = useState<string | null>(null); // id of the gallery image being replaced
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
@@ -164,6 +165,26 @@ export default function EditProject() {
     } catch (err) { fail(err); } finally { setUploading(false); }
   }
 
+  // Swap the picture but keep its place, alt text, caption and type.
+  // If this picture is also the project cover, the cover is updated too.
+  async function onReplace(img: Img, e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]; e.target.value = "";
+    if (!file) return;
+    setUploading(true); setReplacing(img.id); setMsg(null);
+    try {
+      const url = await upload(file);
+      const { error } = await sb.from("project_images").update({ url }).eq("id", img.id).select("id").single();
+      if (error) throw new Error("Couldn’t replace the image. The old one is still in place.");
+      patchLocal(img.id, { url });
+      if (form.cover_url === img.url) {
+        const { error: coverError } = await sb.from("projects").update({ cover_url: url }).eq("id", id).select("id").single();
+        if (coverError) throw new Error("Image replaced, but the cover still shows the old one. Use “Set as cover” to update it.");
+        set("cover_url", url);
+      }
+      setMsg({ ok: true, text: "Image replaced. Check that its alt text and caption still match." });
+    } catch (err) { fail(err); } finally { setUploading(false); setReplacing(null); }
+  }
+
   const patchLocal = (imgId: string, patch: Partial<Img>) => setImages((l) => l.map((i) => (i.id === imgId ? { ...i, ...patch } : i)));
 
   async function saveImage(imgId: string, patch: Partial<Img>) {
@@ -219,7 +240,7 @@ export default function EditProject() {
     <div className="space-y-8">
       <Link href="/admin/projects" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-royal"><ArrowLeft size={14} /> All projects</Link>
       <h1 className="font-display text-3xl font-bold">{isNew ? "New project" : form.title || "Edit project"}</h1>
-      {msg && <p role={msg.ok ? "status" : "alert"} className={`text-sm ${msg.ok ? "text-royal dark:text-light-azure" : "text-red-600 dark:text-red-400"}`}>{msg.text}</p>}
+      {msg && <p className={`text-sm ${msg.ok ? "text-royal dark:text-light-azure" : "text-red-600 dark:text-red-400"}`}>{msg.text}</p>}
 
       <form onSubmit={save} className="grid gap-8 lg:grid-cols-12">
         <div className="space-y-8 lg:col-span-8">
@@ -369,6 +390,7 @@ export default function EditProject() {
               <input type="file" accept="image/*" multiple className="sr-only" onChange={onGallery} disabled={uploading} />
             </label>
           </div>
+          {msg && <p role={msg.ok ? "status" : "alert"} className={`text-sm ${msg.ok ? "text-royal dark:text-light-azure" : "text-red-600 dark:text-red-400"}`}>{msg.text}</p>}
           {images.length === 0 && <p className="text-sm text-muted">No gallery images yet. They’ll appear on the case-study page in this order.</p>}
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {images.map((img, i) => (
@@ -395,6 +417,12 @@ export default function EditProject() {
                     onChange={(e) => { patchLocal(img.id, { kind: e.target.value }); saveImage(img.id, { kind: e.target.value }); }}>
                     {KINDS.map((k) => <option key={k} value={k}>{k}</option>)}
                   </select>
+                  <label className={`${small} focus-within:border-royal ${uploading ? "pointer-events-none opacity-50" : "cursor-pointer"}`}>
+                    {replacing === img.id ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
+                    {replacing === img.id ? "Replacing…" : "Replace"}
+                    <input type="file" accept="image/*" className="sr-only" aria-label={`Replace image ${i + 1}`}
+                      onChange={(e) => onReplace(img, e)} disabled={uploading} />
+                  </label>
                   <button type="button" onClick={() => makeCover(img)} disabled={form.cover_url === img.url}
                     className="rounded-full border border-line px-3 py-1.5 text-xs font-medium hover:border-royal disabled:opacity-50">
                     {form.cover_url === img.url ? "Cover" : "Set as cover"}

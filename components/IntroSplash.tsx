@@ -1,14 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { Logo } from "@/components/Logo";
 
 const WORDS = ["IDEAS.", "IDENTITY.", "INNOVATION."];
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-// First-page intro: Ideas → Identity → Innovation → wordmark, about 1.5s, once per visit
+// First-page intro: Ideas → Identity → Innovation → logo, about 1.5s, once per visit
 export function IntroSplash() {
   const [show, setShow] = useState(true);
-  const [phase, setPhase] = useState(0); // 0–2 = words, 3 = wordmark
+  const [phase, setPhase] = useState(0); // 0–2 = words, 3 = logo
 
   useEffect(() => {
     if (document.documentElement.dataset.introSeen === "1") { setShow(false); return; }
@@ -45,13 +46,13 @@ export function IntroSplash() {
                   <span className="aso-text-gradient">{WORDS[phase]}</span>
                 </motion.p>
               ) : (
-                <motion.p key="mark"
-                  initial={{ opacity: 0, letterSpacing: "0.6em" }}
-                  animate={{ opacity: 1, letterSpacing: "0.3em" }}
+                <motion.div key="mark"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5, ease: EASE }}
-                  className="absolute inset-0 grid place-items-center font-display text-lg font-bold md:text-2xl">
-                  <span>ASO<span className="aso-text-gradient">&nbsp;INNOVALITY</span></span>
-                </motion.p>
+                  className="absolute inset-0 grid place-items-center">
+                  <Logo className="h-20 md:h-24" />
+                </motion.div>
               )}
             </AnimatePresence>
           </div>

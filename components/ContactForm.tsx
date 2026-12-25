@@ -53,7 +53,7 @@ export function ContactForm() {
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error ?? "Something went wrong. Please try again.");
       reset();
-      setStatus({ ok: true, msg: "Thank you — your enquiry has been received. I’ll reply within 24–48 hours." });
+      setStatus({ ok: true, msg: "Thank you — your enquiry has been received. I’ll reply within 24 hours." });
     } catch (err) {
       setStatus({ ok: false, msg: err instanceof Error ? err.message : "Something went wrong." });
     }

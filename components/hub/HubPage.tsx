@@ -135,7 +135,7 @@ export function HubPage({ hub, projects, calcSteps, faqs, ngnRate, whatsapp }: {
             {[
               { Icon: Tag, title: "Real ASO rates", text: "The calculator uses my published starting rates, not teaser prices." },
               { Icon: ShieldCheck, title: "No obligation", text: "An estimate isn’t a commitment. We confirm scope before anything is billed." },
-              { Icon: Clock, title: "Reply within 24–48 hours", text: "Send your estimate and I’ll come back with a formal, itemised quote." },
+              { Icon: Clock, title: "Reply within 24 hours", text: "Send your estimate and I’ll come back with a formal, itemised quote." },
             ].map(({ Icon, title, text }) => (
               <li key={title} className="flex gap-4">
                 <span className="accent-icon grid size-10 shrink-0 place-items-center rounded-full"><Icon size={18} /></span>
