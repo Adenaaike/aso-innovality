@@ -1,7 +1,10 @@
 {
- "savedAt": "2026-12-27T09:44:45.029Z",
+ "savedAt": "2026-12-27T10:30:18.947Z",
  "files": [
+  "journal/41e87883-d747-4c7b-820e-9276e3978a6b/1798366717299.jpg",
   "journal/4ef8daf7-3796-473a-b8f6-8c5e13537f60/1798234092949.jpg",
+  "journal/8f414bdf-70d7-41fa-9e79-c6a6b9da1ef5/1798366744018.jpg",
+  "journal/a371ed76-3336-4403-a13e-76fbac46f426/1798366734470.jpg",
   "journal/b94c67cd-8e2e-4936-9502-d8327dfd7940/1798234059984.jpg",
   "journal/f91781ed-2c1a-47c3-bed9-71e0912ef227/1798234079586.jpg",
   "products/7cb7bf2d-9603-4b38-a7d3-9c993c6681ed/1798232441740-j8lafc.jpg",
@@ -2985,7 +2988,7 @@
    "category_id": "291b626a-11e9-4127-95ac-adce765fdf0c",
    "overview": "IBETA (Initiative for Business and Empowerment Transformation in Africa) is headquartered in Yaba, Lagos, with the mission of bringing an enabling environment to every doorstep. As it launched its financial empowerment arm, the IBETA Loan Scheme, it needed a credible identity that could earn trust with corporate partners and grassroots beneficiaries alike.",
    "challenge": "Empowerment organisations often end up with a parent brand that feels bureaucratic and programme brands that feel disconnected. IBETA needed one brand architecture that clearly linked the parent organisation to its Loan Scheme, plus practical identification for staff at headquarters and in the field.",
-   "concept": "I built the concept around protection, pan-African reach and upward mobility. The parent brand pairs a dual-layered shield, for security and support, with a custom geometric wordmark. The Loan Scheme keeps the IBETA typographic DNA and adds a warm-to-cool circular emblem of fanned notes, signalling access to capital and business growth.",
+   "concept": "We built the concept around protection, pan-African reach and upward mobility. The parent brand pairs a dual-layered shield, for security and support, with a custom geometric wordmark. The Loan Scheme keeps the IBETA typographic DNA and adds a warm-to-cool circular emblem of fanned notes, signalling access to capital and business growth.",
    "process": null,
    "deliverables": [
     "IBETA master logo & negative-space wordmark",
@@ -2999,7 +3002,7 @@
    "published": true,
    "sort_order": 1,
    "created_at": "2026-11-03T19:15:57.465748+00:00",
-   "updated_at": "2026-11-04T15:36:28.256+00:00",
+   "updated_at": "2026-12-27T09:54:55.798+00:00",
    "role": "Lead Brand & Identity Designer",
    "location": "Yaba, Lagos, Nigeria",
    "industry": "Non-profit, economic empowerment & micro-finance",
@@ -3142,7 +3145,7 @@
    "category_id": "d758611a-a092-4aa7-b6db-6beca1f856cb",
    "overview": "GIE Church Miracle Center serves a multicultural congregation in Hasselt, in Belgium’s Limburg province. Across its 2025–2026 calendar, the church needed key visuals for gatherings ranging from fellowships (Men’s Breakfast, Family Week, Father’s Day) to regional prayer meetings (Prayers for Limburg) and its New Year’s Eve Cross Over Service.",
    "challenge": "Recurring event graphics tend to either look identical week after week or drift so far apart that the host brand gets lost. Each event needed its own mood and idea, while still being instantly recognisable as GIE Church.",
-   "concept": "I set up a “fixed frame, fluid concept” system. Every poster locks the GIE Church emblem at the top centre and the Hasselt venue at the base. Inside that frame, the central image, typography and colour grading change to match the tone of each event.",
+   "concept": "We set up a “fixed frame, fluid concept” system. Every poster locks the GIE Church emblem at the top centre and the Hasselt venue at the base. Inside that frame, the central image, typography and colour grading change to match the tone of each event.",
    "process": null,
    "deliverables": [
     "Cross Over Service (2025–2026) key visual",
@@ -3156,7 +3159,7 @@
    "published": true,
    "sort_order": 2,
    "created_at": "2026-11-03T19:15:57.465748+00:00",
-   "updated_at": "2026-11-03T21:22:30.422+00:00",
+   "updated_at": "2026-12-27T09:55:03.423+00:00",
    "role": "Creative Director & Visual Designer",
    "location": "Hasselt, Limburg, Belgium",
    "industry": "International church & community events",
@@ -3304,7 +3307,7 @@
    "category_id": "6b3a5770-738b-453a-b1d3-670b328eb6fd",
    "overview": "One Million Landlord is a Nigerian real estate investment platform that makes property ownership and rental income accessible through outright and long-lease options. Promoting developments like Timas Court in Pedro, Gbagada, means communicating pricing, specifications and value within seconds of someone scrolling past.",
    "challenge": "Property graphics often cram floor plans, price tiers, location and amenities into one square until nothing is readable. Purely aesthetic posts have the opposite problem: they look good but don’t give investors the numbers they need.",
-   "concept": "I split the work into two templates: clear listing graphics that organise the financial details in a structured table, and monthly brand visuals that build recognition using architectural depth.",
+   "concept": "We split the work into two templates: clear listing graphics that organise the financial details in a structured table, and monthly brand visuals that build recognition using architectural depth.",
    "process": null,
    "deliverables": [
     "Timas Court investment listing",
@@ -3316,7 +3319,7 @@
    "published": true,
    "sort_order": 3,
    "created_at": "2026-11-03T19:15:57.465748+00:00",
-   "updated_at": "2026-11-03T21:25:29.524+00:00",
+   "updated_at": "2026-12-27T09:55:11.445+00:00",
    "role": "Visual & Marketing Designer",
    "location": "Pedro, Gbagada, Lagos, Nigeria",
    "industry": "Real estate investment & property development",
@@ -3401,7 +3404,7 @@
    "category_id": "a3146c8a-13a2-4f02-adc7-627650847719",
    "overview": "Commissioned by Salem Global for the 16 March birthday of Prophet Joel Ogebe, this two-part poster series celebrates his teaching ministry, worship heritage and international reach.",
    "challenge": "Tribute designs often rely on a single portrait with text on top. The goal here was an editorial-style story that captures several sides of his ministry (preaching, worship and global mandate) in one cohesive composition.",
-   "concept": "I developed two complementary directions. The first is a warm multi-portrait collage anchored by international flags and glowing musical notation. The second is a cinematic stage view in electric violet light, with a 3D globe mapped with world flags.",
+   "concept": "We developed two complementary directions. The first is a warm multi-portrait collage anchored by international flags and glowing musical notation. The second is a cinematic stage view in electric violet light, with a 3D globe mapped with world flags.",
    "process": null,
    "deliverables": [
     "Tribute key visual 01 (multi-portrait gold & violet composite)",
@@ -3413,7 +3416,7 @@
    "published": true,
    "sort_order": 4,
    "created_at": "2026-11-03T19:15:57.465748+00:00",
-   "updated_at": "2026-11-03T21:26:48.745+00:00",
+   "updated_at": "2026-12-27T09:55:19.153+00:00",
    "role": "Digital Compositor & Visual Designer",
    "location": "Nigeria",
    "industry": "Ministry & public figure communications",
@@ -4675,18 +4678,6 @@
  ],
  "faqs": [
   {
-   "id": "5e9775f5-bd60-4489-99b4-4547151b8309",
-   "question": "How much does a project cost?",
-   "answer": "Every service has published starting rates in my instant calculators, so you can see a realistic figure in about a minute. Your final price depends on scope, and I confirm it in a written, itemised quote before any work begins.",
-   "hub": "general"
-  },
-  {
-   "id": "e1653ca6-bca5-4483-9871-573e3a7bb185",
-   "question": "Do you handle printing?",
-   "answer": "Yes. I can manage printing for you, from choosing materials and finishes to checking proofs, or hand over print-ready files if you prefer your own printer. Print costs are quoted separately, based on quantity and materials.",
-   "hub": "design"
-  },
-  {
    "id": "8da4ab0d-1580-4298-85fd-7b78a0fde4d6",
    "question": "Will I be able to update the website myself?",
    "answer": "Yes. Every website comes with a simple admin where you can update text, images and projects, plus a training session so you and your team feel confident using it.",
@@ -4695,8 +4686,20 @@
   {
    "id": "38136451-0b6e-454e-a96e-77fa0167ed78",
    "question": "Are there extra costs for the tools?",
-   "answer": "Your setup fee covers designing, building and testing the automation. Many tools have free plans for small volumes. Where paid plans or usage fees are needed, I set them up in your own accounts so you always own your data, or I can manage them for you as part of a monthly support plan.",
+   "answer": "Your setup fee covers designing, building and testing the automation. Many tools have free plans for small volumes. Where paid plans or usage fees are needed, we set them up in your own accounts so you always own your data, or we can manage them for you as part of a monthly support plan.",
    "hub": "ai"
+  },
+  {
+   "id": "e1653ca6-bca5-4483-9871-573e3a7bb185",
+   "question": "Do you handle printing?",
+   "answer": "Yes. We can manage printing for you, from choosing materials and finishes to checking proofs, or hand over print-ready files if you prefer your own printer. Print costs are quoted separately, based on quantity and materials.",
+   "hub": "design"
+  },
+  {
+   "id": "5e9775f5-bd60-4489-99b4-4547151b8309",
+   "question": "How much does a project cost?",
+   "answer": "Every service has published starting rates in our instant calculators, so you can see a realistic figure in about a minute. Your final price depends on scope, and we confirm it in a written, itemised quote before any work begins.",
+   "hub": "general"
   },
   {
    "id": "b67c01c6-7467-44bf-9921-dd18b6045077",
@@ -4725,7 +4728,7 @@
   {
    "id": "d92fdeb2-826f-48fc-92b8-40469d525d73",
    "question": "Do you work with clients outside Lagos or Nigeria?",
-   "answer": "Yes. I work with clients across Nigeria and abroad, including in Belgium. Briefs, discovery calls, reviews and handover all happen online, so location is never a barrier.",
+   "answer": "Yes. We work with clients across Nigeria and abroad. Briefs, discovery calls, reviews and handover all happen online, so location is never a barrier.",
    "hub": "general"
   },
   {
@@ -4737,11 +4740,56 @@
   {
    "id": "3e2d6290-c899-443c-b880-b93950cfd284",
    "question": "Can you redesign something I already have?",
-   "answer": "Yes. I regularly refresh existing logos, identities, websites and workflows. We start with a short review call, where I look at what you have, what is working and what is not, then recommend whether a refresh or a full redesign is the better investment.",
+   "answer": "Yes. We regularly refresh existing logos, identities, websites and workflows. We start with a short review call, where we look at what you have, what is working and what is not, then recommend whether a refresh or a full redesign is the better investment.",
    "hub": "general"
   }
  ],
  "posts": [
+  {
+   "id": "41e87883-d747-4c7b-820e-9276e3978a6b",
+   "slug": "how-to-start-using-ai-in-your-small-business",
+   "title": "How to start using AI in your small business",
+   "excerpt": "No tech team, no big budget. Here’s how to pick one job, use AI for it properly, and know within a week if it’s worth keeping.",
+   "body": "You don’t need a big budget, a tech team or a robot in your office to use AI. You need one job that wastes your time every week, and a phone or laptop.\n\nBusinesses here are already moving. The World Bank found that about 40% of formal Nigerian firms with five or more workers used AI in 2025, up from less than 5% in 2022 ([Nairametrics](https://nairametrics.com/2026/08/04/world-bank-ai-adoption-among-nigerian-firms-jumps-to-40-matching-us-levels/)). But it also pointed out that many firms using AI doesn’t mean they are using it deeply.\n\nSo let’s talk about using it well.\n\n## Start with the job, not the tool\n\nMost people open an AI app, type something random, get a random answer and close it. Then they decide AI is not for them.\n\nDo it the other way round. Write down the jobs you repeat every week, then ask which ones are mostly typing, sorting or answering the same question again. Those are the jobs AI is good at.\n\n## Four places to begin\n\n**1. Writing the words you keep putting off**\n\nProduct descriptions, Instagram captions, a polite reminder to a customer who hasn’t paid. Give the AI the facts and let it write the first version. You do the final one.\n\n**2. Answering the same questions**\n\nIf ten people ask for your price, location and delivery time every day, write the best answer once and save it as a quick reply in WhatsApp Business. When the messages become too many, a chatbot can take over the common questions. Our guide to [three WhatsApp automations](/journal/whatsapp-automations-for-small-businesses) shows you where to start.\n\n**3. Making sense of your notes**\n\nPaste in a long meeting note or a messy list of orders and ask for a short summary, a table or a to-do list.\n\n**4. Planning**\n\nAsk for ten content ideas for the month, questions to ask a new supplier, or a checklist for an event. Keep the three that make sense and throw the rest away.\n\n## A better way to ask\n\nThe answer is only as good as the question. Compare these two:\n\n> Write a caption for my cake business.\n\n> Write a short Instagram caption for a home bakery in Surulere. We’re taking orders for birthday cakes, and we need three days’ notice. Friendly tone, no hashtags, and end by asking people to send a message on WhatsApp.\n\nThe second one works because it says who you are, what you want, what must be included and how it should sound. Copy that pattern and change the details.\n\n## What to keep away from AI\n\n- **Private information.** Don’t paste in customers’ phone numbers, bank details or passwords.\n- **Facts you haven’t checked.** AI can be wrong and still sound very sure. Check every price, date, law and number yourself.\n- **Your final say.** An angry customer or a big decision needs a person.\n\n## Try this for one week\n\n1. Pick **one** job from your list.\n2. Use AI for that job every day for a week.\n3. Write down how long it took before, and how long it takes now.\n4. If it saved you time, keep it and pick the next job. If it didn’t, drop it.\n\nOne job done well is worth more than ten apps you never open again.\n\n## When you’re ready for more\n\nTyping into an AI app is the first step. The bigger change comes when your tools work together: an enquiry comes in, the customer gets a reply, their details are saved and you get a reminder to follow up, without anybody typing it twice.\n\nNot sure how much time that could give you back? Try our free [Time-Saved Calculator](/playground#time-saved). If you’d like us to set it up for you, explore [AI & Automation](/ai) or [get an instant estimate](/ai#estimate).",
+   "cover_url": "https://jmgeeacedpjmnalvkkuv.supabase.co/storage/v1/object/public/portfolio/journal/41e87883-d747-4c7b-820e-9276e3978a6b/1798366717299.jpg",
+   "category": "ai",
+   "published": true,
+   "published_at": "2026-12-27T10:22:01.073+00:00",
+   "seo_title": "How to Start Using AI in Your Small Business in Nigeria",
+   "seo_description": "Four easy places to begin with AI, how to ask for better answers, what to keep private, and a one-week test for your small business.",
+   "created_at": "2026-12-27T10:18:34.083799+00:00",
+   "updated_at": "2026-12-27T10:22:01.073+00:00"
+  },
+  {
+   "id": "a371ed76-3336-4403-a13e-76fbac46f426",
+   "slug": "do-you-need-a-website-if-you-have-instagram",
+   "title": "Do you need a website if you already have Instagram?",
+   "excerpt": "Some businesses can wait, and some are losing customers every week. Take a quick five-question test to find out which one you are.",
+   "body": "Your Instagram page is growing. People like your posts, send messages and buy. So why spend money on a website?\n\nIt’s a fair question, and the honest answer is: some businesses can wait. Here’s how to know if yours is one of them.\n\n## What Instagram does well\n\nInstagram is good at helping people discover you. It shows your work, your personality and your happy customers. It costs nothing to start, and you can post from your phone.\n\nIf you’ve just begun, sell one or two things, and can still reply to every message yourself, stay there for now. Learn what your customers ask and what they buy.\n\n## Where it starts to hold you back\n\n**You don’t control it.** If your account is hacked, disabled or simply shown to fewer people, your shop window goes with it. Your website address and your content belong to you.\n\n**It’s built for scrolling.** A new customer has to dig through posts to find your prices, your services and how to order. On a website, those answers are one tap away.\n\n**Searching is different from scrolling.** Google can now show public posts from professional Instagram accounts, which helps. But one post can’t do the job of a clear page about one service in one place, such as “office cleaning in Ikeja”. That’s the kind of page people find when they’re ready to buy.\n\n**It’s harder to look serious to bigger clients.** Companies, schools and organisations often check you out before they reply. A website with your work, your services and proper contact details gives them something to check.\n\n## A quick test\n\nAnswer yes or no:\n\n1. Do you answer the same questions about price, location or services every day?\n2. Do you want customers who have never heard of you to find you on Google?\n3. Do you want to work with companies or organisations, not only individuals?\n4. Do you sell something people compare carefully before they pay?\n5. Would losing your Instagram account tomorrow stop your business?\n\n**No to all five?** Instagram is enough for now.\n**One or two yeses?** Start planning a simple website.\n**Three or more?** You need one already.\n\n## It isn’t one or the other\n\nThe two work best together. Instagram brings people in. Your website answers their questions, builds trust and takes the order or the enquiry. Put your website link in your bio, and put your best posts to work on your site.\n\n## What a first website needs\n\nYou don’t need twenty pages. Start with these:\n\n- **Home:** what you do, who it’s for and one clear button\n- **Services or products:** with prices, or at least a starting price\n- **Your work:** real photos and real results\n- **About:** the people behind the business\n- **Contact:** phone, WhatsApp, email and location\n\nIt must also open quickly and look right on a phone, because that’s where most of your visitors will come from if they’re arriving from Instagram.\n\n## Before you pay anyone\n\nAsk these three questions:\n\n1. Will the website address be registered in **my** name?\n2. Can I change words and pictures myself?\n3. What will I pay every year after it’s built?\n\nIf the answers aren’t clear, keep looking.\n\nWant to see what your own page looks like on Google and WhatsApp? Try our free [Link Preview Tester](/playground#link-preview). When you’re ready, explore [Website Design & SEO](/web) or [get an instant estimate](/web#estimate).",
+   "cover_url": "https://jmgeeacedpjmnalvkkuv.supabase.co/storage/v1/object/public/portfolio/journal/a371ed76-3336-4403-a13e-76fbac46f426/1798366734470.jpg",
+   "category": "web",
+   "published": true,
+   "published_at": "2026-12-27T10:21:55.369+00:00",
+   "seo_title": "Do You Need a Website If You Have Instagram?",
+   "seo_description": "Instagram or a website? Take a five-question test, see what each one does well, and learn what a first business website really needs.",
+   "created_at": "2026-12-27T10:18:51.420984+00:00",
+   "updated_at": "2026-12-27T10:21:55.369+00:00"
+  },
+  {
+   "id": "8f414bdf-70d7-41fa-9e79-c6a6b9da1ef5",
+   "slug": "logo-or-brand-identity",
+   "title": "Do you need a logo or a full brand identity?",
+   "excerpt": "They are not the same thing. Here’s what you get with each one, when a logo is enough, and a one-minute test for your own brand.",
+   "body": "“I just need a logo.” It’s how many projects begin. Sometimes it’s true. Often, what the business needs is bigger than a logo, and nobody has explained the difference.\n\nLet’s fix that.\n\n## A logo is your face. A brand identity is how people know you.\n\nThink of someone you know well. You can recognise them from their face, but also from their voice, how they dress and how they walk into a room.\n\nA **logo** is the face: one mark that says “this is us”.\n\nA **brand identity** is everything else that makes people recognise you, even when the logo isn’t there: your colours, your letters, your pictures, your patterns and how you speak.\n\n## What you get with each one\n\n| | Logo | Brand identity |\n|---|---|---|\n| Main logo and its versions | Yes | Yes |\n| Colour palette | Basic | Full, with rules |\n| Fonts | Only in the logo | For everything you make |\n| Patterns and picture style | No | Often |\n| Business card, letterhead, social media | No | Yes |\n| Guidelines so everyone gets it right | No | Yes |\n\n## See it in real work\n\nWhen we designed the [IBETA identity](/work/ibeta-brand-identity-system), the shield was only the start. The same colours and letters had to work on business cards, letterheads, envelopes and staff ID cards. Then a sub-brand for the loan scheme had to look like part of the same family.\n\nA logo alone could not have done that.\n\nYou can see the same idea in [Tatafo](/work/tatafo-brand-identity), our own concept for a pepper sauce brand. Cover the name and you would still know it’s Tatafo.\n\n## When a logo is enough\n\n- You’re testing an idea and may still change the name\n- You’re the only person making your designs\n- You need something good now and will build the rest later\n\nThere’s nothing wrong with starting here. Just make sure the logo is designed properly, so the rest can be built on it.\n\n## When you need the full identity\n\n- Your flyers, page and packaging look like they came from different businesses\n- More than one person makes designs for you\n- You’re printing signs, uniforms, vehicles or packaging\n- You’re going after bigger clients, partners or funding\n- People know your product but can’t remember your name\n\n## The one-minute test\n\nOpen your last nine Instagram posts. Cover the logo on each one.\n\nCould a stranger tell that they all belong to the same business?\n\nIf yes, your identity is working. If not, a new logo won’t solve it. You need rules that every design follows.\n\n## Where to begin\n\nNot sure what your brand should feel like? Take our free [Brand Personality Quiz](/playground#brand-quiz). It takes six questions.\n\nIf you want to know what each option costs, read [how much a logo costs in Nigeria](/journal/how-much-does-a-logo-cost-in-nigeria-in-2026), or [get an instant estimate](/design#estimate) for your own project.",
+   "cover_url": "https://jmgeeacedpjmnalvkkuv.supabase.co/storage/v1/object/public/portfolio/journal/8f414bdf-70d7-41fa-9e79-c6a6b9da1ef5/1798366744018.jpg",
+   "category": "design",
+   "published": true,
+   "published_at": "2026-12-27T10:21:48.715+00:00",
+   "seo_title": "Logo or Brand Identity: Which One Do You Need?",
+   "seo_description": "The difference between a logo and a brand identity, what you get with each one, and a one-minute test to see which your business needs.",
+   "created_at": "2026-12-27T10:19:01.013742+00:00",
+   "updated_at": "2026-12-27T10:21:48.715+00:00"
+  },
   {
    "id": "f91781ed-2c1a-47c3-bed9-71e0912ef227",
    "slug": "whatsapp-automations-for-small-businesses",
@@ -4761,8 +4809,8 @@
    "id": "4ef8daf7-3796-473a-b8f6-8c5e13537f60",
    "slug": "behind-the-ibeta-identity",
    "title": "Behind the IBETA identity: designing trust for an African empowerment initiative",
-   "excerpt": "How I designed a trustworthy, distinctly African identity for IBETA, from the shield and the Africa-shaped “A” to a full stationery system and a sub-brand.",
-   "body": "In 2023, I worked as lead brand and identity designer for **IBETA, the Initiative for Business and Empowerment Transformation in Africa**, based in Yaba, Lagos. Their mission is clear and ambitious: *bringing an enabling environment to every doorstep*.\n\nHere’s how that mission became a visual identity.\n\n## The challenge\n\nAn empowerment initiative asks people to trust it with their ambitions, and sometimes their finances. The identity had to feel:\n\n- **Trustworthy**: safe, stable, and credible\n- **African**: rooted in the people and places it serves\n- **Forward-looking**: about growth, not just support\n\n## The idea: a shield and a continent\n\nThe mark is built from two ideas working together.\n\n**A shield.** A dual-layer shield wraps around the letter \"I,\" symbolizing protection, security, and the support IBETA gives the people it works with.\n\n**Africa in the “A”.** Inside the final letter, the negative space forms the silhouette of the African continent. It’s a quiet detail that rewards a second look, and it places the organization's purpose right inside its name.\n\nThe wordmark itself uses clean, geometric letterforms, confident and modern without feeling cold.\n\n## A color system with meaning\n\nEvery color was chosen for a reason:\n\n- **Slate Navy** for trust, stability, and seriousness\n- **Empowerment Cyan** for clarity, progress, and optimism\n- **Growth Amber** and **Vitality Lime**, reserved for the sub-brand, for energy and growth\n\n## One identity, many places\n\nA logo only works if it works everywhere. I developed the identity into a complete system, including business cards, letterheads, envelopes, and staff ID cards, so IBETA looks consistent at every touchpoint.\n\n## The IBETA Loan Scheme sub-brand\n\nIBETA also needed a distinct identity for its loan scheme. The sub-brand uses a gradient emblem flowing from amber to lime to cyan, clearly part of the IBETA family but with its own energy, signaling growth and financial momentum.\n\n## What this project taught me\n\nThe strongest brand ideas are often the simplest. A shield and a continent: two symbols everyone understands, combined in a way that belongs to just one organization.\n\nYou can see the full project in my [IBETA case study](/work/ibeta-brand-identity-system).\n\nIf your organisation needs an identity that earns trust, [let’s talk](/contact?service=brand-identity), or [get an instant estimate](/design#estimate).",
+   "excerpt": "How we designed a trustworthy, distinctly African identity for IBETA, from the shield and the Africa-shaped “A” to a full stationery system and a sub-brand.",
+   "body": "In 2023, we designed the brand identity for **IBETA, the Initiative for Business and Empowerment Transformation in Africa**, based in Yaba, Lagos. Their mission is clear and ambitious: *bringing an enabling environment to every doorstep*.\n\nHere’s how that mission became a visual identity.\n\n## The challenge\n\nAn empowerment initiative asks people to trust it with their ambitions, and sometimes their finances. The identity had to feel:\n\n- **Trustworthy**: safe, stable, and credible\n- **African**: rooted in the people and places it serves\n- **Forward-looking**: about growth, not just support\n\n## The idea: a shield and a continent\n\nThe mark is built from two ideas working together.\n\n**A shield.** A dual-layer shield wraps around the letter \"I,\" symbolizing protection, security, and the support IBETA gives the people it works with.\n\n**Africa in the “A”.** Inside the final letter, the negative space forms the silhouette of the African continent. It’s a quiet detail that rewards a second look, and it places the organization's purpose right inside its name.\n\nThe wordmark itself uses clean, geometric letterforms, confident and modern without feeling cold.\n\n## A color system with meaning\n\nEvery color was chosen for a reason:\n\n- **Slate Navy** for trust, stability, and seriousness\n- **Empowerment Cyan** for clarity, progress, and optimism\n- **Growth Amber** and **Vitality Lime**, reserved for the sub-brand, for energy and growth\n\n## One identity, many places\n\nA logo only works if it works everywhere. We developed the identity into a complete system, including business cards, letterheads, envelopes, and staff ID cards, so IBETA looks consistent at every touchpoint.\n\n## The IBETA Loan Scheme sub-brand\n\nIBETA also needed a distinct identity for its loan scheme. The sub-brand uses a gradient emblem flowing from amber to lime to cyan, clearly part of the IBETA family but with its own energy, signaling growth and financial momentum.\n\n## What this project taught us\n\nThe strongest brand ideas are often the simplest. A shield and a continent: two symbols everyone understands, combined in a way that belongs to just one organization.\n\nYou can see the full project in our [IBETA case study](/work/ibeta-brand-identity-system).\n\nIf your organisation needs an identity that earns trust, [let’s talk](/contact?service=brand-identity), or [get an instant estimate](/design#estimate).",
    "cover_url": "https://jmgeeacedpjmnalvkkuv.supabase.co/storage/v1/object/public/portfolio/journal/4ef8daf7-3796-473a-b8f6-8c5e13537f60/1798234092949.jpg",
    "category": "design",
    "published": true,
@@ -4770,14 +4818,14 @@
    "seo_title": "Behind the IBETA Brand Identity: Designing Trust for an African Initiative",
    "seo_description": "A behind-the-scenes look at the IBETA brand identity by ASO INNOVALITY: the shield concept, the Africa negative space, the color system, and the IBETA Loan Scheme sub-bra",
    "created_at": "2026-11-05T09:31:50.638879+00:00",
-   "updated_at": "2026-12-25T21:28:15.113+00:00"
+   "updated_at": "2026-12-27T09:54:03.801+00:00"
   },
   {
    "id": "b94c67cd-8e2e-4936-9502-d8327dfd7940",
    "slug": "how-much-does-a-logo-cost-in-nigeria-in-2026",
    "title": "How much does a logo cost in Nigeria in 2026?",
-   "excerpt": "What really affects the price of a logo, what you should receive for your money, and how to get an accurate quote, from a designer with nine years of brand work.",
-   "body": "It’s one of the first questions every new client asks me, and it’s a fair one. Logo prices in Nigeria range from almost nothing to the cost of a small car, and it’s hard to know what you’re actually paying for.\n\nAfter nine years of designing brand identities for organisations, ministries and businesses, here’s the honest answer.\n\n## The short answer\n\nAt ASO INNOVALITY, a professional logo starts from **$750**, and a complete brand identity starts from **$2,500**. You can see every option, and switch the price to naira, in my [design cost calculator](/design#estimate).\n\nBut the more useful question is *why* prices vary so much, and what you should expect to receive.\n\n## What affects the price of a logo\n\n**1. Who designs it, and how.**\nA template edited in minutes and a logo built from research are completely different products. A professional logo starts with your audience, your competitors and the one idea your brand must communicate.\n\n**2. How many concepts you see.**\nExploring different directions before choosing one takes time, and it is often where the best idea appears.\n\n**3. What you receive at the end.**\nA single image file is not a logo system. You need versions for different backgrounds, sizes and uses.\n\n**4. Whether you own the files.**\nYou should always receive editable source files and full rights to use your logo.\n\n## What a professional logo should include\n\nWhen you pay for a logo, make sure you get:\n\n- A primary logo, designed for your brand rather than adapted from a template\n- Variations: horizontal, icon-only and single-colour versions\n- A defined colour palette\n- Final files for print and web (PNG, JPG, SVG and PDF)\n- Editable source files\n\n## When you need more than a logo\n\nA logo is the face of your brand, but a **brand identity** is the whole personality. If you’re launching an organisation, raising funds or competing for trust, you’ll usually need:\n\n- A logo system and variations\n- Colour and typography rules\n- Brand guidelines, so everyone uses your brand correctly\n- Stationery, such as business cards and letterheads\n- Social media profile assets\n\nThat’s the difference between looking professional once and looking professional everywhere.\n\n## The hidden cost of a cheap logo\n\nA very cheap logo often costs more in the end. It may not print clearly, may look like other brands, or may need replacing within a year, along with every sign, card and banner it appeared on. Investing properly once is usually the cheaper choice.\n\n## How to get an accurate quote\n\n1. **Use the calculator.** Pick your package and extras in my [design cost calculator](/design#estimate) for an instant starting figure.\n2. **Send a short brief.** Tell me about your organisation, your audience and your timeline.\n3. **Book a discovery call.** We agree the scope, and you receive a written, itemised quote before any work begins.\n\nGood design is an investment in how people see you. If you’d like to talk about yours, [start a project](/contact?service=brand-identity) or [get an instant estimate](/estimate).",
+   "excerpt": "What really affects the price of a logo, what you should receive for your money, and how to get an accurate quote, from a studio with more than five years of brand work.",
+   "body": "It’s one of the first questions every new client asks us, and it’s a fair one. Logo prices in Nigeria range from almost nothing to the cost of a small car, and it’s hard to know what you’re actually paying for.\n\nAfter more than five years of designing brand identities for organisations, ministries and businesses, here’s the honest answer.\n\n## The short answer\n\nAt ASO INNOVALITY, a professional logo starts from **$750**, and a complete brand identity starts from **$2,500**. You can see every option, and switch the price to naira, in our [design cost calculator](/design#estimate).\n\nBut the more useful question is *why* prices vary so much, and what you should expect to receive.\n\n## What affects the price of a logo\n\n**1. Who designs it, and how.**\nA template edited in minutes and a logo built from research are completely different products. A professional logo starts with your audience, your competitors and the one idea your brand must communicate.\n\n**2. How many concepts you see.**\nExploring different directions before choosing one takes time, and it is often where the best idea appears.\n\n**3. What you receive at the end.**\nA single image file is not a logo system. You need versions for different backgrounds, sizes and uses.\n\n**4. Whether you own the files.**\nYou should always receive editable source files and full rights to use your logo.\n\n## What a professional logo should include\n\nWhen you pay for a logo, make sure you get:\n\n- A primary logo, designed for your brand rather than adapted from a template\n- Variations: horizontal, icon-only and single-colour versions\n- A defined colour palette\n- Final files for print and web (PNG, JPG, SVG and PDF)\n- Editable source files\n\n## When you need more than a logo\n\nA logo is the face of your brand, but a **brand identity** is the whole personality. If you’re launching an organisation, raising funds or competing for trust, you’ll usually need:\n\n- A logo system and variations\n- Colour and typography rules\n- Brand guidelines, so everyone uses your brand correctly\n- Stationery, such as business cards and letterheads\n- Social media profile assets\n\nThat’s the difference between looking professional once and looking professional everywhere.\n\n## The hidden cost of a cheap logo\n\nA very cheap logo often costs more in the end. It may not print clearly, may look like other brands, or may need replacing within a year, along with every sign, card and banner it appeared on. Investing properly once is usually the cheaper choice.\n\n## How to get an accurate quote\n\n1. **Use the calculator.** Pick your package and extras in our [design cost calculator](/design#estimate) for an instant starting figure.\n2. **Send a short brief.** Tell us about your organisation, your audience and your timeline.\n3. **Book a discovery call.** We agree the scope, and you receive a written, itemised quote before any work begins.\n\nGood design is an investment in how people see you. If you’d like to talk about yours, [start a project](/contact?service=brand-identity) or [get an instant estimate](/estimate).",
    "cover_url": "https://jmgeeacedpjmnalvkkuv.supabase.co/storage/v1/object/public/portfolio/journal/b94c67cd-8e2e-4936-9502-d8327dfd7940/1798234059984.jpg",
    "category": "design",
    "published": true,
@@ -4785,7 +4833,7 @@
    "seo_title": "How Much Does a Logo Cost in Nigeria in 2026? A Designer’s Guide",
    "seo_description": "What affects logo prices in Nigeria, what a professional logo should include, and how to get an accurate quote. Real starting rates from ASO INNOVALITY.",
    "created_at": "2026-11-05T01:44:59.621586+00:00",
-   "updated_at": "2026-12-25T21:27:42.107+00:00"
+   "updated_at": "2026-12-27T09:53:28.431+00:00"
   }
  ],
  "wall": [

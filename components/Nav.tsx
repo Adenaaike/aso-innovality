@@ -75,8 +75,8 @@ export function Nav() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/70 backdrop-blur-xl">
       {!open && <ChristmasLights />}
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-        <HomeLink onClick={leave} className="relative block shrink-0 rounded-sm text-royal transition-opacity hover:opacity-80 dark:text-white" aria-label="ASO Innovality home">
-          <Logo className="h-9" />
+        <HomeLink onClick={leave} className="relative block shrink-0 rounded-sm text-royal after:absolute after:-inset-2 transition-opacity hover:opacity-80 dark:text-white" aria-label="ASO Innovality home">
+          <Logo className="h-7" />
           <SantaHat />
         </HomeLink>
 

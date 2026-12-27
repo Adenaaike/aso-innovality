@@ -50,7 +50,7 @@ export function SiteFooter() {
         <div className="grid gap-10 py-12 lg:grid-cols-12 lg:gap-14 lg:py-16">
           <div className="lg:col-span-7">
             <HomeLink className="inline-block rounded-sm text-white transition-opacity hover:opacity-80" aria-label="ASO Innovality home">
-              <Logo className="h-14 lg:h-16" />
+              <Logo className="h-10" />
             </HomeLink>
             <p className="mt-5 max-w-sm text-base leading-relaxed text-muted">A creative-tech studio helping businesses and organisations build distinctive brands, powerful digital experiences and smarter business solutions.</p>
           </div>
@@ -78,7 +78,9 @@ export function SiteFooter() {
             <p>Based in Nigeria. Working with clients locally and internationally.</p>
             <Link href="/privacy" className="w-fit transition hover:text-white">Privacy</Link>
           </div>
-          <ul aria-label="Say hello" className="flex gap-3">
+          {/* The space on the right keeps the icons clear of the "Powered by Netlify" badge on computers.
+              If the badge is ever switched off, delete the "lg:mr-[…]" part */}
+          <ul aria-label="Say hello" className="flex shrink-0 gap-3 lg:mr-[max(0px,calc(200px-max(0px,(100vw-80rem)/2)-1.5rem))]">
             {SOCIAL.map(({ href, label, Icon }) => (
               <li key={label}>
                 <a href={href} aria-label={label} title={label}

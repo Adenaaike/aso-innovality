@@ -8,7 +8,7 @@ const cut = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).trimE
 
 export function LinkPreviewTester() {
   const [title, setTitle] = useState("Brand Identity Design in Lagos | Your Studio");
-  const [desc, setDesc] = useState("Distinctive logos and brand identities for growing businesses in Nigeria and worldwide. Get an instant estimate in 60 seconds.");
+  const [desc, setDesc] = useState("Distinctive logos and brand identities for growing businesses in Nigeria and beyond. Get an instant estimate in 60 seconds.");
   const [url, setUrl] = useState("https://yourbrand.com/services");
   const [site, setSite] = useState("Your Brand");
   const [keyword, setKeyword] = useState("brand identity");
