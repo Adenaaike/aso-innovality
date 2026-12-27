@@ -154,7 +154,7 @@ export function LinkPreviewTester() {
           </div>
 
           <p className="text-sm text-muted">
-            Good previews win clicks. I build every website with these details set up properly.{" "}
+            Good previews win clicks. We build every website with these details set up properly.{" "}
             <Link href="/web" className="accent-text inline-flex items-center gap-1 font-medium hover:underline">Explore Web & SEO <ArrowUpRight size={14} /></Link>
           </p>
         </div>

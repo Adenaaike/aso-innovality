@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { TypographyLab } from "@/components/playground/TypographyLab";
+import { ToolTiles } from "@/components/playground/ToolTiles";
 import { WallStrip } from "@/components/wall/WallStrip";
 import { PaletteGenerator } from "@/components/playground/PaletteGenerator";
 import { ColourMatch } from "@/components/playground/ColourMatch";
@@ -16,8 +17,8 @@ import { LinkPreviewTester } from "@/components/playground/LinkPreviewTester";
 import { PLAYGROUND_SECTIONS, PLAYGROUND_TOOLS } from "@/lib/playground";
 
 export const metadata: Metadata = {
-  title: "The Creative Playground — Free Design, Web & Automation Tools",
-  description: "Free interactive tools by ASO Innovality: typography, palettes, design games, a monogram maker and an automation time-saved calculator.",
+  title: { absolute: "Free Creative Tools & Design Resources | ASO Playground" },
+  description: "Explore free interactive design tools, colour generators, typography experiments, creative games and productivity tools.",
   alternates: { canonical: "/playground" },
 };
 
@@ -45,23 +46,13 @@ export default function Playground() {
     <div className="mx-auto max-w-7xl px-6 pt-32 pb-24">
       <p className="eyebrow-rule text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure">THE CREATIVE PLAYGROUND</p>
       <h1 className="mt-4 max-w-5xl font-display text-[clamp(2.25rem,5.2vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.025em]">
-        A space where creativity meets experimentation.
+        Explore. Experiment. <span className="aso-text-gradient">Create.</span>
       </h1>
-      <p className="mt-5 max-w-2xl text-lg text-muted">Free tools and games, built by ASO. Play, create, download, and share.</p>
+      <p className="mt-5 max-w-2xl text-lg text-muted">A growing collection of free interactive tools and creative experiments. Whether you’re a designer, an entrepreneur or simply curious, there’s something here to inspire your next idea.</p>
 
-      <nav aria-label="Playground tools" className="mt-10 mb-20 space-y-4">
-        {sections.map((s) => (
-          <div key={s.key} className={`accent-${s.key} flex flex-wrap items-center gap-2`}>
-            <span className="accent-text mr-2 w-full text-[10px] font-semibold uppercase tracking-[0.25em] sm:w-auto">{s.title}</span>
-            {s.tools.map((t) => (
-              <a key={t.id} href={`#${t.id}`}
-                className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-medium transition hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-text)]">
-                {t.label}
-                {t.isNew && <span className="rounded-full bg-[var(--accent)] px-1.5 py-0.5 text-[9px] font-bold uppercase text-[var(--accent-on)]">New</span>}
-              </a>
-            ))}
-          </div>
-        ))}
+      {/* One tile per tool. Tapping a tile jumps down to that tool */}
+      <nav aria-label="Playground tools" className="mt-10 mb-20">
+        <ToolTiles onPage ids={sections.flatMap((s) => s.tools.map((t) => t.id))} className="lg:grid-cols-4" />
       </nav>
 
       <div className="space-y-32">

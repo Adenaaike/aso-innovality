@@ -83,9 +83,9 @@ export default async function Article({ params }: Props) {
       <aside className="mx-auto mt-16 max-w-3xl px-6">
         <div className="relative overflow-hidden rounded-2xl bg-navy p-8 text-white md:p-10">
           <span aria-hidden className="thread-gradient absolute inset-x-0 top-0 h-[3px]" />
-          <p className="text-xs font-semibold tracking-[0.25em] text-sky">WORK WITH ME</p>
+          <p className="text-xs font-semibold tracking-[0.25em] text-sky">WORK WITH US</p>
           <h2 className="mt-3 font-display text-2xl font-bold">Ready to start your project?</h2>
-          <p className="mt-2 text-ice/80">See what I offer in {hub.label}, or get an instant estimate in about 60 seconds.</p>
+          <p className="mt-2 text-ice/80">See what we offer in {hub.label}, or get an instant estimate in about 60 seconds.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href={hub.href} className="inline-flex items-center gap-2 rounded-full bg-royal px-6 py-3 text-sm font-medium hover:bg-azure">
               Explore {hub.label} <ArrowUpRight size={16} />

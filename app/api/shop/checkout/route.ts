@@ -23,7 +23,7 @@ export async function POST(req: Request) {
 
   const { count } = await sb.from("orders").select("id", { count: "exact", head: true })
     .eq("email", email).gte("created_at", new Date(Date.now() - 3600_000).toISOString());
-  if ((count ?? 0) >= PER_HOUR) return fail("Too many tries. Please wait a little, or message me on WhatsApp.", 429);
+  if ((count ?? 0) >= PER_HOUR) return fail("Too many tries. Please wait a little, or message us on WhatsApp.", 429);
 
   const reference = `ASO-${randomBytes(16).toString("hex")}`;
   const { error } = await sb.from("orders").insert({

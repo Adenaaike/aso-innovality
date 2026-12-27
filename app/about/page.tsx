@@ -6,54 +6,73 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { Stats } from "@/components/home/Stats";
 import { StartProjectButton } from "@/components/StartProjectButton";
-import { bio, principles, experience, education, certifications, exhibitions, competencies, tools } from "@/lib/about";
+import { bio, principles, experience, earlierWork, certifications, exhibitions, competencies, tools } from "@/lib/about";
 import { getSettings } from "@/lib/settings";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "About — Creative Designer, Web Builder & Automation Studio in Lagos",
-  description: "About Adenaike Sodiq Olusegun (ASO), founder of ASO INNOVALITY: a Lagos-based creative designer with 9+ years in brand identity, now building websites and smart automation.",
+  title: { absolute: "About ASO INNOVALITY | Creative & Technology Studio" },
+  description: "Discover ASO INNOVALITY, founded by Adenaike Sodiq Olusegun. A creative-tech studio combining brand design, web development and digital innovation.",
   alternates: { canonical: "/about" },
 };
 
+const eyebrow = "eyebrow-rule text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure";
+const h2 = "font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight";
 const label = "text-xs font-semibold uppercase tracking-[0.2em] text-muted";
 
 export default async function About() {
   const settings = await getSettings();
   return (
     <div className="pt-28">
-      {/* HEADER */}
-      <section className="mx-auto grid max-w-7xl gap-14 px-6 pb-24 lg:grid-cols-12 lg:items-center">
+      {/* THE STUDIO */}
+      <section className="mx-auto max-w-7xl px-6 pt-6 pb-20 lg:pb-28">
+        <Reveal>
+          <p className={eyebrow}>ABOUT ASO INNOVALITY</p>
+          <h1 className="mt-5 max-w-5xl font-display text-[clamp(2.6rem,7.4vw,6rem)] font-extrabold leading-[0.98] tracking-[-0.03em]">
+            Where creativity <span className="aso-text-gradient">meets technology.</span>
+          </h1>
+          <div className="mt-10 grid gap-6 text-lg leading-relaxed text-muted md:grid-cols-2 md:gap-12 lg:max-w-5xl">
+            <p>ASO INNOVALITY is a creative-tech studio built around a simple idea: combining creativity, strategic thinking and technology to help businesses and organisations communicate, grow and innovate.</p>
+            <p>We believe great ideas deserve thoughtful execution, memorable identities and digital experiences that make a difference.</p>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* THE FOUNDER */}
+      <section className="mx-auto grid max-w-7xl gap-14 border-t border-line px-6 py-24 lg:grid-cols-12 lg:items-center">
         <Reveal className="lg:col-span-5">
           <div className="relative mx-auto w-full max-w-[280px] sm:max-w-sm lg:mx-0 lg:max-w-md">
             <span aria-hidden className="aso-gradient absolute -bottom-4 -left-4 h-2/3 w-2/3 rounded-lg" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
-              <Image src={settings.portraitAbout} alt="Portrait of Adenaike Sodiq Olusegun, creative designer in Lagos"
-                fill sizes="(min-width:1024px) 448px, 384px" loading="eager" className="object-cover" />
+              <Image src={settings.portraitAbout} alt="Portrait of Adenaike Sodiq Olusegun, founder of ASO INNOVALITY"
+                fill sizes="(min-width:1024px) 448px, 384px" className="object-cover" />
             </div>
           </div>
         </Reveal>
         <Reveal delay={0.1} className="lg:col-span-7">
-          <p className="eyebrow-rule text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure">THE CREATIVE MIND BEHIND ASO INNOVALITY</p>
-          <h1 className="mt-4 font-display text-[clamp(2.25rem,5.2vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.025em]">
-            Where strategic thinking meets <span className="aso-text-gradient">visual craft.</span>
-          </h1>
+          <p className={eyebrow}>THE FOUNDER</p>
+          <h2 className={`mt-4 ${h2}`}>
+            Meet the creative mind <span className="aso-text-gradient">behind ASO INNOVALITY.</span>
+          </h2>
           <div className="mt-7 space-y-4 text-base leading-relaxed text-muted md:text-lg">
             {bio.map((p, i) => <p key={i}>{p}</p>)}
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <StartProjectButton className="inline-flex items-center gap-2 rounded-full bg-royal px-7 py-3.5 text-sm font-semibold text-white hover:bg-bright">
-              Start your project <ArrowUpRight size={16} />
+              Start a project <ArrowUpRight size={16} />
             </StartProjectButton>
           </div>
         </Reveal>
       </section>
 
-      {/* PRINCIPLES */}
+      {/* PHILOSOPHY */}
       <section className="bg-surface py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <Reveal><h2 className="font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">How I think about design</h2></Reveal>
+          <Reveal>
+            <p className={eyebrow}>OUR PHILOSOPHY</p>
+            <h2 className={`mt-4 ${h2}`}>Ideas. Identity. Innovation.</h2>
+          </Reveal>
           <div className="mt-12 grid gap-x-10 md:grid-cols-3">
             {principles.map((p, i) => (
               <Reveal key={p.no} delay={i * 0.08}>
@@ -70,10 +89,24 @@ export default async function About() {
         </div>
       </section>
 
+      {/* APPROACH */}
+      <section className="mx-auto grid max-w-7xl gap-10 px-6 pt-24 lg:grid-cols-2 lg:gap-16 lg:pt-28">
+        <Reveal>
+          <p className={eyebrow}>OUR APPROACH</p>
+          <h2 className={`mt-4 ${h2}`}>
+            Creativity with purpose. <span className="aso-text-gradient">Technology with intention.</span>
+          </h2>
+        </Reveal>
+        <Reveal delay={0.1} className="space-y-4 text-lg leading-relaxed text-muted lg:pt-9">
+          <p>We do not believe in creating things simply because they look good, or using technology simply because it is available. Every project should have a clear purpose.</p>
+          <p>We combine research, creative thinking, structured execution and continuous improvement to deliver solutions that are relevant to the people who use them.</p>
+        </Reveal>
+      </section>
+
       {/* EXPERIENCE + CREDENTIALS */}
       <section className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-12 lg:py-28">
         <div className="lg:col-span-7">
-          <Reveal><h2 className="font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">Experience</h2></Reveal>
+          <Reveal><h2 className={h2}>Experience</h2></Reveal>
           <ol className="relative mt-10 space-y-9 border-l-2 border-line pl-8">
             {experience.map((r, i) => (
               <Reveal key={r.org} delay={i * 0.05}>
@@ -87,14 +120,20 @@ export default async function About() {
               </Reveal>
             ))}
           </ol>
+          <Reveal>
+            <h3 className={`mt-14 ${label}`}>Earlier work</h3>
+            <ul className="mt-4 divide-y divide-line border-y border-line">
+              {earlierWork.map((r) => (
+                <li key={r.org} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
+                  <span className="text-sm"><span className="font-semibold">{r.org}</span> <span className="text-muted">· {r.role}</span></span>
+                  <span className="text-xs text-muted">{r.years}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
 
         <aside className="space-y-10 lg:col-span-5">
-          <Reveal>
-            <h2 className={label}>Education</h2>
-            <p className="mt-3 font-display font-semibold">{education.degree}</p>
-            <p className="text-sm text-muted">{education.school} · {education.years}</p>
-          </Reveal>
           <Reveal>
             <h2 className={label}>Certifications</h2>
             <ul className="mt-3 space-y-3">
@@ -123,7 +162,7 @@ export default async function About() {
       {/* COMPETENCIES + TOOLS */}
       <section className="border-t border-line py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <Reveal><h2 className="font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">Core competencies</h2></Reveal>
+          <Reveal><h2 className={h2}>Core competencies</h2></Reveal>
           <div className="mt-10 grid gap-8 md:grid-cols-3">
             {competencies.map((c) => (
               <Reveal key={c.group}>
@@ -135,7 +174,7 @@ export default async function About() {
             ))}
           </div>
           <Reveal className="mt-16">
-            <h3 className={label}>Tools I create with</h3>
+            <h3 className={label}>Tools we create with</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {tools.map((t) => <li key={t} className="rounded-full border border-line px-4 py-2 text-sm font-medium transition hover:border-royal hover:bg-royal hover:text-white">{t}</li>)}
             </ul>
@@ -144,9 +183,9 @@ export default async function About() {
       </section>
 
       {/* CTA */}
-      <CtaBand title="Let’s turn your idea into" accent="something people remember."
-        text="Brand identity, websites and smart automation, under one studio."
-        secondaryLabel="Explore my work" secondaryHref="/work" />
+      <CtaBand title="Your vision deserves" accent="thoughtful execution."
+        text="We approach every project with attention to detail, open communication and a commitment to delivering work that aligns with your goals."
+        primaryLabel="Let’s work together" secondaryLabel="Explore our work" secondaryHref="/work" />
     </div>
   );
 }

@@ -35,10 +35,10 @@ export function HubPage({ hub, projects, calcSteps, faqs, ngnRate, whatsapp }: {
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">{hub.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={`/contact?service=${hub.contactService}`} className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-7 py-3.5 text-sm font-semibold text-[var(--accent-on)] transition hover:brightness-110">
-              Start a project <ArrowUpRight size={16} />
+              {hub.startLabel} <ArrowUpRight size={16} />
             </Link>
             <a href="#estimate" className="inline-flex items-center gap-2 rounded-full border border-fg/25 px-7 py-3.5 text-sm font-semibold hover:border-royal hover:text-royal">
-              Estimate the cost
+              Get an instant estimate
             </a>
           </div>
         </div>
@@ -63,7 +63,7 @@ export function HubPage({ hub, projects, calcSteps, faqs, ngnRate, whatsapp }: {
 
       {/* WHAT YOU GET */}
       <section className="mx-auto max-w-7xl px-6 py-24 lg:py-28">
-        <Reveal><h2 className={h2}>What you get</h2></Reveal>
+        <Reveal><h2 className={h2}>{hub.benefitsTitle}</h2></Reveal>
         <div className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {hub.benefits.map((b, i) => (
             <Reveal key={b.title} delay={i * 0.05}>
@@ -77,13 +77,26 @@ export function HubPage({ hub, projects, calcSteps, faqs, ngnRate, whatsapp }: {
         </div>
       </section>
 
-      {/* DELIVERABLES + PROCESS */}
+      {/* HOW WE THINK (design and AI) */}
+      {hub.note && (
+        <section className="mx-auto grid max-w-7xl gap-8 px-6 pb-24 lg:grid-cols-2 lg:gap-16 lg:pb-28">
+          <Reveal>
+            <p className={eyebrow}>{hub.note.eyebrow}</p>
+            <h2 className={`mt-4 ${h2}`}>{hub.note.title} <span className="accent-text-gradient">{hub.note.accent}</span></h2>
+          </Reveal>
+          <Reveal delay={0.1} className="space-y-4 text-lg leading-relaxed text-muted lg:pt-9">
+            {hub.note.text.map((t) => <p key={t}>{t}</p>)}
+          </Reveal>
+        </section>
+      )}
+
+      {/* LIST + PROCESS */}
       <section className="bg-surface py-24 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <h2 className={h2}>Everything included</h2>
+            <h2 className={h2}>{hub.listTitle}</h2>
             <ul className="mt-8 divide-y divide-line border-y border-line">
-              {hub.deliverables.map((d) => (
+              {hub.list.map((d) => (
                 <li key={d} className="flex gap-3 py-3.5"><Check size={18} className="accent-text mt-0.5 shrink-0" />{d}</li>
               ))}
             </ul>
@@ -133,9 +146,9 @@ export function HubPage({ hub, projects, calcSteps, faqs, ngnRate, whatsapp }: {
           </div>
           <ul className="mt-14 grid gap-6 border-t border-line pt-10 sm:grid-cols-3">
             {[
-              { Icon: Tag, title: "Real ASO rates", text: "The calculator uses my published starting rates, not teaser prices." },
+              { Icon: Tag, title: "Real ASO rates", text: "The calculator uses our published starting rates, not teaser prices." },
               { Icon: ShieldCheck, title: "No obligation", text: "An estimate isn’t a commitment. We confirm scope before anything is billed." },
-              { Icon: Clock, title: "Reply within 24 hours", text: "Send your estimate and I’ll come back with a formal, itemised quote." },
+              { Icon: Clock, title: "Reply within 24 hours", text: "Send your estimate and we’ll come back with a formal, itemised quote." },
             ].map(({ Icon, title, text }) => (
               <li key={title} className="flex gap-4">
                 <span className="accent-icon grid size-10 shrink-0 place-items-center rounded-full"><Icon size={18} /></span>
@@ -148,11 +161,9 @@ export function HubPage({ hub, projects, calcSteps, faqs, ngnRate, whatsapp }: {
 
       <FaqSection items={faqs} />
 
-            {/* CTA */}
-            <CtaBand title="Ready when you are." accent="Let’s start."
-        text="Tell me about your project, or price it in about 60 seconds."
-        primaryLabel="Start a project" primaryHref={`/contact?service=${hub.contactService}`}
-        secondaryLabel="Get an estimate" secondaryHref="#estimate" />
+      <CtaBand title={hub.cta.title} accent={hub.cta.accent} text={hub.cta.text}
+        primaryLabel={hub.startLabel} primaryHref={`/contact?service=${hub.contactService}`}
+        secondaryLabel="Get an instant estimate" secondaryHref="#estimate" />
     </div>
   );
 }

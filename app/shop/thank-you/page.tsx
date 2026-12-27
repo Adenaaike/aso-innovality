@@ -8,8 +8,8 @@ import { getSettings } from "@/lib/settings";
 export const metadata: Metadata = { title: "Your order", robots: { index: false, follow: false }, referrer: "no-referrer" };
 
 const PROBLEMS: Record<string, string> = {
-  limit: `This order has already been downloaded ${MAX_DOWNLOADS} times. Message me and I’ll open it again for you.`,
-  file: "The file couldn’t open just now. Please try again, or message me and I’ll send it to you.",
+  limit: `This order has already been downloaded ${MAX_DOWNLOADS} times. Message us and we’ll open it again for you.`,
+  file: "The file couldn’t open just now. Please try again, or message us and we’ll send it to you.",
 };
 
 export default async function ThankYou({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -31,7 +31,7 @@ export default async function ThankYou({ searchParams }: { searchParams: Promise
       <p className="mt-4 text-lg leading-relaxed text-muted">
         {paid ? order.product_title
           : order ? "If you’ve just paid, wait a minute and check again. If you cancelled, you haven’t bought anything."
-          : "Please open the link from your payment, or message me and I’ll find your order."}
+          : "Please open the link from your payment, or message us and we’ll find your order."}
       </p>
       {problem && <p role="alert" className="mt-6 rounded-xl border border-line bg-surface p-4 text-sm">{problem}</p>}
 

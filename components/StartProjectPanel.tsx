@@ -81,9 +81,9 @@ export function StartProjectPanel() {
               <X size={18} />
             </button>
 
-            <p className="eyebrow-rule text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure">START YOUR PROJECT</p>
-            <h2 id="start-title" className="mt-2 pr-12 font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">What can I help you with?</h2>
-            <p className="mt-2 text-muted">Pick a practice to explore it, or price your project in about 60 seconds.</p>
+            <p className="eyebrow-rule text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure">START A PROJECT</p>
+            <h2 id="start-title" className="mt-2 pr-12 font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">What can we help you with?</h2>
+            <p className="mt-2 text-muted">Pick a service to explore it, or price your project in about 60 seconds.</p>
 
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               {PRACTICES.map((p, i) => {

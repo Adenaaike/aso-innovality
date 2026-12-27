@@ -17,8 +17,8 @@ export const projectTypes = [
   
   // How the project types are grouped in the contact form dropdown
   export const projectTypeGroups: { label: string; types: (typeof projectTypes)[number][] }[] = [
-    { label: "Design Studio", types: ["Brand Identity & Logo System", "Graphic Design & Advertising", "Social Media & Carousel Design", "Event / Campaign Series", "Photo Manipulation & Compositing", "Print & Packaging", "Digital & UI Visuals"] },
-    { label: "Web & SEO", types: ["Website Design & Development", "SEO & Search Visibility"] },
+    { label: "Brand Identity & Design", types: ["Brand Identity & Logo System", "Graphic Design & Advertising", "Social Media & Carousel Design", "Event / Campaign Series", "Photo Manipulation & Compositing", "Print & Packaging", "Digital & UI Visuals"] },
+    { label: "Website Design & SEO", types: ["Website Design & Development", "SEO & Search Visibility"] },
     { label: "AI & Automation", types: ["Chatbots & WhatsApp Automation", "Workflow & AI Automation"] },
     { label: "Other", types: ["Other Collaboration"] },
   ];
@@ -31,7 +31,7 @@ export const enquirySchema = z.object({
   company: z.string().trim().max(120).optional(),
   projectType: z.enum(projectTypes, { message: "Choose a project type" }),
   budget: z.string().max(40).optional(),
-  description: z.string().trim().min(20, "Tell me a little more (at least 20 characters)").max(4000),
+  description: z.string().trim().min(20, "Tell us a little more (at least 20 characters)").max(4000),
   website: z.string().optional(), // honeypot – real visitors never see or fill this
 });
 export type Enquiry = z.infer<typeof enquirySchema>;

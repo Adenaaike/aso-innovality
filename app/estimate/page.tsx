@@ -5,7 +5,7 @@ import { PRACTICES } from "@/lib/practices";
 
 export const metadata: Metadata = {
   title: "Instant Cost Estimate — Design, Web & AI Automation",
-  description: "Get an instant estimate for a design project, a website or an automation with ASO INNOVALITY. Choose a practice and price it in about 60 seconds.",
+  description: "Get an instant estimate for a design project, a website or an automation with ASO INNOVALITY. Choose a service and price it in about 60 seconds.",
   alternates: { canonical: "/estimate" },
 };
 
@@ -17,7 +17,7 @@ export default function EstimateChooser() {
         What would you like <span className="aso-text-gradient">to price?</span>
       </h1>
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
-        Choose a practice to open its calculator. It takes about 60 seconds, and you can send the estimate straight to me on WhatsApp.
+        Choose a service to open its calculator. It takes about 60 seconds, and you can send the estimate straight to us on WhatsApp.
       </p>
 
       <ul className="mt-14 border-b border-line">

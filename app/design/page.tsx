@@ -9,7 +9,7 @@ import { getSettings } from "@/lib/settings";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: hub.seo.title,
+  title: { absolute: hub.seo.title },
   description: hub.seo.description,
   alternates: { canonical: hub.path },
 };

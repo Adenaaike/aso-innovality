@@ -151,7 +151,7 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
   if (!visible.length) {
     return (
       <p className="rounded-lg border border-dashed border-line p-10 text-center text-sm text-muted">
-        This calculator is being set up. In the meantime, <Link href={`/contact?service=${contactService}`} className={`${A.text} underline`}>tell me about your project</Link>.
+        This calculator is being set up. In the meantime, <Link href={`/contact?service=${contactService}`} className={`${A.text} underline`}>tell us about your project</Link>.
       </p>
     );
   }
@@ -354,7 +354,7 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
             <div className="space-y-2 text-xs leading-relaxed text-ice/80">
               {onRequest && <p>Items marked “On request” are quoted separately and aren’t included in the total.</p>}
               {canNgn && <p>{inNgn ? "Naira prices are for clients in Nigeria." : "Dollar prices are for international clients."} The invoice currency is agreed with you.</p>}
-              <p>These are my published starting rates. Your formal quote confirms the scope and deliverables before any work begins.</p>
+              <p>These are our published starting rates. Your formal quote confirms the scope and deliverables before any work begins.</p>
             </div>
 
             <div className="space-y-2">

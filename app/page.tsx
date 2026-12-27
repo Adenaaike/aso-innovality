@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { CtaBand } from "@/components/CtaBand";
@@ -8,10 +9,10 @@ import { CountUp } from "@/components/home/CountUp";
 import { Reveal } from "@/components/Reveal";
 import { StatusCard } from "@/components/home/StatusCard";
 import { Marquee } from "@/components/home/Marquee";
-import { RotatingWord } from "@/components/home/RotatingWord";
 import { WorkTabs, type WorkItem } from "@/components/home/WorkTabs";
 import { StartProjectButton } from "@/components/StartProjectButton";
-import { RemixButton } from "@/components/remix/RemixButton";
+import { ToolTiles } from "@/components/playground/ToolTiles";
+import { PostCard } from "@/components/journal/PostCard";
 import { Testimonials } from "@/components/content/Testimonials";
 import { publicClient } from "@/lib/supabase/public";
 import { read } from "@/lib/backup";
@@ -19,11 +20,18 @@ import { getSettings } from "@/lib/settings";
 import { getTestimonials } from "@/lib/content";
 import { PRACTICES } from "@/lib/practices";
 import { PLAYGROUND_TOOLS } from "@/lib/playground";
-import { ARCH_KEYS, PRESETS } from "@/lib/remix";
 import { getWall } from "@/lib/wall";
-import { clients, countries } from "@/lib/site";
+import { getPosts } from "@/lib/journal";
+import { dollars, getProducts, naira } from "@/lib/shop";
+import { designYears } from "@/lib/site";
 
 export const revalidate = 300;
+
+export const metadata: Metadata = {
+  title: { absolute: "ASO INNOVALITY | Branding, Web Design & AI Automation" },
+  description: "Build a stronger brand, establish your digital presence and simplify business operations with creative design, website development and AI automation.",
+  alternates: { canonical: "/" },
+};
 
 /* ---------- data ---------- */
 const WEB_CATS = ["Web Design & Development", "SEO"];
@@ -92,42 +100,38 @@ async function getWork(): Promise<{ work: WorkItem[]; reel: ReelItem[] }> {
 }
 
 /* ---------- content ---------- */
-// Worked out automatically, so these never go out of date:
-// years since 2017, and the lengths of the clients and countries lists in lib/site.ts
-const YEARS = `${new Date().getFullYear() - 2017}+`;
-const DETAILS: Record<string, { eyebrow: string; text: string; services: string[]; from: string; explore: string }> = {
+const DETAILS: Record<string, { title: string; text: string; services: string[]; from: string; explore: string }> = {
   design: {
-    eyebrow: "IDENTITY",
-    text: `Brand identities and visuals that make organisations impossible to ignore. ${YEARS} years of craft.`,
-    services: ["Logo & brand identity systems", "Social media posts & carousels", "Campaign key visuals & posters", "Packaging, print & photo manipulation"],
-    from: "From $750", explore: "Explore Design",
+    title: "Design & Brand Identity",
+    text: "Make your brand impossible to overlook. We create distinctive visual identities and marketing designs that help businesses communicate their value and stand out.",
+    services: ["Brand identity & logo design", "Advertising & campaign design", "Social media design", "Print & packaging"],
+    from: "From $750", explore: "Explore design services",
   },
   web: {
-    eyebrow: "INNOVATION",
-    text: "Fast, mobile-first websites I design and build myself, set up to be found on Google.",
-    services: ["Landing pages & business websites", "On-page SEO & speed optimisation", "Google Business Profile & analytics setup", "Care & SEO plans to keep growing"],
-    from: "From $800", explore: "Explore Web & SEO",
+    title: "Website Design & Development",
+    text: "Build a digital presence that works for your business. Responsive, user-focused websites that combine visual design, development and SEO.",
+    services: ["Business websites & landing pages", "Portfolio websites", "Website redesign", "SEO & website optimisation"],
+    from: "From $800", explore: "Explore web services",
   },
   ai: {
-    eyebrow: "INNOVATION",
-    text: "Practical automations that reply, follow up and organise, so repetitive work runs itself.",
-    services: ["WhatsApp & chatbot automations", "Lead capture & instant follow-ups", "Content & admin workflows", "Custom workflows connecting your tools"],
-    from: "From $1,000", explore: "Explore AI & Automation",
+    title: "AI & Automation",
+    text: "Work smarter. Practical AI and workflow automation that reduce repetitive tasks and improve customer communication.",
+    services: ["AI chatbots", "WhatsApp automation", "Lead management", "AI integrations & workflows"],
+    from: "From $1,000", explore: "Explore AI & automation",
   },
 };
 
-const PROCESS = [
-  { no: "01", title: "Discover", text: "We talk through your goals, audience and timeline, starting with a short brief and a discovery call." },
-  { no: "02", title: "Plan", text: "I map the approach and share a clear quote, scope and timeline before any work begins." },
-  { no: "03", title: "Create", text: "I design, build or automate, sharing progress and refining with two rounds of revisions." },
-  { no: "04", title: "Launch & support", text: "You get final files, a live site or a working automation, plus help afterwards." },
+const WHY = [
+  { no: "01", title: "Purpose first", text: "We explore the problem and your goals before we choose a look or a tool." },
+  { no: "02", title: "One connected studio", text: "Brand, website and automation planned together, so nothing feels patched on." },
+  { no: "03", title: "Clear and collaborative", text: "Agreed scope, open communication and work you can review as it takes shape." },
+  { no: "04", title: "Thoughtful execution", text: "Attention to detail from the first concept to handover and support." },
 ];
 
 const STATS = [
-  { value: YEARS, label: "Years designing" },
-  { value: String(clients.length), label: "Organisations designed for" },
-  { value: String(countries.length), label: "Countries served" },
-  { value: "3", label: "Practices, one studio" },
+  { value: `${designYears}+`, label: "Years of creative design experience" },
+  { value: "3", label: "Core service divisions" },
+  { value: "Nigeria", label: "Based here, working locally and internationally" },
 ];
 
 const eyebrow = "flex items-center gap-3 text-xs font-semibold tracking-[0.3em] text-royal dark:text-light-azure";
@@ -135,7 +139,10 @@ const rule = <span aria-hidden className="h-px w-10 bg-current" />;
 const h2 = "mt-5 font-display text-[clamp(2rem,4.6vw,3.5rem)] font-bold leading-[1.04] tracking-tight";
 
 export default async function Home() {
-  const [{ work, reel }, settings, testimonials, wall] = await Promise.all([getWork(), getSettings(), getTestimonials(), getWall(24)]);
+  const [{ work, reel }, settings, testimonials, wall, products, posts] = await Promise.all([
+    getWork(), getSettings(), getTestimonials(), getWall(24), getProducts(), getPosts(),
+  ]);
+  const product = products.find((p) => p.status === "live"); // the first product on sale
 
   return (
     <>
@@ -148,20 +155,22 @@ export default async function Home() {
           <div className="min-w-0 md:col-span-7 md:py-16 lg:py-20">
             <StatusCard available={settings.available} note={settings.availabilityNote}
               workDays={settings.workDays} workStart={settings.workStart} workEnd={settings.workEnd} />
-            <h1 className="mt-8 font-display text-[clamp(2.6rem,7vw,5.6rem)] font-extrabold uppercase leading-[0.95] md:max-lg:text-[5.6vw] tracking-[-0.03em]">
-              <span className="line-rise"><span>I turn</span></span>
-              <span className="line-rise [--rise-delay:0.08s]"><span>ideas into</span></span>
-              <span className="sr-only">brands, websites and automations.</span>
-              <span className="block pb-[0.08em]"><RotatingWord /></span>
+            <p className={`mt-8 ${eyebrow}`}>{rule}IDEAS. IDENTITY. INNOVATION.</p>
+            <h1 className="mt-5 font-display text-[clamp(2.05rem,4.1vw,3.7rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.03em]">
+              <span className="line-rise"><span>Building brands.</span></span>{" "}
+              <span className="line-rise [--rise-delay:0.08s]"><span>Creating digital experiences.</span></span>{" "}
+              <span className="line-rise [--rise-delay:0.16s]"><span className="aso-text-gradient">Powering smarter businesses.</span></span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-muted md:text-xl">Brand identity, websites and smart automation, under one studio.</p>
+            <p className="mt-6 max-w-xl text-lg text-muted md:text-xl">
+              We are a creative-tech studio helping businesses and organisations transform ideas into distinctive brands, engaging digital experiences and intelligent business solutions.
+            </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <StartProjectButton className="group inline-flex items-center gap-2 rounded-full bg-royal px-7 py-4 text-base font-semibold text-white shadow-[0_14px_40px_-14px_var(--color-royal)] transition hover:bg-bright">
-                Start your project <ArrowUpRight size={18} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                Start a project <ArrowUpRight size={18} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </StartProjectButton>
               <Link href="/work" className="inline-flex items-center gap-2 rounded-full border border-fg/25 px-7 py-4 text-base font-semibold transition hover:border-royal hover:text-royal">
-                Explore my work
+                Explore our work
               </Link>
             </div>
             <Link href="/estimate" className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-royal dark:text-light-azure">
@@ -174,16 +183,19 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* WHAT I DO */}
+      {/* WHO WE ARE + THE THREE SERVICES */}
       <section className="mx-auto max-w-7xl px-6 py-24 lg:py-32" aria-labelledby="what-title">
-        <Reveal className="max-w-4xl">
-          <p className={eyebrow}>{rule}WHAT I DO</p>
-          <h2 id="what-title" className={h2}>
-            One studio. <span className="aso-text-gradient">Three ways to grow your brand.</span>
-          </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            Pick the practice you need, or combine them. Every project gets the same care, strategy and finish.
-          </p>
+        <Reveal className="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <div>
+            <p className={eyebrow}>{rule}WHO WE ARE</p>
+            <h2 id="what-title" className={h2}>
+              One studio. <span className="aso-text-gradient">Three ways to move your business forward.</span>
+            </h2>
+          </div>
+          <div className="space-y-4 text-lg leading-relaxed text-muted">
+            <p>Your brand deserves more than ordinary design. Your business needs more than just an online presence. And your operations deserve better than repetitive manual work.</p>
+            <p>At ASO INNOVALITY, we combine creative thinking, design expertise and emerging technologies to help businesses communicate better, connect with their audiences and operate more efficiently.</p>
+          </div>
         </Reveal>
 
         <ul className="mt-14 border-b border-line">
@@ -198,9 +210,9 @@ export default async function Home() {
                       <span aria-hidden className="outline-number font-display text-6xl font-extrabold leading-none md:text-7xl">0{i + 1}</span>
                       <div>
                         <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.3em] text-muted">
-                          <Icon size={14} className="accent-text" />{d.eyebrow}
+                          <Icon size={14} className="accent-text" />{p.word}
                         </p>
-                        <h3 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-[2.6rem] md:leading-[1.05]">{p.title}</h3>
+                        <h3 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-[2.6rem] md:leading-[1.05]">{d.title}</h3>
                         <p className="mt-3 max-w-md text-base leading-relaxed text-muted">{d.text}</p>
                       </div>
                     </div>
@@ -231,11 +243,11 @@ export default async function Home() {
 
         <p className="mt-10 text-sm text-muted">
           Not sure where to start?{" "}
-          <StartProjectButton className="font-medium text-royal underline underline-offset-4 dark:text-light-azure">Start your project →</StartProjectButton>
+          <StartProjectButton className="font-medium text-royal underline underline-offset-4 dark:text-light-azure">Start a project →</StartProjectButton>
         </p>
       </section>
 
-      {/* TRUSTED BY */}
+      {/* ROLLING NAMES */}
       <Marquee />
 
       {/* SELECTED WORK */}
@@ -243,28 +255,66 @@ export default async function Home() {
         <div className="mx-auto max-w-7xl px-6">
           <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-3xl">
-              <p className={eyebrow}>{rule}SELECTED WORK</p>
-              <h2 id="work-title" className={h2}>Recent projects.</h2>
+              <p className={eyebrow}>{rule}OUR WORK</p>
+              <h2 id="work-title" className={h2}>Ideas <span className="aso-text-gradient">brought to life.</span></h2>
             </div>
             <Link href="/work" className="group inline-flex items-center gap-2 border-b-2 border-royal pb-1 text-sm font-semibold text-royal dark:border-light-azure dark:text-light-azure">
-              View all work <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              Explore our work <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </Reveal>
           <WorkTabs items={work} />
         </div>
       </section>
 
-      {/* HOW I WORK */}
-      <section className="mx-auto max-w-7xl px-6 py-24 lg:py-32" aria-labelledby="process-title">
+      {/* THE FOUNDER */}
+      <section className="border-t border-line bg-surface py-24 lg:py-32" aria-labelledby="about-title">
+        <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12 lg:items-center">
+          <Reveal className="lg:col-span-5">
+            <div className="relative mx-auto w-full max-w-[280px] sm:max-w-sm lg:mx-0 lg:max-w-md">
+              <span aria-hidden className="aso-gradient absolute -bottom-4 -left-4 h-2/3 w-2/3 rounded-lg" />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+                <Image src={settings.portraitHome} alt="Portrait of Adenaike Sodiq Olusegun, creative designer in Lagos"
+                  fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
+              </div>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-7">
+            <p className={eyebrow}>{rule}THE FOUNDER</p>
+            <h2 id="about-title" className={h2}>
+              Creative experience. <span className="aso-text-gradient">A technology-driven mindset.</span>
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+              I’m Adenaike Sodiq Olusegun, professionally known as ASO. With over five years of experience in creative design and visual communication, I bring together strategic thinking, design expertise and a growing passion for technology.
+            </p>
+            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-3">
+              {STATS.map((s) => (
+                <div key={s.label}>
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd className={`flex h-14 items-center font-display font-extrabold tracking-tight md:h-16 ${s.value.length > 3 ? "text-3xl md:text-4xl" : "text-5xl md:text-6xl"}`}>
+                    {s.value.length > 3 ? s.value : <CountUp value={s.value} />}
+                  </dd>
+                  <dd className="mt-2 text-xs leading-snug text-muted">{s.label}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link href="/about" className="mt-10 inline-flex items-center gap-2 rounded-full border border-fg/25 px-7 py-3.5 text-sm font-semibold transition hover:border-royal hover:text-royal">
+              More about the studio <ArrowUpRight size={16} />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* WHY WORK WITH US */}
+      <section className="mx-auto max-w-7xl px-6 py-24 lg:py-32" aria-labelledby="why-title">
         <Reveal className="max-w-3xl">
-          <p className={eyebrow}>{rule}HOW I WORK</p>
-          <h2 id="process-title" className={h2}>A clear process, whatever you need.</h2>
+          <p className={eyebrow}>{rule}WHY WORK WITH US</p>
+          <h2 id="why-title" className={h2}>Creativity with purpose. <span className="aso-text-gradient">Technology with intention.</span></h2>
         </Reveal>
         <div className="relative mt-16">
           <div aria-hidden className="absolute inset-x-0 top-[7px] hidden h-0.5 bg-line lg:block" />
           <DrawLine className="absolute inset-x-0 top-[7px] hidden h-0.5 lg:block" />
           <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS.map((s, i) => (
+            {WHY.map((s, i) => (
               <li key={s.no} className="relative border-l-2 border-line pl-6 lg:border-l-0 lg:pl-0">
                 <Reveal delay={i * 0.12}>
                   <span aria-hidden className="absolute -left-[9px] top-0 size-4 rounded-full border-[3px] border-royal bg-bg lg:static lg:block" />
@@ -278,109 +328,87 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ABOUT PREVIEW */}
-      <section className="border-t border-line bg-surface py-24 lg:py-32" aria-labelledby="about-title">
-        <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12 lg:items-center">
-          <Reveal className="lg:col-span-5">
-            <div className="relative mx-auto w-full max-w-[280px] sm:max-w-sm lg:mx-0 lg:max-w-md">
-              <span aria-hidden className="aso-gradient absolute -bottom-4 -left-4 h-2/3 w-2/3 rounded-lg" />
-              <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
-                <Image src={settings.portraitHome} alt="Portrait of Adenaike Sodiq Olusegun, creative designer in Lagos"
-                  fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
-              </div>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1} className="lg:col-span-7">
-            <p className={eyebrow}>{rule}THE CREATIVE MIND BEHIND ASO INNOVALITY</p>
-            <h2 id="about-title" className={h2}>
-              Where strategic thinking meets <span className="text-royal dark:text-light-azure">visual craft.</span>
-            </h2>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-              I’m Adenaike Sodiq Olusegun, a Lagos-based creative designer with {YEARS} years helping organisations, startups and ministries communicate with clarity. Today I bring that same care to websites and smart automation, so my clients get one trusted partner from brand to growth.
-            </p>
-            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-4">
-              {STATS.map((s) => (
-                <div key={s.label}>
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-display text-5xl font-extrabold tracking-tight md:text-6xl"><CountUp value={s.value} /></dd>
-                  <dd className="mt-2 text-xs leading-snug text-muted">{s.label}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link href="/about" className="mt-10 inline-flex items-center gap-2 rounded-full border border-fg/25 px-7 py-3.5 text-sm font-semibold transition hover:border-royal hover:text-royal">
-              More about me <ArrowUpRight size={16} />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* THE LAB */}
-      <section className="bg-navy py-24 text-white lg:py-32" aria-labelledby="lab-title">
+      {/* CREATIVE PLAYGROUND */}
+      <section className="dark glow-clear bg-navy py-24 text-white lg:py-32" aria-labelledby="lab-title">
         <div className="mx-auto max-w-7xl px-6">
           <Reveal className="max-w-3xl">
-            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.3em] text-sky">{rule}THE LAB</p>
+            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.3em] text-sky">{rule}CREATIVE PLAYGROUND</p>
             <h2 id="lab-title" className={h2}>
-              Free tools, <span className="text-sky">built in-house.</span>
+              Creativity doesn’t stop <span className="text-sky">at client projects.</span>
             </h2>
-            <p className="mt-5 text-lg leading-relaxed text-ice">Proof of the craft: interactive tools I designed and built, free for everyone.</p>
+            <p className="mt-5 text-lg leading-relaxed text-ice">A growing collection of interactive tools and experiments designed to make creativity, design exploration and digital learning more accessible.</p>
           </Reveal>
 
-          <div className="mt-14 grid gap-5 lg:grid-cols-12">
-            <Reveal className="lg:col-span-7 lg:row-span-2">
-              <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/5 p-8 md:p-10">
-                <h3 className="font-display text-3xl font-bold tracking-tight md:text-4xl">The Creative Playground</h3>
-                <p className="mt-3 max-w-lg text-base leading-relaxed text-ice">
-                  {PLAYGROUND_TOOLS.length} free tools: brand personality quiz, palette generator, monogram maker, carousel splitter, link preview tester and more.
-                </p>
-                <ul className="mt-8 flex flex-wrap gap-2">
-                  {PLAYGROUND_TOOLS.slice(0, 6).map((t) => (
-                    <li key={t.id}><Link href={`/playground#${t.id}`} className="inline-flex rounded-full border border-white/15 px-4 py-2 text-sm transition hover:border-sky hover:bg-white/10">{t.label}</Link></li>
-                  ))}
-                </ul>
-                <Link href="/playground" className="mt-auto inline-flex w-fit items-center gap-2 pt-10 text-base font-semibold text-sky hover:text-pale-blue">
-                  Open the Playground <ArrowUpRight size={17} />
-                </Link>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.08} className="lg:col-span-5">
-              <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/5 p-8">
-                <h3 className="font-display text-2xl font-bold tracking-tight">Remix This Site</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ice">See this whole website transform into your brand’s colours and fonts, live.</p>
-                <div className="mt-6 flex gap-2.5" aria-hidden>
-                  {ARCH_KEYS.slice(0, 5).map((k) => (
-                    <span key={k} className="size-10 rounded-full ring-2 ring-white/20" style={{ backgroundImage: `linear-gradient(135deg, ${PRESETS[k].p}, ${PRESETS[k].a})` }} />
-                  ))}
-                </div>
-                <RemixButton className="mt-auto inline-flex w-fit items-center gap-2 pt-6 text-sm font-semibold text-sky hover:text-pale-blue">
-                  Remix it <ArrowUpRight size={15} />
-                </RemixButton>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.16} className="lg:col-span-5">
-              <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/5 p-8">
-                <h3 className="font-display text-2xl font-bold tracking-tight">The Idea Wall</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ice">A living palette made by visitors. Add one colour a day.</p>
-                <div className="mt-6 grid grid-cols-12 gap-1.5" aria-hidden>
-                  {(wall.length ? wall.map((e) => e.color) : ["#0B6CEB", "#21A9FF", "#00A699", "#F2A900", "#FF5A5F", "#7B3FE4", "#3B7A52", "#E5484D"])
-                    .slice(0, 24).map((c, i) => <span key={i} className="aspect-square rounded-sm" style={{ background: c }} />)}
-                </div>
-                <Link href="/wall" className="mt-auto inline-flex w-fit items-center gap-2 pt-6 text-sm font-semibold text-sky hover:text-pale-blue">
-                  Add your colour <ArrowUpRight size={15} />
-                </Link>
-              </div>
-            </Reveal>
-          </div>
+          <Reveal delay={0.08} className="mt-12">
+            <ToolTiles ids={["remix", "palette", "typography-lab", "memory", "colour-match", "wall"]} colours={wall.map((e) => e.color)} />
+          </Reveal>
+          <Link href="/playground" className="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-base font-semibold text-navy transition hover:bg-ice">
+            See all {PLAYGROUND_TOOLS.length} free tools <ArrowUpRight size={17} />
+          </Link>
         </div>
       </section>
+
+      {/* SHOP (only shows while a product is on sale) */}
+      {product && (
+        <section className="border-b border-line bg-surface/60 py-24 lg:py-32" aria-labelledby="shop-title">
+          <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <Reveal className="lg:col-span-5">
+              <p className={eyebrow}>{rule}SHOP</p>
+              <h2 id="shop-title" className={h2}>Creative resources for <span className="aso-text-gradient">your next big idea.</span></h2>
+              <p className="mt-6 text-lg leading-relaxed text-muted">Digital products designed to support your design process, improve your workflow and help you create better visual content.</p>
+              <Link href="/shop" className="mt-9 inline-flex items-center gap-2 rounded-full border border-fg/25 px-7 py-3.5 text-sm font-semibold transition hover:border-royal hover:text-royal">
+                Explore digital products <ArrowUpRight size={16} />
+              </Link>
+            </Reveal>
+            <Reveal delay={0.1} className="lg:col-span-7">
+              <Link href={`/shop/${product.slug}`} data-cursor="View" className="glow-card accent-design group block overflow-hidden rounded-2xl border border-line bg-bg">
+                {product.cover_url && (
+                  <div className="relative aspect-[16/10] overflow-hidden bg-surface">
+                    <Image src={product.cover_url} alt={product.title} fill sizes="(min-width:1024px) 58vw, 100vw"
+                      className="object-cover transition duration-700 group-hover:scale-[1.03]" />
+                  </div>
+                )}
+                <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 p-6 md:p-8">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-royal dark:text-light-azure">{product.kind}</p>
+                    <h3 className="mt-2 font-display text-2xl font-bold tracking-tight">{product.title}</h3>
+                    {product.tagline && <p className="mt-1 text-sm text-muted">{product.tagline}</p>}
+                  </div>
+                  <p className="font-display text-2xl font-extrabold">
+                    {product.price_ngn ? naira(product.price_ngn) : ""}
+                    {product.price_usd ? <span className="ml-2 text-sm font-medium text-muted">about {dollars(product.price_usd)}</span> : null}
+                  </p>
+                </div>
+              </Link>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {/* JOURNAL (the three newest articles) */}
+      {posts.length > 0 && (
+        <section className="mx-auto max-w-7xl px-6 py-24 lg:py-32" aria-labelledby="journal-title">
+          <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-3xl">
+              <p className={eyebrow}>{rule}JOURNAL</p>
+              <h2 id="journal-title" className={h2}>Ideas and knowledge <span className="aso-text-gradient">for the digital age.</span></h2>
+            </div>
+            <Link href="/journal" className="group inline-flex items-center gap-2 border-b-2 border-royal pb-1 text-sm font-semibold text-royal dark:border-light-azure dark:text-light-azure">
+              Read the Journal <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </Reveal>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {posts.slice(0, 3).map((p, i) => <Reveal key={p.id} delay={i * 0.08}><PostCard p={p} /></Reveal>)}
+          </div>
+        </section>
+      )}
 
       {/* TESTIMONIALS (only shows once you add some in the admin) */}
       <Testimonials items={testimonials} />
 
       {/* CTA */}
-      <CtaBand title="Have an idea? Let’s" accent="bring it to life."
-        text="Brand identity, websites and smart automation, under one studio."
+      <CtaBand title="Have an idea?" accent="Let’s make it happen."
+        text="Whether you’re building a new brand, growing your online presence or looking for smarter ways to run your business, we’re ready to help you take the next step."
         secondaryLabel="Get an instant estimate" secondaryHref="/estimate" />
     </>
   );

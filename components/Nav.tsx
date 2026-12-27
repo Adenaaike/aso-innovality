@@ -10,6 +10,7 @@ import { nav } from "@/lib/site";
 import { PRACTICES } from "@/lib/practices";
 import { PLAYGROUND_SECTIONS, PLAYGROUND_TOOLS } from "@/lib/playground";
 import { StartProjectButton } from "@/components/StartProjectButton";
+import { ChristmasLights, SantaHat } from "@/components/christmas/Christmas";
 
 // Pages that count as part of each menu item, for the active underline
 const SERVICE_PATHS = ["/services", "/design", "/web", "/ai", "/estimate"];
@@ -27,15 +28,6 @@ export function Nav() {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => setMounted(true), []);
-  // On the homepage the hero already has a "Start your project" button, so the menu one waits until you scroll past it
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 520);
-    const raf = requestAnimationFrame(onScroll);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); };
-  }, []);
-  const showCta = pathname !== "/" || scrolled;
   useEffect(() => { setOpen(false); setMenu(null); setSection(null); }, [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -81,9 +73,11 @@ export function Nav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/70 backdrop-blur-xl">
+      {!open && <ChristmasLights />}
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-        <HomeLink onClick={leave} className="block shrink-0 rounded-sm text-royal transition-opacity hover:opacity-80 dark:text-white" aria-label="ASO Innovality home">
+        <HomeLink onClick={leave} className="relative block shrink-0 rounded-sm text-royal transition-opacity hover:opacity-80 dark:text-white" aria-label="ASO Innovality home">
           <Logo className="h-9" />
+          <SantaHat />
         </HomeLink>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -182,8 +176,8 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <StartProjectButton className={`group hidden items-center gap-1.5 rounded-full bg-royal px-5 py-2.5 text-sm font-semibold text-white transition duration-300 hover:bg-bright sm:inline-flex ${showCta ? "opacity-100" : "invisible translate-y-1 opacity-0"}`}>
-            Start your project <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <StartProjectButton className="group hidden items-center gap-1.5 rounded-full bg-royal px-5 py-2.5 text-sm font-semibold text-white transition duration-300 hover:bg-bright sm:inline-flex">
+            Start a project <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </StartProjectButton>
           <button onClick={toggleTheme} className="grid size-10 place-items-center rounded-full border border-line hover:border-royal"
             aria-label={mounted ? `Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode` : "Toggle theme"}>
@@ -283,7 +277,7 @@ export function Nav() {
           {/* Closes the menu, then opens the Start your project panel */}
           <div onClick={() => setOpen(false)} className="mt-8">
             <StartProjectButton className="flex w-full items-center justify-center gap-2 rounded-full bg-royal px-6 py-4 text-base font-semibold text-white">
-              Start your project <ArrowUpRight size={18} />
+              Start a project <ArrowUpRight size={18} />
             </StartProjectButton>
           </div>
         </nav>

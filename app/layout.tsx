@@ -8,6 +8,7 @@ import { WhatsAppButton } from "@/components/home/WhatsAppButton";
 import { IntroSplash } from "@/components/IntroSplash";
 import { RemixButton } from "@/components/remix/RemixButton";
 import { LazyExtras } from "@/components/LazyExtras";
+import { ChristmasSky } from "@/components/christmas/Christmas";
 
 // Runs before the page appears: skip the intro if already seen this visit, on admin pages, or with reduced motion
 // Cloudflare Web Analytics (cookie-free). Only loads on the live site, when the token is set in Netlify.
@@ -16,14 +17,15 @@ const INTRO_SCRIPT = `(function(){try{var d=document.documentElement;var r=windo
 import { site } from "@/lib/site";
 import { PRACTICES } from "@/lib/practices";
 import "./globals.css";
+import "./glass.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "ASO Innovality — Design, Web & AI Studio in Lagos | Adenaike Sodiq Olusegun",
-    template: "%s — ASO Innovality",
+    default: "ASO INNOVALITY | Branding, Web Design & AI Automation",
+    template: "%s | ASO INNOVALITY",
   },
-  description: "The creative-tech studio of Adenaike Sodiq Olusegun in Lagos: brand identity and graphic design, websites and SEO, and AI automation for organisations in Nigeria and worldwide.",
+  description: "A creative-tech studio helping businesses and organisations build distinctive brands, powerful digital experiences and smarter business solutions through design, websites and AI automation.",
   keywords: [
     "Adenaike Sodiq Olusegun", "ASO Innovality", "Graphic Designer in Nigeria", "Brand Identity Designer",
     "Logo Designer Lagos", "Carousel Designer", "Website Designer Lagos", "SEO Nigeria",
@@ -47,7 +49,6 @@ const personLd = {
   url: site.url,
   email: `mailto:${site.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "Lagos State University" },
   worksFor: { "@id": STUDIO_ID },
   knowsAbout: [
     "Brand identity design", "Logo design", "Graphic design", "Carousel design", "Photo manipulation",
@@ -75,14 +76,13 @@ const studioLd = {
   name: "ASO Innovality",
   alternateName: "ASO INNOVALITY",
   slogan: "Ideas. Identity. Innovation.",
-  description: "The creative-tech studio of Adenaike Sodiq Olusegun in Lagos: brand identity and graphic design, websites and SEO, and AI automation for organisations in Nigeria and worldwide.",
+  description: "A creative-tech studio helping businesses and organisations build distinctive brands, powerful digital experiences and smarter business solutions through design, websites and AI automation.",
   url: site.url,
   email: site.email,
   founder: { "@id": PERSON_ID },
   address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
   areaServed: [
     { "@type": "Country", name: "Nigeria" },
-    { "@type": "Country", name: "Belgium" },
     "Worldwide",
   ],
   hasOfferCatalog: {
@@ -112,6 +112,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SiteFooter />
           <WhatsAppButton />
           <LazyExtras />
+          <ChristmasSky />
         </ThemeProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }} />
         {CF_TOKEN && process.env.NODE_ENV === "production" && (

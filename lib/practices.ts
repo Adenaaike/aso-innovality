@@ -17,8 +17,8 @@ export const PRACTICES: Practice[] = [
     estimateLabel: "Price a design project", Icon: PenTool,
   },
   {
-    key: "web", href: "/web", word: "INNOVATION", title: "Web & SEO",
-    text: "Fast, mobile-first websites that I design and build myself, with SEO built in from day one.",
+    key: "web", href: "/web", word: "DIGITAL", title: "Web & SEO",
+    text: "Fast, mobile-first websites designed and built in-house, with SEO built in from day one.",
     estimateLabel: "Price a website", Icon: Code2,
   },
   {

@@ -42,11 +42,11 @@ export default async function CaseStudy({ params }: Props) {
   ] as [string, string | null][]).filter(([, v]) => v) as [string, string][];
 
   const blocks = [
-    { label: "Background", text: p.overview },
+    { label: "Project overview", text: p.overview },
     { label: "The challenge", text: p.challenge },
-    { label: "Creative strategy", text: p.concept },
-    { label: "Design execution", points: p.execution },
-    { label: "Final solution", text: p.outcome },
+    { label: "Creative direction", text: p.concept },
+    { label: "Execution", points: p.execution },
+    { label: "Outcome", text: p.outcome },
     { label: "Process notes", text: p.process },
   ].filter((b) => b.text || b.points?.length);
 
@@ -179,7 +179,7 @@ export default async function CaseStudy({ params }: Props) {
       )}
 
       <div className="mt-16 rounded-lg aso-gradient px-8 py-12 text-center text-navy">
-        <h2 className="font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">Have a project like this in mind?</h2>
+        <h2 className="font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-tight">Have a project like this in mind? Let’s create something together.</h2>
         <Link href="/contact" className="mt-6 inline-flex rounded-full bg-navy px-6 py-3 text-sm font-medium text-white hover:bg-royal">Start a project</Link>
       </div>
 

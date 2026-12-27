@@ -237,7 +237,7 @@ export function BrandQuiz() {
               <div className="mt-10 rounded-lg bg-navy p-6 text-white md:p-8">
                 <p className="text-xs font-semibold tracking-[0.25em] text-[var(--accent)]">NEXT STEP</p>
                 <p className="mt-2 font-display text-xl font-bold md:text-2xl">Want this brand designed for real?</p>
-                <p className="mt-1 text-ice/80">I turn brand personalities into logos, colour systems and identities that people remember.</p>
+                <p className="mt-1 text-ice/80">We turn brand personalities into logos, colour systems and identities that people remember.</p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <Link href="/design#estimate" className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-on)] hover:brightness-110">
                     Get an estimate <ArrowUpRight size={15} />

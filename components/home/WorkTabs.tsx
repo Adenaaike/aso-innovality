@@ -12,13 +12,13 @@ export type WorkItem = {
 
 const TABS = [
   { key: "all", label: "All", accent: null },
-  { key: "design", label: "Design", accent: "design" },
-  { key: "web", label: "Web & SEO", accent: "web" },
-  { key: "ai", label: "AI & Automation", accent: "ai" },
+  { key: "design", label: "Identity", accent: "design" },
+  { key: "web", label: "Digital", accent: "web" },
+  { key: "ai", label: "Innovation", accent: "ai" },
 ] as const;
 type TabKey = (typeof TABS)[number]["key"];
 
-const LABEL = { design: "Design", web: "Web & SEO", ai: "AI & Automation" } as const;
+const LABEL = { design: "Identity", web: "Digital", ai: "Innovation" } as const;
 
 export function WorkTabs({ items }: { items: WorkItem[] }) {
   const [tab, setTab] = useState<TabKey>("all");
@@ -80,7 +80,7 @@ export function WorkTabs({ items }: { items: WorkItem[] }) {
                 {tab === "ai" ? "First automation case studies are on the way." : "New projects are on the way."}
               </p>
               <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-                {tab === "ai" ? "Meanwhile, see how much time automation could save your business." : "Meanwhile, explore the rest of my work."}
+                {tab === "ai" ? "Meanwhile, see how much time automation could save your business." : "Meanwhile, explore the rest of our work."}
               </p>
               <Link href={tab === "ai" ? "/playground#time-saved" : "/work"}
                 className="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-on)] hover:brightness-110">

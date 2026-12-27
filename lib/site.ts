@@ -68,7 +68,7 @@ export const site = {
     timeZone: "Africa/Lagos",
   };
   
-  // Organisations I've designed for (shown in the "Designed for" strip)
+  // Organisations we have worked for
   export const clients = [
     "IBETA Africa",
     "GIE Church Miracle Center",
@@ -80,19 +80,21 @@ export const site = {
     "DDT — Dee Defendant of Truth",
   ];
   
-  // Countries served. Add the third once confirmed (needs a matching flag in components/home/Flag.tsx)
-  export const countries = [
-    { code: "ng", name: "Nigeria" },
-    { code: "be", name: "Belgium" },
-  ];
+  // Brands we created ourselves
+  export const studioBrands = ["Tatafo", "Owora", "Rinjo", "Finni", "Agbeva", "Tetisi"];
   
-  export type Stat = { value: number; suffix: string; label: string; flags?: boolean };
+  // The rolling names on the homepage: both lists, mixed together
+  export const rollingNames = clients.flatMap((name, i) => (studioBrands[i] ? [name, studioBrands[i]] : [name]));
   
-  // Honest numbers only. Organisation and country counts update automatically.
+  // Professional design experience, counted from 2021. Used everywhere, so it only needs changing here
+  export const designYears = 5;
+  
+  export type Stat = { value: number; suffix: string; label: string };
+  
+  // Honest numbers only
   export const stats: Stat[] = [
-    { value: new Date().getFullYear() - 2017, suffix: "+", label: "Years designing" },
-    { value: clients.length, suffix: "", label: "Organisations designed for" },
-    { value: countries.length, suffix: "", label: "Countries served", flags: true },
+    { value: designYears, suffix: "+", label: "Years of creative design experience" },
+    { value: 3, suffix: "", label: "Core service divisions" },
     { value: 5, suffix: "", label: "Exhibitions & design events" },
     { value: 2, suffix: "", label: "Certifications" },
   ];
@@ -103,4 +105,38 @@ export const site = {
     { no: "02", title: "Concept", text: "Exploring ideas, directions and moodboards before committing to a look." },
     { no: "03", title: "Design", text: "Crafting the identity and every asset in detail, refined through your feedback." },
     { no: "04", title: "Deliver", text: "Final files, guidelines and everything you need to use your brand with confidence." },
+  ];
+
+  // The three divisions, in full (Services page)
+  export const divisions = [
+    {
+      key: "design", href: "/design", word: "IDENTITY", name: "Brand Identity & Graphic Design",
+      title: "Build a brand people recognise, remember and trust.",
+      text: "We develop visual identities and creative communication materials that help businesses establish a consistent presence across digital and physical platforms.",
+      services: ["Logo design & brand identity", "Brand guidelines & visual systems", "Corporate branding & stationery", "Advertising & promotional graphics", "Social media design & content", "Marketing campaign design", "Event branding", "Photo manipulation & compositing", "Packaging & print design", "Presentation & editorial design"],
+      explore: "Explore design services",
+    },
+    {
+      key: "web", href: "/web", word: "DIGITAL", name: "Website Design, Development & SEO",
+      title: "Create a professional online presence that works for your business.",
+      text: "We design and build responsive websites that communicate your value, provide a smooth user experience and help customers find and interact with your business.",
+      services: ["Business website development", "Landing page design", "Portfolio & personal websites", "Website redesign", "Responsive web development", "On-page & technical SEO", "Website speed optimisation", "Analytics & Search Console setup", "Website content management", "Hosting & domain configuration"],
+      explore: "Explore web services",
+    },
+    {
+      key: "ai", href: "/ai", word: "INNOVATION", name: "AI & Business Automation",
+      title: "Simplify repetitive work. Make business more efficient.",
+      text: "We develop practical automation solutions that connect your business tools, improve communication and reduce manual work.",
+      services: ["AI-powered chatbots", "WhatsApp business automation", "Automated customer communication", "Lead generation & follow-ups", "Business process automation", "AI-assisted content workflows", "Spreadsheet & database automation", "Custom workflow integrations"],
+      explore: "Explore AI & automation",
+    },
+  ];
+
+  // How we work, from first call to handover (Services page)
+  export const workSteps = [
+    { no: "01", title: "Discovery", text: "We understand your goals, audience, requirements and expectations." },
+    { no: "02", title: "Strategy & planning", text: "We develop a suitable approach, define deliverables and agree on the project scope." },
+    { no: "03", title: "Creative development", text: "We bring the approved direction to life through design, development or automation." },
+    { no: "04", title: "Review & refinement", text: "We collaborate with you, review the work and make agreed improvements." },
+    { no: "05", title: "Delivery & support", text: "We deliver the completed project and provide the necessary handover and support." },
   ];

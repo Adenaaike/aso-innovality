@@ -1,8 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { animate, useInView, useReducedMotion } from "motion/react";
-import { stats, countries } from "@/lib/site";
-import { Flag } from "@/components/home/Flag";
+import { stats } from "@/lib/site";
 
 function Count({ to, suffix }: { to: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -22,16 +21,11 @@ function Count({ to, suffix }: { to: number; suffix: string }) {
 
 export function Stats() {
   return (
-    <dl className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 lg:grid-cols-5">
+    <dl className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
       {stats.map((s) => (
         <div key={s.label} className="flex flex-col-reverse gap-2 border-t border-line pt-5">
           <dt className="text-sm text-muted">
             {s.label}
-            {s.flags && (
-              <span className="mt-2 flex flex-wrap gap-1.5">
-                {countries.map((c) => <Flag key={c.code} code={c.code} name={c.name} />)}
-              </span>
-            )}
           </dt>
           <dd className="font-display text-5xl font-extrabold tracking-tight md:text-6xl">
             <span className="sr-only">{s.value}{s.suffix}</span>

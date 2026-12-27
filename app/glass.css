@@ -1,0 +1,77 @@
+/* ===== The glass look =====
+   One place for every glossy card on the site.
+   Blue = design, red = website, gold = automation. Never use those three as decoration.
+   .glass-card   a see-through card; put accent-design, accent-web or accent-ai on it for its colour
+   .glass-clear  the same card with no colour (Playground tools)
+   .glow-*       the soft colour behind the cards, so the glass has something to show through */
+
+:root, .accent-design, html[data-remix] .accent-web, html[data-remix] .accent-ai {
+  --glass: var(--color-azure);
+  --glass-ink: color-mix(in srgb, var(--color-royal) 82%, #000);
+  --glass-ink-dark: color-mix(in srgb, var(--color-azure) 18%, #fff);
+}
+.accent-web { --glass: #F05258; --glass-ink: #B4262C; --glass-ink-dark: #FFE6E7; }
+.accent-ai { --glass: #F0B432; --glass-ink: #7F5608; --glass-ink-dark: #FFF3CF; }
+
+.glass-card {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 1.5rem;
+  --ink: var(--glass-ink);
+  border: 1px solid color-mix(in srgb, var(--glass) 24%, #fff);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--glass) 26%, transparent), color-mix(in srgb, var(--glass) 9%, transparent)), rgb(255 255 255 / 0.5);
+  box-shadow: inset 0 1px 0 #fff, 0 26px 50px -30px color-mix(in srgb, var(--glass) 75%, transparent);
+  transition: transform 0.3s, border-color 0.3s;
+}
+.dark .glass-card {
+  --ink: var(--glass-ink-dark);
+  border-color: rgb(255 255 255 / 0.2);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--glass) 42%, transparent), color-mix(in srgb, var(--glass) 14%, transparent));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.38), inset 0 -24px 40px -28px rgb(255 255 255 / 0.2), 0 24px 50px -26px rgb(0 0 0 / 0.6);
+}
+/* The shine across the corner */
+.glass-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(118deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.18) 30%, transparent 30.3%);
+}
+.dark .glass-card::before { background: linear-gradient(118deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.03) 30%, transparent 30.3%); }
+
+.glass-ink { color: var(--ink); }
+
+/* Clear glass, with no service colour */
+.glass-clear { --glass: #A9BCD2; }
+.dark .glass-clear { background: linear-gradient(160deg, rgb(255 255 255 / 0.17), rgb(255 255 255 / 0.05)); }
+
+/* Soft colour behind the cards. On phones the cards stack, so the colour runs downwards */
+.glow-footer { --two: #E5484D; --three: #E0A526; }
+html[data-remix] .glow-footer { --two: var(--color-royal); --three: var(--color-azure); }
+.glow-one { background: linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--color-royal) 22%, transparent) 55%, transparent 82%); }
+.glow-clear { background-image: radial-gradient(60% 60% at 50% 72%, rgb(196 232 252 / 0.13), transparent); }
+.glow-footer {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--color-royal) 12%, transparent), color-mix(in srgb, var(--two) 10%, transparent) 190px, color-mix(in srgb, var(--three) 8%, transparent) 310px, transparent 440px);
+}
+@media (min-width: 1024px) {
+  .glow-one { background: radial-gradient(34% 50% at 50% 60%, color-mix(in srgb, var(--color-azure) 24%, transparent), transparent); }
+  .dark .glow-one { background: radial-gradient(36% 54% at 50% 60%, color-mix(in srgb, var(--color-royal) 52%, transparent), transparent); }
+}
+@media (min-width: 640px) {
+  .glow-footer {
+    background-image:
+      radial-gradient(34% 300px at 18% 150px, color-mix(in srgb, var(--color-royal) 20%, transparent), transparent),
+      radial-gradient(34% 300px at 50% 150px, color-mix(in srgb, var(--two) 16%, transparent), transparent),
+      radial-gradient(34% 300px at 82% 150px, color-mix(in srgb, var(--three) 14%, transparent), transparent);
+  }
+}
+
+/* The three footer cards are more see-through than the rest.
+   20% is the colour at the top of the card and 6% at the bottom: smaller numbers = clearer glass */
+.glow-footer .glass-card {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--glass) 20%, transparent), color-mix(in srgb, var(--glass) 6%, transparent));
+  border-color: color-mix(in srgb, var(--glass) 35%, rgb(255 255 255 / 0.22));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28);
+}
+.glow-footer .glass-card::before { background: linear-gradient(118deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.015) 30%, transparent 30.3%); }
+
+/* Cards that are links lift a little under the mouse */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .glass-lift:hover { transform: translateY(-4px); }
+  .glass-lift:hover, .dark .glass-lift:hover, .glow-footer .glass-lift:hover { border-color: color-mix(in srgb, var(--glass) 45%, #fff); }
+}

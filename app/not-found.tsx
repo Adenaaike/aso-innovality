@@ -18,8 +18,8 @@ export default function NotFound() {
         <Link href="/" className="inline-flex items-center gap-2 rounded-full bg-royal px-7 py-3.5 text-sm font-semibold text-white hover:bg-bright">
           Back to home <ArrowUpRight size={16} />
         </Link>
-        <Link href="/work" className="inline-flex rounded-full border border-fg/25 px-7 py-3.5 text-sm font-semibold hover:border-royal hover:text-royal">Explore my work</Link>
-        <StartProjectButton className="inline-flex rounded-full border border-fg/25 px-7 py-3.5 text-sm font-semibold hover:border-royal hover:text-royal">Start your project</StartProjectButton>
+        <Link href="/work" className="inline-flex rounded-full border border-fg/25 px-7 py-3.5 text-sm font-semibold hover:border-royal hover:text-royal">Explore our work</Link>
+        <StartProjectButton className="inline-flex rounded-full border border-fg/25 px-7 py-3.5 text-sm font-semibold hover:border-royal hover:text-royal">Start a project</StartProjectButton>
       </div>
     </div>
   );
