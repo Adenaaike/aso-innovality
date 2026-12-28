@@ -5,10 +5,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { animate, AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, Copy, Download, FileText, Minus, Plus } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
+import { ASO, INNOVALITY } from "@/components/Logo";
 import type { CalcOption, CalcStep } from "@/lib/calculators";
 
 type Billing = "one_off" | "monthly";
-type Line = { label: string; amount: number | null }; // in the chosen currency; null = "On request"
+type Line = { label: string; amount: number | null; features?: string[] }; // in the chosen currency; null = "On request". Only the main package has features
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 // Accent-aware class helpers (colour comes from the hub: blue / red / gold)
@@ -88,8 +89,7 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
   const usd = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
   const ngn = (n: number) => new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(n);
   const fmt = (n: number) => (inNgn ? ngn(n) : usd(n));
-  // USD prices are for international clients. Naira prices are set separately for clients in Nigeria;
-  // an option without one falls back to its USD price converted at the Settings rate.
+  // One price for everyone: naira is the dollar price converted at the Settings rate
   const priceOf = (o: CalcOption): number | null => {
     if (o.price_usd === null) return null;
     if (!inNgn) return o.price_usd;
@@ -116,7 +116,8 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
     for (const s of visible) {
       if (s.kind === "single") {
         const o = s.options.find((x) => x.id === chosenOf(s, single));
-        if (o) out.push({ label: o.name, amount: priceOf(o) });
+        // The choice in the first step is the main package, so keep its "what's included" list
+        if (o) out.push({ label: o.name, amount: priceOf(o), ...(s === visible[0] ? { features: o.features } : {}) });
       } else if (s.kind === "multi") {
         for (const o of s.options) if ((multi[s.id] ?? []).includes(o.id)) out.push({ label: o.name, amount: priceOf(o) });
       } else {
@@ -160,13 +161,19 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
   const onRequest = lines.some((l) => l.amount === null);
   const ready = lines.length > 0;
 
+  // The receipt: main package, extras, total and one note
+  const pack = lines.find((l) => l.features);
+  const extras = lines.filter((l) => l !== pack);
+  const extrasTitle = pack ? "Extras you added" : "What you picked";
+  const totalLabel = onRequest ? "Total so far" : "Total";
+  const toolsNote = contactService === "ai-automation" ? "Not included: monthly fees for your tools and AI. You pay those directly." : "";
+
   const lineText = (l: Line) => (l.amount === null ? "On request" : `${fmt(l.amount)}${per}`);
   const summary = [
-    ...lines.map((l) => `• ${l.label}: ${lineText(l)}`),
-    "",
-    `Estimated total: ${fmt(total)}${per}`,
-    ...(onRequest ? ["(Items marked “On request” will be quoted separately.)"] : []),
-    ...(inNgn ? ["(Naira prices, for clients in Nigeria.)"] : []),
+    ...(pack ? [`${pack.label}: ${lineText(pack)}`, ...(pack.features ?? []).map((f) => `✓ ${f}`), ""] : []),
+    ...(extras.length ? [`${extrasTitle}:`, ...extras.map((l) => `• ${l.label}: ${lineText(l)}`), ""] : []),
+    `${totalLabel}: ${fmt(total)}${per}`,
+    ...(toolsNote ? ["", toolsNote] : []),
   ];
   const waHref = `https://wa.me/${whatsapp}?text=${encodeURIComponent([`Hello ASO, I used your ${calcName}.`, "", ...summary, "", "Please send me a formal quote."].join("\n"))}`;
   const brief = [`From the ${calcName}:`, ...summary, "", "About my project: "].join("\n");
@@ -189,7 +196,8 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
     const c3 = acc.getPropertyValue("--accent-3").trim() || "#9BD9FE";
 
     const W = 1080, pad = 80, lh = 54;
-    const H = Math.max(1080, 600 + lines.length * lh + 300);
+    const features = pack?.features ?? [];
+    const H = Math.max(1080, 290 + (pack ? 70 + features.length * 46 + 50 : 0) + (extras.length ? 50 + extras.length * lh + 20 : 0) + 420);
     const c = document.createElement("canvas");
     c.width = W; c.height = H;
     const x = c.getContext("2d")!;
@@ -209,28 +217,57 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
     x.fillStyle = glow; x.fillRect(0, 0, W, H);
     x.fillStyle = g; x.fillRect(0, 0, W, 12);
 
-    x.fillStyle = "#FFFFFF"; x.font = `700 32px ${display}`; x.fillText("ASO INNOVALITY", pad, 115);
+    // The real logo, small and white, at the top left
+    const logoH = 56, k = logoH / 452; // the logo drawing is 452 units tall
+    x.save();
+    x.translate(pad, 68); x.scale(k, k); x.translate(-10, -16);
+    x.fillStyle = "#FFFFFF";
+    x.fill(new Path2D(ASO), "evenodd"); x.fill(new Path2D(INNOVALITY), "evenodd");
+    x.restore();
+
     x.fillStyle = c2; x.font = `600 22px ${body}`; x.fillText(`${calcName.toUpperCase()} · ${monthly ? "MONTHLY" : "PROJECT"} ESTIMATE`, pad, 180);
     x.fillStyle = "#A9BCD2"; x.font = `400 22px ${body}`;
     x.fillText(new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), pad, 218);
 
     let y = 310;
-    x.font = `400 28px ${body}`;
-    for (const l of lines) {
-      x.textAlign = "left"; x.fillStyle = "#C4E8FC"; x.fillText(fit(l.label, W - pad * 2 - 300), pad, y);
-      x.textAlign = "right"; x.fillStyle = "#FFFFFF"; x.fillText(l.amount === null ? "On request" : `${fmt(l.amount)}${monthly ? "/mo" : ""}`, W - pad, y);
-      y += lh;
-    }
-    x.textAlign = "left";
-    y += 20; x.fillStyle = "rgba(255,255,255,0.15)"; x.fillRect(pad, y, W - pad * 2, 2);
-    y += 70; x.fillStyle = "#A9BCD2"; x.font = `400 24px ${body}`; x.fillText(`Estimated total${monthly ? " per month" : ""}`, pad, y);
-    y += 86; x.fillStyle = g; x.font = `700 84px ${display}`; x.fillText(fmt(total), pad, y);
+    const price = (l: Line) => (l.amount === null ? "On request" : `${fmt(l.amount)}${monthly ? "/mo" : ""}`);
+    const rule = () => { x.fillStyle = "rgba(255,255,255,0.15)"; x.fillRect(pad, y, W - pad * 2, 2); };
 
-    x.fillStyle = "#A9BCD2"; x.font = `400 22px ${body}`;
-    x.fillText("A starting guide. Your formal quote confirms the scope before any work begins.", pad, H - 150);
+    // Main package: name, price and what it includes
+    if (pack) {
+      x.fillStyle = "#FFFFFF"; x.font = `700 46px ${display}`; x.fillText(fit(pack.label, W - pad * 2 - 280), pad, y);
+      x.textAlign = "right"; x.font = `600 32px ${body}`; x.fillText(price(pack), W - pad, y); x.textAlign = "left";
+      y += 64;
+      for (const f of features) {
+        x.strokeStyle = c2; x.lineWidth = 3.5; x.lineCap = "round"; x.lineJoin = "round";
+        x.beginPath(); x.moveTo(pad, y - 8); x.lineTo(pad + 8, y); x.lineTo(pad + 22, y - 17); x.stroke();
+        x.fillStyle = "#C4E8FC"; x.font = `400 26px ${body}`; x.fillText(fit(f, W - pad * 2 - 44), pad + 40, y);
+        y += 46;
+      }
+      rule(); y += 56;
+    }
+
+    // Extras, or everything picked when there is no main package
+    if (extras.length) {
+      x.fillStyle = "#A9BCD2"; x.font = `600 20px ${body}`; x.fillText(extrasTitle.toUpperCase(), pad, y);
+      y += 50; x.font = `400 28px ${body}`;
+      for (const l of extras) {
+        x.fillStyle = "#C4E8FC"; x.fillText(fit(l.label, W - pad * 2 - 300), pad, y);
+        x.textAlign = "right"; x.fillStyle = "#FFFFFF"; x.fillText(price(l), W - pad, y); x.textAlign = "left";
+        y += lh;
+      }
+      y -= 14; rule(); y += 20;
+    }
+
+    // Total and the one note
+    y += 90;
+    x.fillStyle = "#A9BCD2"; x.font = `400 28px ${body}`; x.fillText(`${totalLabel}${monthly ? " per month" : ""}`, pad, y);
+    x.textAlign = "right"; x.fillStyle = g; x.font = `700 84px ${display}`; x.fillText(fmt(total), W - pad, y); x.textAlign = "left";
+    if (toolsNote) { y += 64; x.fillStyle = "#A9BCD2"; x.font = `400 22px ${body}`; x.fillText(toolsNote, pad, y); }
+
     x.fillStyle = g; x.fillRect(pad, H - 128, 64, 3);
     x.fillStyle = "#FFFFFF"; x.font = `600 24px ${body}`;
-    x.fillText(`${window.location.host} · WhatsApp +${whatsapp}`, pad, H - 90);
+    x.fillText(`asoinnovality.com · WhatsApp +${whatsapp}`, pad, H - 90);
 
     const blob = await new Promise<Blob | null>((r) => c.toBlob(r, "image/png"));
     if (!blob) return;
@@ -323,11 +360,11 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
         <aside id="estimate-summary" className="min-w-0 scroll-mt-24 lg:col-span-4">
           <div className="space-y-6 rounded-lg bg-navy p-6 text-white lg:sticky lg:top-24">
             <div className="flex items-center justify-between gap-3">
-              <p className={`text-xs font-semibold tracking-[0.25em] ${A.onDark}`}>YOUR ESTIMATE</p>
+              <p className={`whitespace-nowrap text-xs font-semibold tracking-[0.12em] sm:tracking-[0.25em] ${A.onDark}`}>YOUR ESTIMATE</p>
               {canNgn && (
-                <div role="group" aria-label="Currency" className="flex rounded-full border border-white/20 p-0.5 text-xs font-semibold">
+                <div role="group" aria-label="Currency" className="flex shrink-0 rounded-full border border-white/20 p-0.5 text-xs font-semibold">
                   {(["USD", "NGN"] as const).map((c) => (
-                    <button key={c} onClick={() => setCur(c)} aria-pressed={cur === c} className={`rounded-full px-3 py-1 transition ${A.pressed}`}>
+                    <button key={c} onClick={() => setCur(c)} aria-pressed={cur === c} className={`whitespace-nowrap rounded-full px-3 py-1 transition ${A.pressed}`}>
                       {c === "USD" ? "$ USD" : "₦ NGN"}
                     </button>
                   ))}
@@ -335,26 +372,44 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
               )}
             </div>
 
-            <div>
-              <p className="font-display text-5xl font-extrabold tracking-tight" aria-live="polite">
-                <Rolling value={total} format={fmt} />
-                {monthly && <span className="text-base font-medium text-ice/80"> / month</span>}
-              </p>
-            </div>
+            {/* Main package and what it includes */}
+            {pack && (
+              <div>
+                <div className="flex items-baseline justify-between gap-4">
+                  <p className="font-display text-2xl font-bold leading-tight tracking-tight">{pack.label}</p>
+                  <span className="shrink-0 font-semibold">{pack.amount === null ? "On request" : fmt(pack.amount)}</span>
+                </div>
+                {!!pack.features?.length && (
+                  <ul className="mt-3 space-y-2 text-sm text-ice">
+                    {pack.features.map((f) => (
+                      <li key={f} className="flex gap-2.5"><Check size={16} className={`mt-0.5 shrink-0 ${A.onDark}`} aria-hidden /> {f}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
 
-            <ul className="space-y-2 border-t border-white/15 pt-4 text-sm">
-              {lines.map((l) => (
-                <li key={l.label} className="flex justify-between gap-4">
-                  <span className="text-ice">{l.label}</span>
-                  <span className="shrink-0 font-medium">{l.amount === null ? "On request" : fmt(l.amount)}</span>
-                </li>
-              ))}
-            </ul>
+            {/* Extras, or everything picked when there is no main package */}
+            {extras.length > 0 && (
+              <div className={pack ? "border-t border-white/15 pt-5" : ""}>
+                <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-ice/80">{extrasTitle}</p>
+                <ul className="space-y-2 text-sm">
+                  {extras.map((l) => (
+                    <li key={l.label} className="flex justify-between gap-4">
+                      <span className="text-ice">{l.label}</span>
+                      <span className="shrink-0 font-semibold">{l.amount === null ? "On request" : fmt(l.amount)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
-            <div className="space-y-2 text-xs leading-relaxed text-ice/80">
-              {onRequest && <p>Items marked “On request” are quoted separately and aren’t included in the total.</p>}
-              {canNgn && <p>{inNgn ? "Naira prices are for clients in Nigeria." : "Dollar prices are for international clients."} The invoice currency is agreed with you.</p>}
-              <p>These are our published starting rates. Your formal quote confirms the scope and deliverables before any work begins.</p>
+            <div className="border-t border-white/15 pt-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <span className="text-ice/80">{totalLabel}{monthly && " per month"}</span>
+                <p className="font-display text-4xl font-extrabold tracking-tight" aria-live="polite"><Rolling value={total} format={fmt} /></p>
+              </div>
+              {toolsNote && <p className="mt-3 text-xs leading-relaxed text-ice/80">{toolsNote}</p>}
             </div>
 
             <div className="space-y-2">

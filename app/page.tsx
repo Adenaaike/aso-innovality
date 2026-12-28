@@ -105,19 +105,19 @@ const DETAILS: Record<string, { title: string; text: string; services: string[];
     title: "Design & Brand Identity",
     text: "Make your brand impossible to overlook. We create distinctive visual identities and marketing designs that help businesses communicate their value and stand out.",
     services: ["Brand identity & logo design", "Advertising & campaign design", "Social media design", "Print & packaging"],
-    from: "From $750", explore: "Explore design services",
+    from: "From $350", explore: "Explore design services",
   },
   web: {
     title: "Website Design & Development",
     text: "Build a digital presence that works for your business. Responsive, user-focused websites that combine visual design, development and SEO.",
     services: ["Business websites & landing pages", "Portfolio websites", "Website redesign", "SEO & website optimisation"],
-    from: "From $800", explore: "Explore web services",
+    from: "From $350", explore: "Explore web services",
   },
   ai: {
     title: "AI & Automation",
     text: "Work smarter. Practical AI and workflow automation that reduce repetitive tasks and improve customer communication.",
     services: ["AI chatbots", "WhatsApp automation", "Lead management", "AI integrations & workflows"],
-    from: "From $1,000", explore: "Explore AI & automation",
+    from: "From $400", explore: "Explore AI & automation",
   },
 };
 
