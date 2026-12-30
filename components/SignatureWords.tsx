@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const WORDS = ["IDEAS.", "IDENTITY.", "INNOVATION."];
 const EASE = [0.22, 1, 0.36, 1] as const;

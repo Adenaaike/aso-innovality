@@ -32,7 +32,7 @@ export function IntroSplash() {
           className="aso-intro fixed inset-0 z-[80] grid cursor-pointer place-items-center bg-navy text-white"
           exit={{ opacity: 0, transition: { duration: 0.4, ease: EASE } }}>
           <motion.div exit={{ scale: 1.12, transition: { duration: 0.4, ease: EASE } }}>
-            <AnimatedLogo className="h-24 md:h-32" />
+            <AnimatedLogo className="h-20 md:h-28" />
           </motion.div>
         </motion.div>
       )}

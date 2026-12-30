@@ -1,5 +1,6 @@
 "use client";
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useScroll, useSpring } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 // The thread: a thin line under the menu that fills as you scroll, moving from blue to red to gold
 export function ScrollThread() {

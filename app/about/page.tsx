@@ -1,3 +1,4 @@
+import { Pattern } from "@/components/BrandShapes";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -43,7 +44,7 @@ export default async function About() {
       <section className="mx-auto grid max-w-7xl gap-14 border-t border-line px-6 py-24 lg:grid-cols-12 lg:items-center">
         <Reveal className="lg:col-span-5">
           <div className="relative mx-auto w-full max-w-[280px] sm:max-w-sm lg:mx-0 lg:max-w-md">
-            <span aria-hidden className="aso-gradient absolute -bottom-4 -left-4 h-2/3 w-2/3 rounded-lg" />
+            <span aria-hidden className="absolute -bottom-6 -left-6 h-2/3 w-2/3 overflow-hidden bg-royal p-3"><Pattern id="about-pattern" rows={6} cols={6} size={40} base="rgb(255 255 255 / 0.16)" spark="#FFC533" /></span>
             <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
               <Image src={settings.portraitAbout} alt="Portrait of Adenaike Sodiq Olusegun, founder of ASO INNOVALITY"
                 fill sizes="(min-width:1024px) 448px, 384px" className="object-cover" />

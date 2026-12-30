@@ -12,7 +12,7 @@
   --color-pale-blue: #9BD9FE;
   --color-ice: #C4E8FC;
   --color-aqua: #E8FCFC;
-  --color-navy: #101B2B;
+  --color-navy: #06142E;
   --color-soft-grey: #F4F7FA;
   --color-neutral-grey: #888888;
 
@@ -21,11 +21,11 @@
 }
 
 :root {
-  --bg: #FFFFFF; --fg: #101B2B; --surface: #F4F7FA;
-  --muted: #4A5869; --line: #101B2B1A;
+  --bg: #FFFFFF; --fg: #06142E; --surface: #F4F7FA;
+  --muted: #4A5869; --line: #06142E1F;
 }
 .dark {
-  --bg: #101B2B; --fg: #FFFFFF; --surface: #16253B;
+  --bg: #06142E; --fg: #FFFFFF; --surface: #0E1F3D;
   --muted: #A9BCD2; --line: #FFFFFF1F;
 }
 @theme inline {
@@ -136,17 +136,17 @@ html, body { overflow-x: clip; }
   --accent-1: #E5484D; --accent-2: #FF6B6B; --accent-3: #FFB4B4;
 }
 .accent-ai {
-  --accent: #E0A526;
+  --accent: #FFC533;
   --accent-text: #B7801A;
-  --accent-soft: rgba(245, 196, 81, 0.16);
+  --accent-soft: rgba(255,197,51,0.28);
   --accent-glow: rgba(245, 196, 81, 0.6);
   --accent-grad: linear-gradient(90deg, #D99A1E, #F5C451, #FFE7A3);
-  --accent-on: #101B2B;
+  --accent-on: #06142E;
   --accent-1: #D99A1E; --accent-2: #F5C451; --accent-3: #FFE7A3;
 }
 .dark, .dark .accent-design { --accent-text: var(--color-light-azure); }
 .dark .accent-web { --accent-text: #FF8A8E; }
-.dark .accent-ai { --accent-text: #F5C451; }
+.dark .accent-ai { --accent-text: #FFC533; }
 html.dark[data-remix] .accent-web, html.dark[data-remix] .accent-ai { --accent-text: var(--color-light-azure); }
 
 .accent-text { color: var(--accent-text); }
@@ -166,26 +166,14 @@ html.dark[data-remix] .accent-web, html.dark[data-remix] .accent-ai { --accent-t
 html[data-intro-seen="1"] .aso-intro { display: none !important; }
 
 /* The logo building itself in the intro */
-.logo-top, .logo-bottom { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; }
-.logo-top { animation: logo-top 0.62s cubic-bezier(0.3, 0.7, 0.4, 1) forwards; }
-.logo-bottom { animation: logo-bottom 0.42s cubic-bezier(0.3, 0.7, 0.4, 1) forwards; }
-.logo-whole { transform-origin: 50% 100%; animation: logo-whole 0.5s ease-in-out 1.4s; }
-@keyframes logo-top {
-  0% { opacity: 0; transform: translateY(-130%) scale(0.85, 1.15); }
-  25% { opacity: 1; }
-  50% { transform: translateY(0) scale(1.14, 0.8); }
-  72% { transform: translateY(-9%) scale(0.96, 1.06); }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes logo-bottom {
-  0% { opacity: 0; transform: translateY(90%) scale(0.3); }
-  60% { opacity: 1; transform: translateY(-14%) scale(1.12); }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes logo-whole {
-  30% { transform: scale(1.05, 0.93); }
-  62% { transform: scale(0.98, 1.04); }
-}
+.logo-arch { animation: logo-arch 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.logo-hole { transform-box: fill-box; transform-origin: center; animation: logo-hole 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) 0.4s both; }
+.logo-cut { stroke-dasharray: 1 1; animation: logo-cut 0.6s cubic-bezier(0.6, 0, 0.3, 1) 0.6s both; }
+.logo-letter { animation: logo-letter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes logo-arch { from { opacity: 0; transform: translateY(330px); } 40% { opacity: 1; } to { transform: none; } }
+@keyframes logo-hole { from { transform: scale(0); } to { transform: none; } }
+@keyframes logo-cut { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+@keyframes logo-letter { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 
 /* Smooth colour change when a Remix is applied or reset */
 html[data-remix-anim] * { transition: background-color 0.5s, border-color 0.5s, color 0.5s !important; }
@@ -265,3 +253,36 @@ html[data-remix-anim] * { transition: background-color 0.5s, border-color 0.5s, 
 .tool-frame { position: relative; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--bg); padding: 1.5rem; overflow: hidden; }
 .tool-frame::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--accent-grad); }
 @media (min-width: 768px) { .tool-frame { padding: 2.75rem; } }
+
+/* ===== Brand guide, December 2026 ===== */
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; } .hero-symbol { animation: none; } }
+/* On the gold section every word is solid deep blue, because a blue fade is hard to read on gold */
+.on-gold h2 span { background: none; -webkit-text-fill-color: currentColor; color: inherit; }
+.aso-pattern { background-color: var(--color-royal); }
+
+.thread-gradient { background: var(--color-royal) !important; }
+
+/* The big soft symbol behind the first screen and the top of every page */
+.hero-symbol { opacity: 0.08; transform-origin: 50% 60%; animation: hero-breathe 9s ease-in-out infinite alternate; will-change: transform; }
+/* A slow breath: it drifts a little sideways and grows very slightly, then comes back */
+@keyframes hero-breathe { from { transform: translateX(-2.5%) scale(1); } to { transform: translateX(2.5%) scale(1.035); } }
+
+/* The pattern where the glow moves from symbol to symbol: blue is design, red is website, yellow is automation */
+.glow-mark { color: rgb(255 255 255 / 0.07); transition: color 0.9s ease; }
+.glow-mark[data-glow="design"] { --g: #1F7DF7; --tip: #BFE0FF; }
+.glow-mark[data-glow="web"] { --g: #E5484D; --tip: #FFD0D0; }
+.glow-mark[data-glow="ai"] { --g: #FFC533; --tip: #FFF0C2; }
+.glow-mark[data-glow] { color: color-mix(in srgb, var(--g) 34%, transparent); transition-duration: 0.45s; } /* the symbol itself stays faint */
+/* The travelling light, like the ring on the Automation page */
+.trace { opacity: 0; stroke: var(--g, transparent); transition: opacity 0.6s ease; }
+.glow-mark[data-glow] .trace { opacity: 1; filter: drop-shadow(0 0 5px var(--g)); }
+.trace path { stroke-width: 11; animation: trace 1.8s linear infinite paused; }
+.glow-mark[data-glow] .trace path { animation-play-state: running; }
+.trace path:nth-child(1) { stroke-opacity: 0.35; }
+.trace path:nth-child(2) { stroke-opacity: 0.8; }
+.trace path:nth-child(3) { stroke: var(--tip, transparent); stroke-width: 13; }
+@keyframes trace { from { stroke-dashoffset: calc(var(--l) * 1px); } to { stroke-dashoffset: calc(var(--l) * 1px - 100px); } }
+.glow-row { transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.glow-row[data-hide="true"] { opacity: 0; transform: scale(0.97); }
+.glow-logo { transition: opacity 0.6s ease; }
+.glow-logo[data-leave="true"] { opacity: 0; }

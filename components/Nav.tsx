@@ -76,7 +76,7 @@ export function Nav() {
       {!open && <ChristmasLights />}
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <HomeLink onClick={leave} className="relative block shrink-0 rounded-sm text-royal after:absolute after:-inset-2 transition-opacity hover:opacity-80 dark:text-white" aria-label="ASO Innovality home">
-          <Logo className="h-7" />
+          <Logo lines={1} className="h-7 sm:h-8" />
           <SantaHat />
         </HomeLink>
 
@@ -176,7 +176,7 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <StartProjectButton className="group hidden items-center gap-1.5 rounded-full bg-royal px-5 py-2.5 text-sm font-semibold text-white transition duration-300 hover:bg-bright sm:inline-flex">
+          <StartProjectButton className="group hidden items-center gap-1.5 rounded-full bg-royal px-5 py-2.5 text-sm font-semibold text-white transition duration-300 hover:bg-bright dark:bg-[#FFC533] dark:text-[#06142E] dark:hover:bg-[#FFCE52] sm:inline-flex">
             Start a project <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </StartProjectButton>
           <button onClick={toggleTheme} className="grid size-10 place-items-center rounded-full border border-line hover:border-royal"

@@ -1,4 +1,5 @@
 "use client";
+import { SYMBOL, WORDS_TWO_LINES } from "@/components/Logo";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -109,7 +110,10 @@ export function BrandQuiz() {
     x.fillStyle = g; x.fillRect(0, 0, W, H);
     x.fillStyle = "rgba(255,255,255,0.08)"; x.beginPath(); x.arc(W - 120, 180, 320, 0, Math.PI * 2); x.fill();
 
-    x.fillStyle = "#FFFFFF"; x.font = `700 30px ${display}`; x.fillText("ASO INNOVALITY", pad, 130);
+    // The real logo, small and white
+    x.save(); x.translate(pad, 78); x.scale(60 / 330, 60 / 330);
+    x.fillStyle = "#FFFFFF"; x.fill(new Path2D(SYMBOL)); x.fill(new Path2D(WORDS_TWO_LINES));
+    x.restore();
     x.fillStyle = "rgba(255,255,255,0.75)"; x.font = `600 24px ${body}`; x.fillText("MY BRAND PERSONALITY", pad, 300);
     x.fillStyle = "#FFFFFF"; x.font = `700 110px ${display}`; x.fillText(A.name, pad, 430);
     x.font = `400 40px ${body}`; x.fillStyle = "rgba(255,255,255,0.9)"; x.fillText(A.tagline, pad, 500);
@@ -134,7 +138,7 @@ export function BrandQuiz() {
     x.fillStyle = "rgba(255,255,255,0.75)"; x.font = `400 26px ${body}`;
     x.fillText(`Fonts: ${A.fonts.display} + ${A.fonts.body}`, pad, 1140);
     x.fillStyle = "#FFFFFF"; x.font = `600 28px ${body}`;
-    x.fillText(`Find yours at ${window.location.host}/playground`, pad, H - 100);
+    x.fillText(`Find yours at asoinnovality.com/playground`, pad, H - 100);
 
     const blob = await new Promise<Blob | null>((r) => c.toBlob(r, "image/png"));
     if (!blob) return;

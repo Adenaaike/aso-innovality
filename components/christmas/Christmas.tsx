@@ -47,7 +47,7 @@ export function ChristmasLights() {
 export function SantaHat() {
   if (!useChristmas()) return null;
   return (
-    <svg aria-hidden viewBox="0 0 38 30" className="pointer-events-none absolute -top-2 -left-1.5 w-6 max-w-none -rotate-[14deg]">
+    <svg aria-hidden viewBox="0 0 38 30" className="pointer-events-none absolute -top-3 left-px w-5 max-w-none -rotate-[8deg]">
       <path d="M6 23C8 9 17 2 25 4c6 1 9 7 9 13-4-5-7-6-9-5 2 4 3 7 3 11z" fill="#D7263D" />
       <rect x="3" y="21" width="28" height="7" rx="3.5" fill="#fff" stroke="#9FB0C4" strokeWidth="1" />
       <circle cx="34" cy="18" r="4" fill="#fff" stroke="#9FB0C4" strokeWidth="1" />

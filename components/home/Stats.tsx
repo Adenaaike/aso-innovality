@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { animate, useInView, useReducedMotion } from "motion/react";
+import { animate, useInView } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { stats } from "@/lib/site";
 
 function Count({ to, suffix }: { to: number; suffix: string }) {

@@ -11,6 +11,7 @@ import { StatusCard } from "@/components/home/StatusCard";
 import { Marquee } from "@/components/home/Marquee";
 import { WorkTabs, type WorkItem } from "@/components/home/WorkTabs";
 import { StartProjectButton } from "@/components/StartProjectButton";
+import { BigSymbol, Pattern } from "@/components/BrandShapes";
 import { ToolTiles } from "@/components/playground/ToolTiles";
 import { PostCard } from "@/components/journal/PostCard";
 import { Testimonials } from "@/components/content/Testimonials";
@@ -149,8 +150,9 @@ export default async function Home() {
       <ScrollThread />
 
       {/* HERO */}
-      <section className="relative overflow-hidden pt-24 pb-14 md:pt-16 md:pb-0">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(50%_55%_at_12%_30%,color-mix(in_srgb,var(--color-sky)_16%,transparent),transparent_70%)]" />
+      <section className="hero relative isolate overflow-hidden pt-24 pb-14 md:pt-16 md:pb-0">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(50%_55%_at_12%_30%,color-mix(in_srgb,var(--color-sky)_16%,transparent),transparent_70%)] dark:hidden" />
+        <BigSymbol className="hero-symbol pointer-events-none absolute -bottom-24 left-[24%] -z-10 h-[125%] w-auto text-royal" />
         <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-12 md:items-center md:gap-8 lg:gap-12">
           <div className="min-w-0 md:col-span-7 md:py-16 lg:py-20">
             <StatusCard available={settings.available} note={settings.availabilityNote}
@@ -166,10 +168,10 @@ export default async function Home() {
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <StartProjectButton className="group inline-flex items-center gap-2 rounded-full bg-royal px-7 py-4 text-base font-semibold text-white shadow-[0_14px_40px_-14px_var(--color-royal)] transition hover:bg-bright">
+              <StartProjectButton className="group inline-flex items-center gap-2 rounded-full bg-royal px-7 py-4 text-base font-semibold text-white shadow-[0_14px_40px_-14px_var(--color-royal)] transition hover:bg-bright dark:bg-[#FFC533] dark:text-[#06142E] dark:shadow-none dark:hover:bg-[#FFCE52]">
                 Start a project <ArrowUpRight size={18} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </StartProjectButton>
-              <Link href="/work" className="inline-flex items-center gap-2 rounded-full border border-fg/25 px-7 py-4 text-base font-semibold transition hover:border-royal hover:text-royal">
+              <Link href="/work" className="inline-flex items-center gap-2 rounded-full border border-fg/25 px-7 py-4 text-base font-semibold transition hover:border-royal hover:text-royal dark:border-white/60 dark:hover:bg-white">
                 Explore our work
               </Link>
             </div>
@@ -271,7 +273,7 @@ export default async function Home() {
         <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12 lg:items-center">
           <Reveal className="lg:col-span-5">
             <div className="relative mx-auto w-full max-w-[280px] sm:max-w-sm lg:mx-0 lg:max-w-md">
-              <span aria-hidden className="aso-gradient absolute -bottom-4 -left-4 h-2/3 w-2/3 rounded-lg" />
+              <span aria-hidden className="absolute -bottom-6 -left-6 h-2/3 w-2/3 overflow-hidden bg-royal p-3"><Pattern id="pf" rows={6} cols={6} size={40} base="rgb(255 255 255 / 0.16)" spark="#FFC533" /></span>
               <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
                 <Image src={settings.portraitHome} alt="Portrait of Adenaike Sodiq Olusegun, creative designer in Lagos"
                   fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
@@ -405,7 +407,6 @@ export default async function Home() {
 
       {/* TESTIMONIALS (only shows once you add some in the admin) */}
       <Testimonials items={testimonials} />
-
       {/* CTA */}
       <CtaBand title="Have an idea?" accent="Let’s make it happen."
         text="Whether you’re building a new brand, growing your online presence or looking for smarter ways to run your business, we’re ready to help you take the next step."

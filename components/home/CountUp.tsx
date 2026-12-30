@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 // Counts a number up once when it scrolls into view. "9+" keeps its plus sign.
 export function CountUp({ value }: { value: string }) {

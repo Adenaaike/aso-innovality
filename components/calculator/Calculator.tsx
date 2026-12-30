@@ -2,10 +2,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { animate, AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { animate, AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { Check, Copy, Download, FileText, Minus, Plus } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
-import { ASO, INNOVALITY } from "@/components/Logo";
+import { SYMBOL, WORDS_TWO_LINES } from "@/components/Logo";
 import type { CalcOption, CalcStep } from "@/lib/calculators";
 
 type Billing = "one_off" | "monthly";
@@ -218,11 +219,11 @@ export function Calculator({ steps, ngnRate, whatsapp, related, calcName, contac
     x.fillStyle = g; x.fillRect(0, 0, W, 12);
 
     // The real logo, small and white, at the top left
-    const logoH = 56, k = logoH / 452; // the logo drawing is 452 units tall
+    const logoH = 60, k = logoH / 330; // the logo drawing is 330 units tall
     x.save();
-    x.translate(pad, 68); x.scale(k, k); x.translate(-10, -16);
+    x.translate(pad, 66); x.scale(k, k);
     x.fillStyle = "#FFFFFF";
-    x.fill(new Path2D(ASO), "evenodd"); x.fill(new Path2D(INNOVALITY), "evenodd");
+    x.fill(new Path2D(SYMBOL)); x.fill(new Path2D(WORDS_TWO_LINES));
     x.restore();
 
     x.fillStyle = c2; x.font = `600 22px ${body}`; x.fillText(`${calcName.toUpperCase()} · ${monthly ? "MONTHLY" : "PROJECT"} ESTIMATE`, pad, 180);

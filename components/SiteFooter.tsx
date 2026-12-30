@@ -50,7 +50,7 @@ export function SiteFooter() {
         <div className="grid gap-10 py-12 lg:grid-cols-12 lg:gap-14 lg:py-16">
           <div className="lg:col-span-7">
             <HomeLink className="inline-block rounded-sm text-white transition-opacity hover:opacity-80" aria-label="ASO Innovality home">
-              <Logo className="h-10" />
+              <Logo className="h-12" />
             </HomeLink>
             <p className="mt-5 max-w-sm text-base leading-relaxed text-muted">A creative-tech studio helping businesses and organisations build distinctive brands, powerful digital experiences and smarter business solutions.</p>
           </div>

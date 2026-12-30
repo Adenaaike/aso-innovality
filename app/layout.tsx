@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ThemeProvider } from "next-themes";
+import { PageSymbol } from "@/components/PageSymbol";
 import { bricolage, inter } from "@/lib/fonts";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Nav } from "@/components/Nav";
@@ -108,7 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </a>
           <IntroSplash />
           <Nav />
-          <main id="main">{children}</main>
+          <main id="main" className="relative isolate"><PageSymbol />{children}</main>
           <SiteFooter />
           <WhatsAppButton />
           <LazyExtras />
